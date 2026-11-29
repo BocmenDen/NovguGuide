@@ -171,6 +171,11 @@ public sealed class ImagesSettings
 
 public sealed class RoutingSettings
 {
+    /// <summary>
+    /// Сколько ждать матрицу времён OSRM /table, с. Публичный сервер отвечает на неё от 0,3 до 10 с (его троттлят), а на /route — 0,2 с.
+    /// Не дождались — планируем по прямой × 1,3, а ноги и итог всё равно считаем по /route: ответ не ждёт самый медленный вызов.
+    /// </summary>
+    public double TableTimeoutSeconds { get; set; } = 1.2;
     /// <summary>osrm (профиль foot) или none.</summary>
     public string Provider { get; set; } = "osrm";
     /// <summary>OSRM с пешеходным профилем. Публичный сервер FOSSGIS: https://routing.openstreetmap.de/routed-foot</summary>

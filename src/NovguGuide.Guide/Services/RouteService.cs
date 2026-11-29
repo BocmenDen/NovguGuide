@@ -26,7 +26,16 @@ public sealed class RouteService(GuideOptions options, IObjectCatalog catalog, I
     public const double CarCoreMeters = 2200; // Кремль и вся Торговая сторона с Красным полем
     public const int CarCoreStops = 2;
 
-    public static int RadiusFor(Transport t) => t switch { Transport.Car => 25000, Transport.Bike => 8000, _ => 2500 };
+    /// <summary>
+    /// Радиус кандидатов, м. Пешком растёт с бюджетом: за ~60 % времени можно дойти до места и ещё осмотреть его
+    /// (120 мин ≈ 4 км, 495 мин ≈ 17 км, потолок 25 км), но не меньше 2,5 км.
+    /// </summary>
+    public static int RadiusFor(Transport t, int? budgetMinutes = null) => t switch
+    {
+        Transport.Car => 25000,
+        Transport.Bike => 8000,
+        _ => budgetMinutes is { } b ? Math.Clamp((int)(b * 60 * Geo.WalkingSpeed * 0.6 / Geo.DetourFactor), 2500, 25000) : 2500,
+    };
     public static int VisitSecondsFor(Transport t) => t == Transport.Car ? 15 * 60 : 10 * 60;
     static string Label(Transport t, bool en = false) => en
         ? t switch { Transport.Car => "By car", Transport.Bike => "By bike", _ => "On foot" }
@@ -47,7 +56,7 @@ public sealed class RouteService(GuideOptions options, IObjectCatalog catalog, I
         var transport = prefs.Transport ?? Transport.Walk;
         int? budget = prefs.TimeBudgetMinutes;
         var route = new Route { Origin = origin, Transport = transport, TimeBudgetMinutes = budget, Language = prefs.Language == "en" ? "en" : "ru" };
-        int radius = prefs.Transport is null ? prefs.WalkingRadiusMeters : RadiusFor(transport);
+        int radius = prefs.Transport is null ? prefs.WalkingRadiusMeters : RadiusFor(transport, budget);
 
         constraints.MustVisitObjectIds ??= [];
         if (constraints.Finish is not null) InputValidator.Location(constraints.Finish, "constraints.finish", required: true);
@@ -84,7 +93,8 @@ public sealed class RouteService(GuideOptions options, IObjectCatalog catalog, I
         {
             // Старт далеко от центра (сценарий C, Юрьев монастырь): маршрут рядом есть, но честно говорим, что центр не вошёл.
             var center = new GeoPoint(options.Routing.CenterLatitude, options.Routing.CenterLongitude);
-            if (Geo.DistanceMeters(origin, center) > 3000)
+            bool reachesCentre = plan.Order.Any(i => Geo.DistanceMeters(center, input.Stops[i].Location) < 1500);
+            if (Geo.DistanceMeters(origin, center) > 3000 && !reachesCentre)
             {
                 var km = Geo.DistanceMeters(origin, center) * Geo.DetourFactor / 1000;
                 route.Message = T(route, $"До центра города около {km:F1} км — пешком примерно {km * 1000 / Geo.WalkingSpeed / 60:F0} мин, в этот маршрут он не вошёл.",
@@ -92,7 +102,7 @@ public sealed class RouteService(GuideOptions options, IObjectCatalog catalog, I
                 // Мест рядом мало (сценарий F) — предлагаем реальную альтернативу на машине, а не только предупреждение.
                 if (Objects(plan, input) <= 2 && required.Count == 0
                     && await CarAlternativeAsync(route, origin, prefs, history, constraints, ct) is { } names)
-                    route.Message += T(route, $" На машине за то же время — {string.Join(", ", names)}.", $" By car in the same time: {string.Join(", ", names)}.");
+                    route.Message += CarHint(route, names.Count);
             }
         }
 
@@ -125,10 +135,12 @@ public sealed class RouteService(GuideOptions options, IObjectCatalog catalog, I
             if (weak.Members.Count > 1)
             {
                 // Комплекс: сначала убираем наименее интересный подпункт.
+                var kept = weak.Members.Take(weak.Members.Count - 1).ToList();
+                var keptVisit = StopVisit(kept, prefs, transport, budget);
                 input.Stops[drop] = new PlanStop
                 {
-                    Members = weak.Members.Take(weak.Members.Count - 1).ToList(), Complex = weak.Complex, Required = weak.Required,
-                    Score = weak.Score * 0.9, VisitSeconds = Math.Max(VisitSecondsFor(transport), weak.VisitSeconds - 180),
+                    Members = kept, Complex = weak.Complex, Required = weak.Required, Filler = weak.Filler,
+                    Score = weak.Score * 0.9, VisitSeconds = keptVisit.Values.Sum() * 60, VisitById = keptVisit,
                 };
                 order = RoutePlanner.Improve(input, order);
             }
@@ -189,12 +201,16 @@ public sealed class RouteService(GuideOptions options, IObjectCatalog catalog, I
         var history = InputValidator.History(req.History);
         var transport = prefs.Transport ?? Transport.Walk;
         var origin = req.Origin!;
-        var pool = await PoolAsync(origin, prefs.Transport is null ? prefs.WalkingRadiusMeters : RadiusFor(transport), prefs, history, new RouteConstraints(), new Route(), ct, keepStartComplex: prefs.TimeBudgetMinutes is not null);
+        var pool = await PoolAsync(origin, prefs.Transport is null ? prefs.WalkingRadiusMeters : RadiusFor(transport, prefs.TimeBudgetMinutes), prefs, history, new RouteConstraints(), new Route(), ct, keepStartComplex: prefs.TimeBudgetMinutes is not null);
         var byId = pool.Items.ToDictionary(c => c.Object.Id);
         var main = Leaders(pool.Items, prefs);
-        var result = new RouteSuggestion { Message = route.Message, Warnings = route.Warnings.Where(w => !w.StartsWith("DEMO")).ToList() };
+        var must = (req.Constraints?.MustVisitObjectIds ?? []).ToHashSet();
+        var result = new RouteSuggestion { Route = route, Message = route.Message, Warnings = route.Warnings.Where(w => !w.StartsWith("DEMO") && !w.StartsWith("С обязательными") && !w.StartsWith("With the chosen")).ToList() };
+        // отмеченные вручную места дают маршрут дольше бюджета — говорим это одной фразой
+        if (must.Count > 0 && prefs.TimeBudgetMinutes is { } bud && route.EstimatedTotalMinutes is { } est && est > bud)
+            result.Message = T(route, $"С выбранными местами выходит ≈ {est} мин — больше времени, чем вы указали.", $"With the places you picked it comes to ≈ {est} min — more than the time you set.");
         // время осмотра точки — по её виду (главный объект остановки полностью, подпункт — 60 %), как в маршруте
-        int Visit(CatalogItem c, bool sub) => PlaceValue.VisitMinutes(c, prefs.WithKids);
+        int Visit(CatalogItem c, bool sub) => StopVisit([c], prefs, transport, prefs.TimeBudgetMinutes).Values.Sum();
         foreach (var stop in route.Stops.OrderBy(s => s.Order))
         {
             // главный объект остановки — самый ценный (как в планировщике), а не первый по порядку обхода
@@ -204,8 +220,8 @@ public sealed class RouteService(GuideOptions options, IObjectCatalog catalog, I
                 var p = route.Points.First(x => x.Object.Id == stop.PointIds[k]);
                 result.Points.Add(new SuggestedPoint
                 {
-                    Object = p.Object, Reason = p.Reason, Preselected = true, InterestLevel = p.InterestLevel,
-                    VisitMinutes = byId.TryGetValue(p.Object.Id, out var c) ? Visit(c, p.Object.Id != primary) : Math.Max(3, stop.VisitMinutes / stop.PointIds.Count),
+                    Object = p.Object, Reason = p.Reason, Preselected = true, InterestLevel = p.InterestLevel, Required = must.Contains(p.Object.Id),
+                    VisitMinutes = p.VisitMinutes > 0 ? p.VisitMinutes : Math.Max(1, stop.VisitMinutes / stop.PointIds.Count),
                 });
             }
         }
@@ -218,16 +234,53 @@ public sealed class RouteService(GuideOptions options, IObjectCatalog catalog, I
             .OrderByDescending(x => Interest(x.m, prefs, 0)).ThenBy(x => x.m.Object.Id, StringComparer.Ordinal);
         foreach (var (m, sub) in extra)
         {
-            if (result.Points.Count >= max) break;
+            if (result.Points.Count >= max) break;   // предвыбранные идут все (в долгой прогулке их больше max), добор — до max
             result.Points.Add(new SuggestedPoint
             {
                 Object = m.Object.Plain(), Reason = DefaultReason(m, prefs, main.Contains(m)), Preselected = false,
                 VisitMinutes = Visit(m, sub), InterestLevel = LevelOf(m, prefs, main),
             });
         }
-        if (result.Points.Count > max) result.Points = result.Points.Take(max).ToList();
+        // «по пути»: мелочь рядом с предвыбранным (не больше двух) — отдельным добором, не предвыбрана и не выше ★
+        var chosen = result.Points.Where(p => p.Preselected && p.Object.Location is not null).Select(p => p.Object.Location!).ToList();
+        foreach (var t in pool.Items.Where(c => PlaceValue.IsTrifle(c) && !result.Points.Any(p => p.Object.Id == c.Object.Id) && c.Object.Location is not null
+                     && chosen.Any(l => Geo.DistanceMeters(l, c.Object.Location!) <= 400))
+                     .OrderByDescending(c => c.Significance ?? 0).ThenBy(c => c.Object.Id, StringComparer.Ordinal).Take(2))
+        {
+            if (result.Points.Count >= Math.Max(max, result.Points.Count(p => p.Preselected) + 2)) break;
+            var noun = PlaceInterest.Noun(PlaceInterest.KindOf(t), prefs.Language == "en");
+            result.Points.Add(new SuggestedPoint
+            {
+                Object = t.Object.Plain(), Preselected = false, InterestLevel = 1, VisitMinutes = Visit(t, false),
+                Reason = char.ToUpperInvariant(noun[0]) + noun[1..] + (prefs.Language == "en" ? " on the way." : " по пути."),
+            });
+        }
+        // рядом мало: заполнено меньше 60 % бюджета, или одно место и бюджет не добран, или больше половины времени уходит на дорогу
+        // (отмеченные вручную места в счёт не идут)
+        var totals = RouteMetrics.Compute(route);
+        int total = route.EstimatedTotalMinutes ?? 0;
+        result.SparseHere = must.Count == 0 && prefs.TimeBudgetMinutes is { } b2
+            && (total < 0.6 * b2 || (route.Points.Count < 2 && total < 0.8 * b2) || (totals is not null && totals.TravelMinutes > 0.5 * totals.TotalMinutes));
         return result;
     }
+
+    /// <summary>
+    /// «Откуда начать»: до трёх районов, где больше всего ценных мест (значимость × интерес) в ~800 м, без уже виденного.
+    /// <paramref name="excludeNearMeters"/> — не предлагать районы ближе этого к старту (когда рядом и так мало).
+    /// </summary>
+    public async Task<List<StartArea>> StartsAsync(RouteRequest req, CancellationToken ct, int excludeNearMeters = 0)
+    {
+        InputValidator.Location(req.Origin, "origin", required: true);
+        var origin = req.Origin!;
+        var prefs = InputValidator.Prefs(req.Preferences);
+        var history = InputValidator.History(req.History);
+        // весь город с запасом: районы ищем по каталогу, а не по радиусу прогулки
+        var pool = await PoolAsync(origin, StartsRadius, prefs, history, new RouteConstraints(), new Route(), ct, keepStartComplex: true);
+        var seen = history.ViewedObjects.Select(v => v.ObjectId).Concat(history.PreviousRoutes.SelectMany(r => r.PointIds ?? [])).ToHashSet();
+        return RouteStarts.Find(pool.Items.Where(c => !seen.Contains(c.Object.Id)), prefs.Interests, origin, 3, excludeNearMeters);
+    }
+
+    const int StartsRadius = 15000;
 
     /// <summary>Сколько секунд освободится, если убрать остановку stop из order: объезд по матрице плюс осмотр.</summary>
     static double SavedSeconds(PlanInput input, List<int> order, int stop)
@@ -389,6 +442,9 @@ public sealed class RouteService(GuideOptions options, IObjectCatalog catalog, I
         int maxMembers = MaxMembersPerStop, IReadOnlySet<string>? required = null, int? budgetMinutes = null, GeoPoint? cityCenter = null)
     {
         required ??= new HashSet<string>();
+        // мелочь (скульптура, шуточный памятник, «просто место») в маршрут не берём и не предвыбираем: она не повод идти;
+        // рядом с выбранным она попадает в предложение отдельным добором «по пути»
+        pool = pool.Where(c => required.Contains(c.Object.Id) || !PlaceValue.IsTrifle(c)).ToList();
         maxMembers = Math.Clamp(maxMembers, 1, MaxMembersPerStop);
         var score = pool.ToDictionary(c => c.Object.Id, c => Interest(c, prefs, boost.GetValueOrDefault(c.Object.Id)));
         var ordered = pool.OrderByDescending(c => score[c.Object.Id]).ThenBy(c => c.Object.Id, StringComparer.Ordinal).ToList();
@@ -422,12 +478,14 @@ public sealed class RouteService(GuideOptions options, IObjectCatalog catalog, I
             // (2 ч на машине — ≈ 6 км, полдня — ≈ 12 км). Иначе из любой точки маршрут уезжает в центр.
             if (transport != Transport.Walk && budgetMinutes is { } bm)
                 value *= Math.Exp(-Geo.DistanceMeters(origin, members[0].Object.Location!) / (bm / 60.0 * (transport == Transport.Car ? 3000 : 1500)));
+            var visit = StopVisit(members, prefs, transport, budgetMinutes);
             stops.Add(new PlanStop
             {
                 Members = members,
                 Complex = members[0].Complex,
                 Score = value,
-                VisitSeconds = StopVisitSeconds(members, prefs, transport, budgetMinutes),
+                VisitSeconds = visit.Values.Sum() * 60,
+                VisitById = visit,
                 Filler = prefs.Interests.Count > 0 && members.All(m => PlaceValue.Match(m, prefs.Interests) <= PlaceValue.NoMatch),
                 Required = members.Any(m => required.Contains(m.Object.Id)),
             });
@@ -445,9 +503,9 @@ public sealed class RouteService(GuideOptions options, IObjectCatalog catalog, I
             stops.RemoveAll(core.Contains);
         }
         // На матрицу — самые ценные с учётом удалённости (публичный OSRM ограничивает размер table).
-        double scale = RadiusFor(transport) / 2.0;
+        double scale = RadiusFor(transport, budgetMinutes) / 2.0;
         return stops.OrderByDescending(s => s.Required).ThenByDescending(s => s.Score * Math.Exp(-Geo.DistanceMeters(origin, s.Location) / scale))
-            .Take(MaxStopsForMatrix).ToList();
+            .Take(Math.Max(MaxStopsForMatrix, stops.Count(s => s.Required))).ToList();   // выбранные вручную не отбрасываем
     }
 
     /// <summary>
@@ -455,18 +513,31 @@ public sealed class RouteService(GuideOptions options, IObjectCatalog catalog, I
     /// Короткая прогулка — осмотр короче (не больше половины бюджета на остановку, у 30 мин — снаружи); на машине — не меньше
     /// 10 мин (парковка).
     /// </summary>
-    static int StopVisitSeconds(List<CatalogItem> members, Preferences prefs, Transport transport, int? budgetMinutes)
+    static Dictionary<string, int> StopVisit(List<CatalogItem> members, Preferences prefs, Transport transport, int? budgetMinutes)
     {
-        int Visit(CatalogItem m) => PlaceValue.VisitMinutes(m, prefs.WithKids) * 60;
         // пешком осмотр объекта — по его виду, одинаково для главного и подпункта (долгие осмотры — отдельные остановки);
         // на машине подпункты — соседи у той же парковки: заход пешком, 60 % осмотра, не больше 10 мин
-        int seconds = transport == Transport.Car
-            ? Visit(members[0]) + members.Skip(1).Sum(m => Math.Clamp((int)(0.6 * Visit(m)), 3 * 60, 10 * 60))
-            : members.Sum(Visit);
-        if (budgetMinutes is { } b) seconds = Math.Min(seconds, Math.Max(5 * 60, b * 60 / (b <= 45 ? 4 : 2)));
-        if (transport == Transport.Car) seconds = Math.Max(seconds, 10 * 60);
-        return seconds;
+        var minutes = new Dictionary<string, int>();
+        for (int i = 0; i < members.Count; i++)
+        {
+            int v = PlaceValue.VisitMinutes(members[i], prefs.WithKids);
+            minutes[members[i].Object.Id] = transport == Transport.Car && i > 0 ? Math.Clamp((int)(0.6 * v), 3, 10) : v;
+        }
+        var first = members[0].Object.Id;
+        int total = minutes.Values.Sum();
+        int cap = budgetMinutes is { } b ? Math.Max(5, b <= 45 ? b / 4 : b * 3 / 4) : int.MaxValue;   // у короткой прогулки осмотр снаружи, иначе ≤ ¾ бюджета
+        if (total > cap)
+        {
+            foreach (var id in minutes.Keys.ToList()) minutes[id] = Math.Max(1, minutes[id] * cap / total);
+            int rest = cap - minutes.Values.Sum();
+            if (rest > 0) minutes[first] += rest;
+        }
+        if (transport == Transport.Car && minutes.Values.Sum() < 10) minutes[first] += 10 - minutes.Values.Sum();
+        return minutes;
     }
+
+    static int StopVisitSeconds(List<CatalogItem> members, Preferences prefs, Transport transport, int? budgetMinutes) =>
+        StopVisit(members, prefs, transport, budgetMinutes).Values.Sum() * 60;
 
     async Task<(PlanResult Plan, PlanInput Input)> PlanAsync(GeoPoint origin, List<PlanStop> stops, Preferences prefs, Transport transport, GeoPoint? finish, CancellationToken ct, bool allowLoop = true)
     {
@@ -476,8 +547,12 @@ public sealed class RouteService(GuideOptions options, IObjectCatalog catalog, I
         TravelMatrix? matrix = null;
         if (routing is not null && stops.Count > 0)
         {
-            try { matrix = await routing.TableAsync(points, transport, ct); }
+            // матрица нужна планировщику для выбора; медленную публичную /table не ждём — ноги и итог потом всё равно по /route
+            using var limit = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            limit.CancelAfter(TimeSpan.FromSeconds(Math.Max(0.5, options.Routing.TableTimeoutSeconds)));
+            try { matrix = await routing.TableAsync(points, transport, limit.Token); }
             catch (ProviderException ex) { RequestDiagnostics.Note("Матрица времени геосервиса недоступна: " + ex.Message); }
+            catch (OperationCanceledException) when (!ct.IsCancellationRequested) { RequestDiagnostics.Note("Матрица времени геосервиса не успела — выбор по прямой × 1,3, ноги по маршруту."); }
         }
         matrix ??= Approximate(points, transport);
 
@@ -529,7 +604,7 @@ public sealed class RouteService(GuideOptions options, IObjectCatalog catalog, I
             : near.Count == 0 ? $"{Label(input.Transport)} за {budgetText} рядом нет подходящих мест." : $"{Label(input.Transport)} за {budgetText} рядом только {near[0]}.";
 
         if (await CarAlternativeAsync(route, origin, prefs, history, constraints, ct) is { } names)
-            route.Message = head + T(route, $" На машине за то же время — {string.Join(", ", names)}.", $" By car in the same time: {string.Join(", ", names)}.");
+            route.Message = head + CarHint(route, names.Count);
         else route.Message = head + T(route, " Других мест в разумной доступности тоже нет.", " There are no other places within reasonable reach either.");
         var center = new GeoPoint(options.Routing.CenterLatitude, options.Routing.CenterLongitude);
         if (input.Transport == Transport.Walk && Geo.DistanceMeters(origin, center) > 3000)
@@ -555,13 +630,18 @@ public sealed class RouteService(GuideOptions options, IObjectCatalog catalog, I
         if (need > 3 * prefs.TimeBudgetMinutes!.Value * 60) return null;   // второе место далеко — это и правда редкий район
         var hours = Math.Ceiling(need / 1800.0) / 2;
         var en = route.Language == "en";
-        var museum = PlaceInterest.KindOf(first.Members[0]) == "museum";
+        var museum = first.Members.Any(m => PlaceInterest.KindOf(m) == "museum");
         var visit = (int)Math.Round(first.VisitSeconds / 60.0);
         var h = hours.ToString(hours % 1 == 0 ? "0" : "0.0", en ? System.Globalization.CultureInfo.InvariantCulture : System.Globalization.CultureInfo.GetCultureInfo("ru-RU"));
         return en
-            ? $"In {MinutesEn(prefs.TimeBudgetMinutes.Value)} {Label(input.Transport, true).ToLowerInvariant()} you can see 1 {(museum ? "museum" : "place")} ({first.Name}, {visit} min); for two, allow {h} h or more."
-            : $"За {Minutes(prefs.TimeBudgetMinutes.Value)} {Label(input.Transport).ToLowerInvariant()} успеете 1 {(museum ? "музей" : "место")} ({first.Name}, {visit} мин); для двух — от {h} ч.";
+            ? $"In {MinutesEn(prefs.TimeBudgetMinutes.Value)} {Label(input.Transport, true).ToLowerInvariant()} you can see 1 {(museum ? "museum" : "place")} ({visit} min); for two, allow {h} h or more."
+            : $"За {Minutes(prefs.TimeBudgetMinutes.Value)} {Label(input.Transport).ToLowerInvariant()} успеете 1 {(museum ? "музей" : "место")} ({visit} мин); для двух — от {h} ч.";
     }
+
+    static string PlacesRu(int n) => n % 100 is >= 11 and <= 14 ? "мест" : (n % 10) switch { 1 => "место", 2 or 3 or 4 => "места", _ => "мест" };
+
+    /// <summary>Подсказка про машину одной короткой фразой — без перечня названий (они в предложении по кнопке).</summary>
+    static string CarHint(Route route, int n) => T(route, $" На машине за то же время — {n} {PlacesRu(n)}.", $" By car in the same time: {n} {(n == 1 ? "place" : "places")}.");
 
     GeoPoint CityCenter => new(options.Routing.CenterLatitude, options.Routing.CenterLongitude);
 
@@ -636,18 +716,20 @@ public sealed class RouteService(GuideOptions options, IObjectCatalog catalog, I
                 var next = left.OrderBy(m => Geo.DistanceMeters(cur, m.Object.Location!)).First();
                 members.Add(next); left.Remove(next); cur = next.Object.Location!;
             }
+            int Visit(CatalogItem m) => stop.VisitById?.GetValueOrDefault(m.Object.Id) ?? Math.Max(1, stop.VisitSeconds / 60 / members.Count);
             route.Stops.Add(new RouteStop
             {
                 Order = s + 1,
                 Name = stop.Complex is not null || members.Count == 1 ? stop.Name : $"{stop.Name} и ещё {members.Count - 1}",
                 PointIds = members.Select(m => m.Object.Id).ToList(),
-                VisitMinutes = stop.VisitSeconds / 60,
+                VisitMinutes = members.Sum(Visit),
             });
             foreach (var m in members)
                 route.Points.Add(new RoutePoint
                 {
                     Order = ++order,
                     Stop = s + 1,
+                    VisitMinutes = Visit(m),
                     Object = m.Object.Plain(),
                     Reason = reasons.TryGetValue(m.Object.Id, out var r) ? r : DefaultReason(m, prefs, main.Contains(m)),
                     Interest = Interest(m, prefs, 0),
@@ -655,7 +737,7 @@ public sealed class RouteService(GuideOptions options, IObjectCatalog catalog, I
                     InterestLevel = LevelOf(m, prefs, main),
                 });
         }
-        route.TotalVisitSeconds = stopOrder.Sum(i => input.Stops[i].VisitSeconds);
+        route.TotalVisitSeconds = route.Points.Sum(p => p.VisitMinutes) * 60;
     }
 
     static string Camel<T>(T v) where T : struct, Enum => System.Text.Json.JsonNamingPolicy.CamelCase.ConvertName(v.ToString());
@@ -674,6 +756,7 @@ public sealed class RouteService(GuideOptions options, IObjectCatalog catalog, I
 
     static int LevelOf(CatalogItem c, Preferences prefs, HashSet<CatalogItem> leaders)
     {
+        if (PlaceValue.IsTrifle(c)) return 1;   // мелочь — не выше ★
         var level = Math.Max(PlaceValue.Level(c, prefs.Interests), prefs.Interests.Count > 0 && leaders.Contains(c) ? 3 : 0);
         // безымянная или служебная видовая точка (без Wikidata) — не «главное место»
         return PlaceValue.MinorView(c) ? Math.Min(level, 2) : level;
@@ -733,7 +816,7 @@ public sealed class RouteService(GuideOptions options, IObjectCatalog catalog, I
         }
 
         double returnSeconds = 0, returnMeters = 0;
-        if (walk is not null && walk.Legs.Count == pts.Count - 1 && input.Matrix.FromRoutingService)
+        if (walk is not null && walk.Legs.Count == pts.Count - 1)
         {
             route.RoutingStatus = RoutingStatus.Verified;
             route.Geometry = walk.Geometry;
@@ -776,9 +859,12 @@ public sealed class RouteService(GuideOptions options, IObjectCatalog catalog, I
                 p.LegHint = $"Пешком около {p.DurationFromPreviousSeconds / 60:F0} мин — удобнее на автобусе или такси.";
 
         Transitions(route, transport);
-        route.TotalDistanceMeters = Math.Round(route.Points.Sum(p => p.DistanceFromPreviousMeters ?? 0) + returnMeters);
+        route.ReturnSeconds = returnSeconds; route.ReturnMeters = returnMeters;
         route.TotalDurationSeconds = Math.Round(route.Points.Sum(p => p.DurationFromPreviousSeconds ?? 0) + returnSeconds);
-        route.EstimatedTotalMinutes = (int)Math.Round((route.TotalDurationSeconds.Value + (route.TotalVisitSeconds ?? 0)) / 60);
+        // итоги — сумма видимых округлённых слагаемых (RouteMetrics): в интерфейсе цифры сходятся
+        var totals = RouteMetrics.Compute(route)!;
+        route.TotalDistanceMeters = totals.TotalMeters;
+        route.EstimatedTotalMinutes = totals.TotalMinutes;
         RequestDiagnostics.Set("legs", new JsonArray(route.Points.Select(p => (JsonNode)new JsonObject
         {
             ["to"] = p.Object.Name, ["stop"] = p.Stop, ["minutes"] = Math.Round((p.DurationFromPreviousSeconds ?? 0) / 60, 1), ["meters"] = p.DistanceFromPreviousMeters,

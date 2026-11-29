@@ -3,35 +3,39 @@
 // «Рядом с тобой» и Карта рекомендаций не дают — только здесь учитываются интересы.
 import { signal } from '@preact/signals';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import type { LatLon, Profile, Route, SchemaField, SuggestPoint, SuggestResult } from '../api/types';
+import type { LatLon, Place, Profile, Route, SchemaField, StartArea, SuggestPoint, SuggestResult } from '../api/types';
 import { MAX_INCLUDE } from '../api/types';
 import { api, errorText } from '../api/client';
 import { distanceM, fmtDist, NOVGOROD } from '../lib/geo';
 import { go, href, route } from '../lib/router';
 import { share } from '../lib/share';
-import { isRouteSaved, removeRoute, routeKey, routeTitle, saveRoute, savedRoutes } from '../state/library';
+import { addRouteVisit, isRouteSaved, removeRoute, routeKey, routeTitle, saveRoute, savedRoutes } from '../state/library';
 import { startWalk } from '../state/walk';
+import { removeFromRouteSet, routeSet } from '../state/routeset';
+import { ProfileField } from '../ui/ProfileField';
 import { SaveButton } from '../ui/Actions';
 import { toast } from '../ui/Toast';
 import { loadNearby, nearby } from '../state/nearby';
 import { LANG_EVENT, loadSchema, profile, saveProfile, schema, seen, withOverride } from '../state/profile';
 import { rememberPlaces } from '../state/places';
 import { Icon, type IconName } from '../ui/Icons';
-import { NovgorodSketch } from '../ui/Sketch';
 import { Bubble, Ottis } from '../ui/Ottis';
 import { PlaceMap, type MapPlace } from '../ui/PlaceMap';
 import { fmtMin } from '../ui/ProfileField';
 import { TopBar } from '../ui/TopBar';
 import { kindIcon, kindLabel } from '../ui/kinds';
-import { stars } from '../story/bits';
 import { t } from '../i18n';
 
-const FIELDS: (keyof Profile)[] = ['transport', 'interests', 'timeBudgetMinutes'];
+const FIELDS: (keyof Profile)[] = ['transport', 'interests', 'withChild', 'timeBudgetMinutes'];
+/** Старт маршрута: моё место / точка на карте / найденное место / «предложи сам». */
+interface Start { kind: 'me' | 'pin' | 'place' | 'auto'; at?: LatLon; label?: string }
+// «назад» с готового маршрута возвращает к предложениям; любой другой вход начинается с настроек
+let keepPlan = false;
 /** Грубая скорость для оценки на фронте, м/мин (точное время даст /routes). Пешком — как на карте; авто — город с парковкой. */
 const SPEED = { walk: 80, car: 300 } as const;
 const DETOUR = 1.25;
 
-interface Plan { prof: Profile; origin: LatLon; real: boolean; result: SuggestResult; picked: string[] }
+interface Plan { prof: Profile; origin: LatLon; real: boolean; result: SuggestResult; picked: string[]; start?: Start }
 export interface Built { route: Route; origin: LatLon; prof: Profile }
 // состояние живёт между экранами подбора и маршрута (назад с маршрута — к тем же отметкам)
 const plan = signal<Plan | null>(null);
@@ -61,47 +65,90 @@ function estimate(origin: LatLon, pts: SuggestPoint[], prof: Profile) {
 
 export function RoutePlan() {
   useEffect(() => { loadSchema(); loadNearby(); }, []);
+  // всегда открываемся с настроек: прошлое предложение живёт только внутри одного захода (назад с готового маршрута)
+  useState(() => { if (!keepPlan) plan.value = null; keepPlan = false; });
   const p = plan.value;
+  const loc = nearby.value.located;
   const [patch, setPatch] = useState<Partial<Profile>>(() => (p ? diff(p.prof) : {}));
   const [remember, setRemember] = useState(false);
   const [open, setOpen] = useState(!p);
-  const [busy, setBusy] = useState<'suggest' | 'route' | null>(null);
+  const [busy, setBusy] = useState<'suggest' | 'route' | 'starts' | null>(null);
   const [err, setErr] = useState<{ text: string; retry: () => void } | null>(null);
   const [focus, setFocus] = useState<string | null>(null);
+  const [start, setStart] = useState<Start>(() => p?.start ?? { kind: 'me' });
+  const [starts, setStarts] = useState<StartArea[]>(p?.result.starts ?? []);
+  const [chooser, setChooser] = useState(false);
   const listRef = useRef<HTMLOListElement>(null);
   const ctl = useRef<AbortController | null>(null);
   useEffect(() => () => ctl.current?.abort(), []);
+  void routeSet.value;
 
   const cur = { ...profile.value, ...patch };
   const changed = Object.keys(patch).some((k) => JSON.stringify(patch[k as keyof Profile]) !== JSON.stringify(profile.value[k as keyof Profile]));
   const fields = (schema.value?.fields ?? []).filter((f) => FIELDS.includes(f.name)).sort((a, b) => FIELDS.indexOf(a.name) - FIELDS.indexOf(b.name));
-  const loc = nearby.value.located;
+  const field = (name: keyof Profile) => fields.find((f) => f.name === name);
 
-  const suggest = async () => {
+  /** Откуда: явный выбор, иначе «моё место» (если геопозиции нет — центр Новгорода, и это названо). */
+  const origin = (s: Start): LatLon => s.at ?? (loc?.real ? loc.at : NOVGOROD);
+  const startLabel = (s: Start) => s.kind === 'me' ? (loc?.real ? t('route.fromMe') : t('route.fromCenter'))
+    : s.kind === 'auto' ? t('route.fromAuto') : s.label ?? t('route.fromPin');
+
+  const suggest = async (st: Start = start) => {
     if (remember && changed) saveProfile(patch);
     const prof = withOverride(patch);
     ctl.current?.abort();
     const c = (ctl.current = new AbortController());
-    setBusy('suggest'); setErr(null);
+    setErr(null); setStarts([]);
     try {
       if (!loc) await loadNearby();
-      const at = nearby.value.located?.at ?? NOVGOROD;
-      const result = await api.routesSuggest({ origin: at, profile: prof, seen: seen.value }, c.signal);
-      rememberPlaces(result.points.map((x) => x.place));
-      plan.value = { prof, origin: at, real: !!nearby.value.located?.real, result, picked: result.points.filter((x) => x.preselected).map((x) => x.place.id).slice(0, MAX_INCLUDE) };
+      const at = origin(st);
+      const must = routeSet.value;
+      if (st.kind === 'auto') {
+        setBusy('starts');
+        const list = await api.routesStarts({ origin: at, profile: prof, seen: seen.value }, c.signal);
+        if (c.signal.aborted) return;
+        setStarts(list); setOpen(true);
+        if (!list.length) setErr({ text: t('route.noStarts'), retry: () => suggest(st) });
+        return;
+      }
+      setBusy('suggest');
+      const result = await api.routesSuggest({ origin: at, profile: prof, seen: seen.value, mustInclude: must.map((x) => x.id) }, c.signal);
+      // точки с карты — всегда в предложении и отмечены (бэкенд Б2 делает это сам; здесь — страховка)
+      const have = new Set(result.points.map((x) => x.place.id));
+      const extra: SuggestPoint[] = must.filter((x) => !have.has(x.id) && x.lat != null).map((x) => ({ place: x, level: 2, reason: '', see: '', visitMinutes: 10, preselected: true, required: true }));
+      const merged: SuggestResult = { ...result, points: [...extra, ...result.points] };
+      rememberPlaces(merged.points.map((x) => x.place));
+      plan.value = { prof, origin: at, real: !!loc?.real, result: merged, start: st,
+        picked: merged.points.filter((x) => x.preselected || must.some((m) => m.id === x.place.id)).map((x) => x.place.id).slice(0, MAX_INCLUDE) };
+      // пусто рядом — районы, откуда начать: из ответа или отдельным запросом
+      if (!merged.points.length) {
+        let list = result.starts ?? [];
+        if (!list.length) { try { list = await api.routesStarts({ origin: at, profile: prof, seen: seen.value }, c.signal); } catch { /* необязательно */ } }
+        if (!c.signal.aborted) setStarts(list);
+      }
       setOpen(false); setFocus(null);
     } catch (e) {
-      if (!c.signal.aborted) setErr({ text: errorText(e), retry: suggest });
+      if (!c.signal.aborted) setErr({ text: errorText(e), retry: () => suggest(st) });
     } finally { if (!c.signal.aborted) setBusy(null); }
   };
+  const chooseStart = (st: Start) => { setStart(st); setChooser(false); if (st.kind === 'auto') suggest(st); };
+  const startFrom = (a: StartArea) => { const st: Start = { kind: 'place', at: a.center, label: a.title }; setStart(st); suggest(st); };
 
   const picked = useMemo(() => (p ? p.result.points.filter((x) => p.picked.includes(x.place.id)) : []), [p]);
-  const est = useMemo(() => (p ? estimate(p.origin, picked, p.prof) : null), [p, picked]);
+  const est = useMemo(() => {
+    if (!p) return null;
+    const e = estimate(p.origin, picked, p.prof);
+    // набор не менялся — берём итог сервера (счётчик до пересчёта на клиенте)
+    const srvE = p.result.estimate;
+    const same = srvE && picked.length === p.result.points.filter((x) => x.preselected).length && picked.every((x) => x.preselected);
+    return same ? { ...e, minutes: srvE!.totalMinutes } : e;
+  }, [p, picked]);
 
   const toggle = (id: string) => {
     if (!p) return;
     const on = p.picked.includes(id);
     if (!on && p.picked.length >= MAX_INCLUDE) return;
+    if (on && p.result.points.find((x) => x.place.id === id)?.required) removeFromRouteSet(id); // точку пользователя молча не снимаем
     plan.value = { ...p, picked: on ? p.picked.filter((x) => x !== id) : [...p.picked, id] };
   };
 
@@ -112,13 +159,15 @@ export function RoutePlan() {
     try {
       const r = await api.routes({ origin: p.origin, profile: p.prof, seen: seen.value, include: est.order.map((x) => x.place.id) }, c.signal);
       built.value = { route: r, origin: p.origin, prof: p.prof };
+      addRouteVisit(built.value);
+      keepPlan = true; // «назад» с маршрута вернёт к этим предложениям
       go('/route/built');
     } catch (e) {
       if (!c.signal.aborted) setErr({ text: errorText(e), retry: build });
     } finally { if (!c.signal.aborted) setBusy(null); }
   };
 
-  // карта: отмеченные — номер в порядке обхода, остальные — просто булавка (звёзды — в списке, на карте они сливаются)
+  // карта: отмеченные — номер в порядке обхода, остальные — просто булавка
   const mapPlaces: MapPlace[] = useMemo(() => {
     if (!p) return [];
     return p.result.points.filter((x) => coords(x)).map((x) => {
@@ -133,76 +182,84 @@ export function RoutePlan() {
     listRef.current?.querySelector(`[data-id="${CSS.escape(id)}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
 
-  const opts = (name: keyof Profile) => { const f = fields.find((x) => x.name === name); return f && 'options' in f ? f.options : []; };
-  const fieldLabel = (name: keyof Profile, def: string) => fields.find((x) => x.name === name)?.label ?? def;
-  const say = busy ? t('route.building')
-    : err ? err.text
-    : !p ? (cur.interests.length ? t('route.sayPicked') : t('route.sayAsk'))
-    : p.result.message ?? (p.result.points.length ? t('route.sayResult') : t('route.sayNone'));
+  const opts = (name: keyof Profile) => { const f = field(name); return f && 'options' in f ? f.options : []; };
+  // реплика Оттиса — не длиннее двух строк; длинное сообщение сервера идёт обычным текстом
+  const srv = p?.result.message ?? null;
+  const longMsg = !!srv && (srv.length > 70 || srv.includes(','));
+  const say = busy === 'starts' ? t('route.sayStarts') : busy ? t('route.building')
+    : err ? t('route.sayErr')
+    : !p ? (starts.length ? t('route.sayEmpty') : cur.interests.length ? t('route.sayPicked') : t('route.sayAsk'))
+    : p.result.points.length === 0 ? t('route.sayEmpty')
+    : srv && !longMsg ? srv : t('route.sayResult');
+
+  const step2 = !!p && !open && p.result.points.length > 0;
 
   return (
     <main class="screen route">
       <TopBar title={t('route.buildTitle')} flat />
+      <p class="step-label">{step2 ? t('route.step2') : t('route.step1')}</p>
 
-      {(!p || open) ? (
+      <div class="route-ottis">
+        <Ottis mode={busy ? 'busy' : 'bob'} width={64} />
+        <Bubble tail="side" class="route-bubble clamp2">{say}</Bubble>
+      </div>
+      {longMsg && p && <p class="ink-2 small route-msg">{srv}</p>}
+      {busy && busy !== 'starts' && <p class="wait-note" role="status"><i class="map-spin inline" />{busy === 'suggest' ? t('route.waitSuggest') : t('route.waitBuild')}</p>}
+
+      {(!p || open || p.result.points.length === 0) ? (
         <section class="plan">
           {!schema.value ? <p class="muted">{t('common.loadingSettings')}</p> : (
             <>
+              <button type="button" class="from-row" onClick={() => setChooser(true)} aria-haspopup="dialog">
+                <Icon name="loc" /><span><small>{t('route.from')}</small><b>{startLabel(start)}</b></span><Icon name="chev" class="chev" />
+              </button>
+              <MustList />
               <Seg label={t('route.transport')} options={opts('transport')} value={cur.transport}
                 icon={(v) => (v === 'car' ? 'car' : 'walk')} onChange={(v) => setPatch((x) => ({ ...x, transport: v as Profile['transport'] }))} />
-              <div class="plan-mid">
-                <fieldset class="checks">
-                  <legend class="h3">{fieldLabel('interests', t('route.interests'))}</legend>
-                  {opts('interests').map((o) => {
-                    const on = cur.interests.includes(o.value as Profile['interests'][number]);
-                    const full = !on && cur.interests.length >= 2;
-                    return (
-                      <label key={o.value} class={`check${full ? ' off' : ''}`}>
-                        <input type="checkbox" checked={on} disabled={full}
-                          onChange={() => setPatch((x) => ({ ...x, interests: (on ? cur.interests.filter((i) => i !== o.value) : [...cur.interests, o.value]) as Profile['interests'] }))} />
-                        <span class="box" aria-hidden="true"><Icon name="check" /></span>{o.label}
-                      </label>
-                    );
-                  })}
-                  <small class="muted">{t('route.maxTwo')}</small>
-                </fieldset>
-                <div class="plan-ottis">
-                  <Bubble tail="left" class="plan-bubble" delay={0.4}>{say}</Bubble>
-                  <Ottis mode={busy ? 'busy' : 'bob'} width={74} />
-                  <NovgorodSketch class="plan-sketch" />
-                </div>
-              </div>
-              <TimeField f={fields.find((f) => f.name === 'timeBudgetMinutes')!} value={cur.timeBudgetMinutes}
+              {(['interests', 'withChild'] as const).map((n) => {
+                const f = field(n);
+                return f ? <ProfileField key={n} f={f} value={cur[n]} onChange={(v) => setPatch((x) => ({ ...x, [n]: v }))} /> : null;
+              })}
+              <TimeField f={field('timeBudgetMinutes')} value={cur.timeBudgetMinutes}
                 onChange={(v) => setPatch((x) => ({ ...x, timeBudgetMinutes: v }))} />
               {err && !busy && <p class="plan-err">{err.text}</p>}
               <label class={`tune-remember quiet${changed ? '' : ' off'}`}>
                 <input type="checkbox" checked={remember} disabled={!changed} onChange={(e) => setRemember(e.currentTarget.checked)} />
                 {t('common.rememberAll')}
               </label>
-              <button class="btn" disabled={!!busy} onClick={err && !busy ? err.retry : suggest}>
+              <button class="btn" disabled={!!busy} onClick={() => (err && !busy ? err.retry() : suggest())}>
                 <span>{busy ? t('route.building') : p ? t('route.again') : t('route.suggest')}</span><Icon name="arrow" />
               </button>
+              {starts.length > 0 && (
+                <section class="starts" aria-label={t('route.startsTitle')}>
+                  <h2 class="h3">{t('route.startsTitle')}</h2>
+                  {starts.map((a) => (
+                    <article key={a.title} class="start-card">
+                      <div>
+                        <b>{a.title}</b>
+                        <small>{t('route.startInfo', { n: a.count, walk: a.walkMinutes != null ? fmtMin(a.walkMinutes) : '—', car: a.carMinutes != null ? fmtMin(a.carMinutes) : '—' })}</small>
+                        {a.examples.length > 0 && <small class="muted">{a.examples.slice(0, 3).map((x) => x.name).join(', ')}</small>}
+                      </div>
+                      <button class="btn sm" disabled={!!busy} onClick={() => startFrom(a)}><span>{t('route.startHere')}</span></button>
+                    </article>
+                  ))}
+                </section>
+              )}
             </>
           )}
         </section>
       ) : (
-        <>
-          <div class="route-ottis">
-            <Ottis mode={busy ? 'busy' : 'bob'} width={64} />
-            <Bubble tail="side" class="route-bubble">{say}</Bubble>
-          </div>
-          <button class="route-sum" onClick={() => setOpen(true)} aria-expanded="false">
-            <Icon name="sliders" />
-            <span>{summary(fields, p.prof)}</span>
-            <small>{t('route.change')}</small>
-          </button>
-          {err && !busy && <button class="btn ghost" onClick={err.retry}><span>{t('common.retry')}</span></button>}
-        </>
+        <button class="route-sum" onClick={() => setOpen(true)} aria-expanded="false">
+          <Icon name="sliders" />
+          <span>{summary(fields, p.prof, startLabel(p.start ?? start))}</span>
+          <small>{t('route.change')}</small>
+        </button>
       )}
+      {step2 && err && !busy && <button class="btn ghost" onClick={err.retry}><span>{t('common.retry')}</span></button>}
 
       {busy === 'suggest' && !p && <div class="route-skel" aria-busy="true"><i /><i /><i /></div>}
 
-      {p && p.result.points.length > 0 && (
+      {step2 && p && (
         <>
           <PlaceMap class="route-map" interactive places={mapPlaces} me={null} fitTo={[[p.origin.lat, p.origin.lon], ...mapPlaces.map((m) => [m.lat, m.lon] as [number, number])]}
             line={line} lineDashed selectedId={focus} onSelect={onMarker} />
@@ -215,7 +272,7 @@ export function RoutePlan() {
                     <span class="thumb">{x.place.photo ? <img src={x.place.photo} alt="" loading="lazy" /> : <Icon name={kindIcon(x.place.kind)} />}</span>
                     <span class="pick-txt">
                       <b>{x.place.name}</b>
-                      <small class="pick-meta"><span class="stars" aria-label={t('route.significance', { n: x.level })}>{stars(x.level)}</span> · {t('route.visit', { t: fmtMin(x.visitMinutes) })}</small>
+                      <small class="pick-meta"><span class={`tier t${x.level}`}>{t(`route.tier${x.level}`)}</span> · {t('route.visit', { t: fmtMin(x.visitMinutes) })}</small>
                       {x.reason && <small class="pick-why">{x.reason}</small>}
                     </span>
                     <span class="pick-box" aria-hidden="true">{on && <Icon name="check" />}</span>
@@ -240,7 +297,95 @@ export function RoutePlan() {
           </footer>
         </>
       )}
+
+      {chooser && <StartSheet me={loc?.real ? loc.at : null} cur={start} onPick={chooseStart} onClose={() => setChooser(false)} />}
     </main>
+  );
+}
+
+/** Точки, добавленные с карты («В маршрут»): обязательные, со счётчиком и возможностью убрать. */
+function MustList() {
+  const list = routeSet.value;
+  if (!list.length) return null;
+  return (
+    <fieldset class="field must">
+      <legend class="h3">{t('route.mustTitle', { n: list.length })}</legend>
+      <div class="chips">
+        {list.map((x) => (
+          <button key={x.id} type="button" class="chip on" onClick={() => removeFromRouteSet(x.id)} aria-label={t('route.mustRemove', { name: x.name })}>
+            {x.name}<Icon name="close" />
+          </button>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
+/** Выбор старта: моё место / точка на карте / поиск места / «предложи сам». */
+function StartSheet({ me, cur, onPick, onClose }: { me: LatLon | null; cur: Start; onPick: (s: Start) => void; onClose: () => void }) {
+  const [mode, setMode] = useState<'list' | 'pin' | 'search'>('list');
+  const [pin, setPin] = useState<LatLon | null>(cur.kind === 'pin' ? cur.at ?? null : null);
+  const [q, setQ] = useState('');
+  const [found, setFound] = useState<Place[]>([]);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    if (mode !== 'search' || q.trim().length < 2) { setFound([]); return; }
+    const c = new AbortController();
+    const h = setTimeout(async () => {
+      setBusy(true);
+      try { setFound((await api.objects({ query: q.trim(), limit: 8 }, c.signal)).objects.filter((x) => x.lat != null)); } catch { /* тихо */ }
+      if (!c.signal.aborted) setBusy(false);
+    }, 300);
+    return () => { c.abort(); clearTimeout(h); };
+  }, [q, mode]);
+  const pickCls = (k: Start['kind']) => `from-opt${cur.kind === k ? ' on' : ''}`;
+  return (
+    <div class="tune-backdrop" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+      <section class="tune" role="dialog" aria-modal="true" aria-label={t('route.from')}>
+        <span class="tune-grip" aria-hidden="true" />
+        <header class="tune-head">
+          <h2 class="h2"><Icon name="loc" /> {t('route.from')}</h2>
+          <button class="ib" aria-label={t('common.close')} onClick={onClose}><Icon name="close" /></button>
+        </header>
+        {mode === 'list' && (
+          <div class="from-list">
+            <button class={pickCls('me')} onClick={() => onPick({ kind: 'me' })}>
+              <Icon name="loc" /><span><b>{me ? t('route.fromMe') : t('route.fromCenter')}</b>{!me && <small>{t('route.noGeoHint')}</small>}</span>
+            </button>
+            <button class={pickCls('pin')} onClick={() => setMode('pin')}><Icon name="flag" /><span><b>{t('route.fromPin')}</b></span></button>
+            <button class={pickCls('place')} onClick={() => setMode('search')}><Icon name="search" /><span><b>{t('route.fromSearch')}</b></span></button>
+            <button class={pickCls('auto')} onClick={() => onPick({ kind: 'auto' })}><Icon name="route" /><span><b>{t('route.fromAuto')}</b><small>{t('route.fromAutoHint')}</small></span></button>
+          </div>
+        )}
+        {mode === 'pin' && (
+          <>
+            <p class="ink-2 small">{t('route.pinHint')}</p>
+            <PlaceMap class="pin-map" interactive autoFit={false} initial={{ ...(pin ?? me ?? NOVGOROD), zoom: 14 }} places={[]} me={me} pin={pin} onMapClick={setPin} />
+            <div class="from-acts">
+              <button class="btn ghost" onClick={() => setMode('list')}><span>{t('common.back')}</span></button>
+              <button class="btn" disabled={!pin} onClick={() => pin && onPick({ kind: 'pin', at: pin, label: t('route.fromPin') })}><span>{t('route.use')}</span></button>
+            </div>
+          </>
+        )}
+        {mode === 'search' && (
+          <>
+            <form class="search" onSubmit={(e) => e.preventDefault()}>
+              <Icon name="search" />
+              <input type="search" autofocus placeholder={t('route.fromSearchPh')} value={q} onInput={(e) => setQ(e.currentTarget.value)} aria-label={t('route.fromSearch')} />
+            </form>
+            <ul class="result-list">
+              {found.map((x) => (
+                <li key={x.id}><button class="from-opt" onClick={() => onPick({ kind: 'place', at: { lat: x.lat!, lon: x.lon! }, label: x.name })}>
+                  <Icon name={kindIcon(x.kind)} /><span><b>{x.name}</b><small>{kindLabel(x.kind)}</small></span>
+                </button></li>
+              ))}
+            </ul>
+            {busy && <p class="muted small">{t('common.loadingSettings')}</p>}
+            <button class="btn ghost" onClick={() => setMode('list')}><span>{t('common.back')}</span></button>
+          </>
+        )}
+      </section>
+    </div>
   );
 }
 
@@ -278,12 +423,12 @@ function diff(p: Profile): Partial<Profile> {
   return out;
 }
 
-function summary(fields: SchemaField[], p: Profile): string {
+function summary(fields: SchemaField[], p: Profile, from: string): string {
   const lab = (name: keyof Profile, v: string) => {
     const f = fields.find((x) => x.name === name);
     return f && 'options' in f ? f.options.find((o) => o.value === v)?.label ?? v : v;
   };
-  return [lab('transport', p.transport), p.interests.map((i) => lab('interests', i)).join(', ') || t('route.anything'), fmtMin(p.timeBudgetMinutes)].join(' · ');
+  return [from, lab('transport', p.transport), p.interests.map((i) => lab('interests', i)).join(', ') || t('route.anything'), fmtMin(p.timeBudgetMinutes)].join(' · ');
 }
 
 
@@ -319,7 +464,7 @@ export function RouteBuilt() {
     const c = new AbortController();
     setErr(null);
     api.routes({ origin, profile: prof, seen: seen.value, include: ids }, c.signal)
-      .then((r) => { rememberPlaces(r.stops.flatMap((s) => s.points.map((x) => x.place))); built.value = { route: r, origin, prof }; })
+      .then((r) => { rememberPlaces(r.stops.flatMap((s) => s.points.map((x) => x.place))); built.value = { route: r, origin, prof }; addRouteVisit(built.value); })
       .catch((e) => { if (!c.signal.aborted) setErr(errorText(e)); });
     return () => c.abort();
   }, [want, attempt]);
@@ -346,7 +491,15 @@ export function RouteBuilt() {
   });
   const dashed = !r.geometry || r.geometry.length < 2;
   const line: [number, number][] = dashed ? [[b.origin.lat, b.origin.lon], ...mapPlaces.map((m) => [m.lat, m.lon] as [number, number])] : r.geometry!;
-  const nObjects = r.stops.reduce((a, s) => a + Math.max(1, s.points.length), 0);
+  const stopPlaces = (s: Route['stops'][number]) => s.places ?? s.points;
+  const nObjects = r.stops.reduce((a, s) => a + Math.max(1, stopPlaces(s).length), 0);
+  // итоги берём у сервера (дорога = Σ ноги + Σ внутри остановок + возврат; всего = дорога + осмотр); без них — по ногам
+  const legsKnown = r.stops.every((s) => s.legMinutes != null);
+  const roadMin = r.walkMinutes ?? (legsKnown ? r.stops.reduce((a, s) => a + (s.legMinutes ?? 0), 0) : null);
+  const visitMin = r.visitMinutes ?? r.stops.reduce((a, s) => a + s.visitMinutes, 0);
+  const totalMin = r.totalMinutes ?? (roadMin != null ? roadMin + visitMin : null);
+  const totalLine = roadMin != null && totalMin != null ? t('route.total', { t: fmtMin(totalMin), road: fmtMin(roadMin), visit: fmtMin(visitMin) })
+    : totalMin != null ? `≈ ${fmtMin(totalMin)}` : '?';
   const how = b.prof.transport === 'car' ? t('common.byCar') : t('common.walking');
   const open = (id: string) => go(`/place/${encodeURIComponent(id)}`);
   const saved = isRouteSaved(r);
@@ -370,8 +523,8 @@ export function RouteBuilt() {
         onSelect={open} fitNearest={mapPlaces.length} />
       <h2 class="route-title">{distanceM(b.origin, NOVGOROD) < 2500 ? t('route.center') : t('route.yours')}</h2>
       <div class="route-metrics">
-        <span><Icon name="clock" />≈ {r.totalMinutes != null ? fmtMin(r.totalMinutes) : '?'}</span>
-        <span><Icon name="building" />{t('common.objects', { n: nObjects })}</span>
+        <span><Icon name="building" />{t('common.stops', { n: r.stops.length })} · {t('common.places', { n: nObjects })}</span>
+        <span><Icon name="clock" />{totalLine}</span>
         {r.totalMeters != null && <span><Icon name="loc" />{fmtDist(r.totalMeters)}</span>}
         <span><Icon name={b.prof.transport === 'car' ? 'car' : 'walk'} />{b.prof.transport === 'car' ? t('common.car') : t('common.walking')}</span>
       </div>
@@ -390,7 +543,7 @@ export function RouteBuilt() {
                     {s.legMinutes != null ? `≈ ${fmtMin(s.legMinutes)} ${how}` : t('route.noRoad')}{s.legMeters != null ? ` · ${fmtDist(s.legMeters)}` : ''}
                     {t('route.visitRow', { t: fmtMin(s.visitMinutes) })}
                   </small>
-                  {s.points.length > 1 && <small class="pick-why">{t('route.near', { x: s.points.slice(1).map((x) => x.place.name).join(', ') })}</small>}
+                  {stopPlaces(s).length > 1 && <ul class="stop-places" aria-label={t('route.inStop')}>{stopPlaces(s).map((x, k) => <li key={x.place.id}>{x.place.name}{k > 0 && x.walkMinutes != null ? <small> · {fmtMin(x.walkMinutes)}{x.walkMeters != null ? `, ${fmtDist(x.walkMeters)}` : ''}</small> : null}</li>)}</ul>}
                 </span>
                 <span class="rthumb">{pl?.photo ? <img src={pl.photo} alt="" loading="lazy" /> : <Icon name={kindIcon(pl?.kind ?? 'place')} />}</span>
               </button>

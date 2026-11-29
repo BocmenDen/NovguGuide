@@ -248,6 +248,18 @@ public sealed class StoryEngine
             foreach (var w in r.Warnings.Where(V1Map.IsInternal)) log.LogInformation("Story {ObjectId} note: {Warning}", id, Regex.Replace(w, @"-?\d{1,3}\.\d{3,}", "…"));
             if (r.Steps.Count == 0 && r.Warnings.Any(w => w.StartsWith("Рассказчик недоступен")))
                 throw ProviderException.Unavailable("story-llm", "Модель рассказа сейчас недоступна. Повторите позже.");
+            // источников нет вовсе — не пустой ответ, а минимальная справка из известного наверняка («известно немного») и карта рядом
+            if (r.Steps.Count == 0 && r.Warnings.Any(w => w.StartsWith("Не нашлось источников", StringComparison.Ordinal)))
+            {
+                var little = await SparseStory.BuildAsync(catalog, photos, id, obj, profile.Language, quick.Essence, quick.Cover, seenObjects, timeout.Token);
+                if (emit is not null)
+                {
+                    await emit("block", new Dictionary<string, object?> { ["block"] = little.Blocks[0] });
+                    if (little.Map is not null) await emit("map", new Dictionary<string, object?> { ["map"] = little.Map });
+                    await emit("done", new Dictionary<string, object?> { ["story"] = little });
+                }
+                return little;
+            }
             var story = V1Map.Story(r, obj, id, profile.Language, profile, seenObjects);
             // модель не дала сути / обложки не нашлось — то, что уже показали в object
             if (story.Essence is null && quick.Essence is not null) story.Essence = quick.Essence;

@@ -72,3 +72,17 @@
 .empty-sketch { width: 220px; color: var(--ink-2); opacity: .55; margin-top: 8px; }
 .corner-sketch { width: 200px; align-self: flex-end; color: var(--ink-2); opacity: .5; margin-top: 8px; }
 .sketch { display: block; height: auto; }
+
+/* ---------- читаемость (В6): зоны нажатия ≥ 44 px, шрифт кнопок, фактура под текстом ---------- */
+button, .btn, .chip, .seg button, .tabs button, .seg3 button, .seg-full button { font-family: var(--font-text); }
+.chip, .seg button, .tabs button, .seg3 button, .lang-switch button, .link-sm, .pick-more, .more-link, .route-sum { min-height: 44px; }
+.chip { align-items: center; }
+.chip.static { min-height: 0; }
+.lang-switch button { min-width: 44px; }
+.check { min-height: 44px; }
+.save, .ib { min-width: 44px; min-height: 44px; }
+.card, .pcard, .pick, .rcard, .bubble, .search { background-color: var(--card); }
+.mark, .stars { font-family: var(--font-text); }
+.link-sm, .more-link, .pick-more { display: inline-flex; align-items: center; }
+/* реплика Оттиса — не длиннее двух строк; длинное — обычным текстом рядом */
+.bubble.clamp2 > span, .bubble.clamp2 > p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 0; }

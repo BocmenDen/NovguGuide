@@ -15,6 +15,26 @@ public sealed class PlaceDescriber(HttpClient http, GuideOptions guide, ILogger<
 {
     readonly ConcurrentDictionary<string, string> memo = new();
 
+    /// <summary>Описания, которые уже в памяти (без сети): быстрый путь, пока остальное догружается.</summary>
+    public Dictionary<string, string> Cached(IReadOnlyList<ObjectRef> places, string language)
+    {
+        var lang = language == "en" ? "en" : "ru";
+        var result = new Dictionary<string, string>();
+        foreach (var o in places) if (memo.TryGetValue(lang + "|" + o.Id, out var m)) result[o.Id] = m;
+        return result;
+    }
+
+    /// <summary>
+    /// Описания не дольше <paramref name="waitSeconds"/>: что не успело — догружается в фоне (до тайм-аута источников) и будет
+    /// в следующем ответе; клиент не ждёт сеть ради подписи.
+    /// </summary>
+    public async Task<Dictionary<string, string>> DescribeFastAsync(IReadOnlyList<ObjectRef> places, string language, double waitSeconds, CancellationToken ct)
+    {
+        var load = DescribeAsync(places, language, CancellationToken.None);
+        try { return await load.WaitAsync(TimeSpan.FromSeconds(waitSeconds), ct); }
+        catch (TimeoutException) { return Cached(places, language); }
+    }
+
     public async Task<Dictionary<string, string>> DescribeAsync(IReadOnlyList<ObjectRef> places, string language, CancellationToken ct)
     {
         var result = new Dictionary<string, string>();

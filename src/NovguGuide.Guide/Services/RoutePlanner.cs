@@ -16,6 +16,8 @@ public sealed class PlanStop
     public string Name => Complex ?? Members[0].Object.Name;
     /// <summary>Обязательная точка («Ещё»): входит в маршрут даже сверх бюджета, не убирается ради ограничений.</summary>
     public bool Required { get; init; }
+    /// <summary>Осмотр каждого места остановки, мин (по id); сумма = VisitSeconds. null — поровну.</summary>
+    public Dictionary<string, int>? VisitById { get; init; }
     /// <summary>Не по интересам посетителя: берётся только добором — когда ни одно место по интересам уже не влезает.</summary>
     public bool Filler { get; init; }
 }

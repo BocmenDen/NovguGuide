@@ -46,9 +46,10 @@ public static class V1Endpoints
         v1.MapGet("/profile/schema", (string? lang) => Results.Json(ProfileSchema(lang == "en" ? "en" : "ru")))
             .WithMetadata(new V1Endpoint()).WithSummary("Поля профиля с вариантами и подписями для экранов");
 
-        v1.MapGet("/objects", async (string? query, string? lat, string? lon, int? radius, int? limit, string? lang, DiscoveryService svc, ProviderSet providers, PlacePhotos photos, CancellationToken ct) =>
+        v1.MapGet("/objects", async (string? query, string? lat, string? lon, int? radius, int? limit, string? lang, string? bbox, DiscoveryService svc, ProviderSet providers, PlacePhotos photos, CancellationToken ct) =>
             {
                 V1Lang.Set(lang);
+                if (!string.IsNullOrWhiteSpace(bbox)) return await ByBoxAsync(bbox, limit, query, lat, lon, radius, providers, photos, ct);
                 var at = Point(lat, lon, "lat", "lon", required: false);
                 var n = Math.Clamp(limit ?? 10, 1, InputLimits.MaxSearchLimit);
                 var r = radius ?? NearbyPlaces.DefaultRadius;
@@ -82,8 +83,12 @@ public static class V1Endpoints
             {
                 var profile = Profile.From(req.Profile);
                 var origin = Origin(req.Origin);
-                var s = await svc.SuggestAsync(new RouteRequest { Origin = origin, Preferences = profile.ToPreferences(), History = Seen(req.Seen) }, ct, MaxSuggest);
-                var see = await describer.DescribeAsync(s.Points.Select(p => p.Object).ToList(), profile.Language, ct);
+                var must = (req.MustInclude ?? []).Select(x => x?.Trim() ?? "").Where(x => x.Length > 0).Distinct().ToList();
+                if (must.Count > MaxInclude || must.Any(x => x.Length > 64))
+                    throw new GuideValidationException($"mustInclude — не больше {MaxInclude} ID объектов.", new Dictionary<string, string[]> { ["mustInclude"] = [$"До {MaxInclude} ID."] });
+                var constraints = must.Count == 0 ? null : new RouteConstraints { MustVisitObjectIds = must };
+                var s = await svc.SuggestAsync(new RouteRequest { Origin = origin, Preferences = profile.ToPreferences(), History = Seen(req.Seen), Constraints = constraints }, ct, MaxSuggest);
+                var see = await describer.DescribeFastAsync(s.Points.Select(p => p.Object).ToList(), profile.Language, DescribeWaitSeconds, ct);
                 // причина по данным: росписи, предания, вид — только если о них говорит описание места
                 var interests = profile.ToPreferences().Interests;
                 foreach (var p in s.Points)
@@ -93,9 +98,23 @@ public static class V1Endpoints
                 }
                 var result = V1Map.Suggest(s, profile.Language, see);
                 await photos.FillPlacesAsync(result.Points.Select(p => p.Place), providers.Catalog, PhotoWaitSeconds, ct);
+                // рядом мало — другие районы старта
+                if (s.SparseHere)
+                {
+                    var starts = await svc.StartsAsync(new RouteRequest { Origin = origin, Preferences = profile.ToPreferences(), History = Seen(req.Seen) }, ct, excludeNearMeters: 600);
+                    if (starts.Count > 0) result.Starts = V1Map.Starts(starts);
+                }
                 return result;
             })
             .WithMetadata(new V1Endpoint()).WithSummary("Маршрут, шаг 1: 8–15 мест по интересам; preselected — те, что влезают в timeBudgetMinutes").Produces<RouteSuggestV1>();
+
+        v1.MapPost("/routes/starts", async (StartsRequestV1 req, RouteService svc, CancellationToken ct) =>
+            {
+                var profile = Profile.From(req.Profile);
+                var starts = await svc.StartsAsync(new RouteRequest { Origin = Origin(req.Origin), Preferences = profile.ToPreferences(), History = Seen(req.Seen) }, ct);
+                return new StartsV1 { Starts = V1Map.Starts(starts) };
+            })
+            .WithMetadata(new V1Endpoint()).WithSummary("Откуда начать: 1–3 района с самым большим числом ценных мест в ~800 м (значимость × интерес, без виденного)").Produces<StartsV1>();
 
         v1.MapPost("/routes", async (RouteRequestV1 req, RouteService svc, PlacePhotos photos, ProviderSet providers, CancellationToken ct) =>
             {
@@ -116,7 +135,36 @@ public static class V1Endpoints
     public const int MaxSuggest = 15;
     /// <summary>Сколько /objects ждёт фото из сети (остальные догрузятся в фоне к следующему запросу), с.</summary>
     public const double PhotoWaitSeconds = 3;
-    public const int MaxInclude = 20;
+    public const int MaxInclude = 40;
+    /// <summary>Сколько /routes/suggest ждёт описания «что увидите» из сети, с (остальное — к следующему запросу).</summary>
+    public const double DescribeWaitSeconds = 1.0;
+
+    /// <summary>Максимальная диагональ области карты, м: больше — это уже не «видимая область».</summary>
+    public const int MaxBoxDiagonal = 12000;
+
+    /// <summary>GET /objects?bbox=s,w,n,e: значимые места видимой области карты (мелочь отсеяна), из каталога города в памяти.</summary>
+    static async Task<ObjectsResultV1> ByBoxAsync(string bbox, int? limit, string? query, string? lat, string? lon, int? radius, ProviderSet providers, PlacePhotos photos, CancellationToken ct)
+    {
+        if (!string.IsNullOrWhiteSpace(query) || !string.IsNullOrWhiteSpace(lat) || !string.IsNullOrWhiteSpace(lon) || radius is not null)
+            throw new GuideValidationException("bbox не сочетается с query, lat, lon, radius.", new Dictionary<string, string[]> { ["bbox"] = ["Либо bbox, либо query/lat/lon/radius."] });
+        var parts = bbox.Split(',', StringSplitOptions.TrimEntries);
+        var nums = new double[4];
+        if (parts.Length != 4 || parts.Where((p, i) => !double.TryParse(p, NumberStyles.Float, CultureInfo.InvariantCulture, out nums[i])).Any())
+            throw new GuideValidationException("bbox — четыре числа через запятую: юг,запад,север,восток.", new Dictionary<string, string[]> { ["bbox"] = ["Например 58.51,31.26,58.53,31.29."] });
+        var (s, w, n, e) = (nums[0], nums[1], nums[2], nums[3]);
+        Check(new GeoPoint(s, w), "bbox"); Check(new GeoPoint(n, e), "bbox");
+        if (s >= n || w >= e)
+            throw new GuideValidationException("bbox: юг меньше севера, запад меньше востока.", new Dictionary<string, string[]> { ["bbox"] = ["Порядок: юг,запад,север,восток."] });
+        var diagonal = Geo.DistanceMeters(new GeoPoint(s, w), new GeoPoint(n, e));
+        if (diagonal > MaxBoxDiagonal)
+            throw new GuideValidationException("bbox слишком большой.", new Dictionary<string, string[]> { ["bbox"] = [$"Диагональ не больше {MaxBoxDiagonal / 1000} км."] });
+        var count = Math.Clamp(limit ?? 50, 1, 100);
+        var center = new GeoPoint((s + n) / 2, (w + e) / 2);
+        var items = await providers.Catalog.NearbyAsync(center, (int)Math.Ceiling(diagonal / 2) + 50, 600, ct);
+        var found = NearbyPlaces.RankBox(items, s, w, n, e, count).Select(c => c.Object.Plain()).ToList();
+        await photos.FillAsync(found, 0.5, ct);   // что в кэше — есть, остальное догрузится к следующему запросу: карта не ждёт сеть
+        return new ObjectsResultV1 { Objects = found.Select(o => V1Map.Place(o, V1Lang.Current)).ToList() };
+    }
 
     static GeoPoint Origin(LatLonV1? o) => o?.Lat is double la && o.Lon is double lo
         ? Check(new GeoPoint(la, lo), "origin")

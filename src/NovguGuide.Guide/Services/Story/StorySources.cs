@@ -104,6 +104,36 @@ public sealed class StorySources(HttpClient http, GuideOptions guide, StoryOptio
             if (!queries.Concat(cache.Queries).Any(x => FastText.Jaccard(x, q) >= 0.6)) queries.Add(q);
         r.Queries.AddRange(queries);
 
+        await SearchAndRead(queries, ours, cache, r, clock, ct);
+        // малоизвестное место: по обычным запросам ничего — шире (название + улица, прежние названия, название + город), один раз
+        if (needGeneral && cache.Pages.Count == 0 && await wikiTask is null && !r.Warnings.Skip(warnedBefore).Any(IsSourceFailure))
+        {
+            var broad = BroadQueries(obj).Where(q => !queries.Concat(cache.Queries).Any(x => FastText.Jaccard(x, q) >= 0.8)).ToList();
+            if (broad.Count > 0)
+            {
+                queries.AddRange(broad);
+                r.Queries.AddRange(broad);
+                await SearchAndRead(broad, ours, cache, r, clock, ct);
+            }
+        }
+        if (await wikiTask is { } wiki && cache.Pages.All(x => !x.IsWikipedia))
+        {
+            var windows = FragmentSelector.Windows(wiki.Text);
+            if (windows.Count > 0)
+                cache.Pages.Insert(0, new CachedPage { Url = wiki.Source.Url, Title = wiki.Source.Title + " — Википедия", Query = "wikipedia", SearchScore = 0.8, IsWikipedia = true, FetchedAt = DateTimeOffset.UtcNow, Windows = windows });
+        }
+        // запросы запоминаем только после удачного поиска — иначе повтор отсеял бы их как «уже искали»
+        var failed = r.Warnings.Skip(warnedBefore).Any(IsSourceFailure);
+        if (!failed) cache.Queries.AddRange(queries);
+        MarkCovered(cache, asked, failed, DateTimeOffset.UtcNow);
+        cache.UpdatedAt = DateTimeOffset.UtcNow;
+        SaveCache(cache);
+        return cache;
+    }
+
+    /// <summary>Поиск по запросам и чтение найденных страниц в кэш источников объекта (страницы — из общего кэша по URL или одним extract).</summary>
+    async Task SearchAndRead(List<string> queries, System.Text.RegularExpressions.Regex ours, ObjectSourceCache cache, StoryResult r, Func<double> clock, CancellationToken ct)
+    {
         var searches = await Task.WhenAll(queries.Select(q => SafeSearch(q, r, ct)));
         r.Timings["search"] = Math.Round(clock(), 2);
         var hits = searches.SelectMany(s => s).ToList();
@@ -145,19 +175,21 @@ public sealed class StorySources(HttpClient http, GuideOptions guide, StoryOptio
             if (keep.Count == 0) continue;
             cache.Pages.Add(new CachedPage { Url = page.Url, Title = page.Title, Query = page.Query, SearchScore = page.SearchScore, FetchedAt = DateTimeOffset.UtcNow, Windows = keep });
         }
-        if (await wikiTask is { } wiki && cache.Pages.All(x => !x.IsWikipedia))
-        {
-            var windows = FragmentSelector.Windows(wiki.Text);
-            if (windows.Count > 0)
-                cache.Pages.Insert(0, new CachedPage { Url = wiki.Source.Url, Title = wiki.Source.Title + " — Википедия", Query = "wikipedia", SearchScore = 0.8, IsWikipedia = true, FetchedAt = DateTimeOffset.UtcNow, Windows = windows });
-        }
-        // запросы запоминаем только после удачного поиска — иначе повтор отсеял бы их как «уже искали»
-        var failed = r.Warnings.Skip(warnedBefore).Any(IsSourceFailure);
-        if (!failed) cache.Queries.AddRange(queries);
-        MarkCovered(cache, asked, failed, DateTimeOffset.UtcNow);
-        cache.UpdatedAt = DateTimeOffset.UtcNow;
-        SaveCache(cache);
-        return cache;
+    }
+
+    /// <summary>
+    /// Широкие запросы для места, о котором обычный поиск ничего не дал: название + улица + город, прежние и другие названия + город,
+    /// название + город. Только по данным объекта (без привязки к конкретным местам); не больше трёх.
+    /// </summary>
+    public static List<string> BroadQueries(StoryObject obj)
+    {
+        var city = obj.City;
+        var list = new List<string>();
+        if (!string.IsNullOrWhiteSpace(obj.Hint)) list.Add($"{obj.Name} {obj.Hint} {city}");
+        foreach (var a in obj.Aliases.Where(a => a.Split(' ').Length >= 1 && !string.Equals(a, obj.Name, StringComparison.OrdinalIgnoreCase)).Take(2))
+            list.Add($"{a} {city}");
+        list.Add($"{obj.Name} {city}");
+        return list.Select(q => System.Text.RegularExpressions.Regex.Replace(q, @"\s+", " ").Trim()).Where(q => q.Split(' ').Length >= 2).Distinct().Take(3).ToList();
     }
 
     async Task<SourceDocument?> SafeWiki(StoryObject obj, StoryResult r, CancellationToken ct)

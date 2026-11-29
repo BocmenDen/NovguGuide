@@ -171,7 +171,7 @@ public static partial class PlaceInterest
 
     static int Variant(string id) { var h = 0; foreach (var ch in id) h = (h * 31 + ch) & 0x7fffffff; return h; }
 
-    static string Noun(string kind, bool en) => en ? kind switch
+    public static string Noun(string kind, bool en) => en ? kind switch
     {
         "temple" => "a historic church", "museum" => "a museum", "monument" => "a monument", "building" => "a historic building",
         "archaeology" => "an archaeological site", "viewpoint" => "a viewpoint", "fortress" => "a fortress", "monastery" => "a monastery",

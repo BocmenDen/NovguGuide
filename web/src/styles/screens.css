@@ -67,5 +67,29 @@
 /* переключатель языка в шапке главной */
 .home .head .lang-switch { margin-left: auto; margin-right: 10px; display: flex; padding: 3px; border: 1.4px solid var(--line); border-radius: 999px; background: var(--card); }
 .lang-switch button { min-width: 38px; padding: 6px 8px; border-radius: 999px; font-size: 13.5px; font-weight: 600; letter-spacing: .04em; color: var(--ink-2); }
-.lang-switch button[aria-checked="true"] { background: var(--accent); color: var(--on-accent); }
-.lang-seg button[aria-checked="true"] { background: var(--accent); color: var(--on-accent); }
+.lang-switch button[aria-checked="true"] { background: var(--btn); color: var(--on-accent); }
+.lang-seg button[aria-checked="true"] { background: var(--btn); color: var(--on-accent); }
+
+/* ---------- этап 1 обновления: карта по области ---------- */
+.map-cap { position: absolute; z-index: 500; top: 10px; left: 12px; right: 64px; margin: 0; padding: 6px 12px; width: fit-content; max-width: calc(100% - 76px); border-radius: 999px; background: var(--bubble); border: 1.4px solid var(--line); font-size: 13px; color: var(--ink-2); }
+.map-locate { position: absolute; z-index: 500; top: 10px; right: 12px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: var(--bubble); border: 1.5px solid var(--ink); box-shadow: var(--shadow); color: var(--btn); }
+.map-locate svg { width: 24px; height: 24px; }
+.map-spin { position: absolute; z-index: 500; top: 62px; right: 22px; width: 22px; height: 22px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--btn); animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.mk-cluster { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: var(--bubble); border: 2px solid var(--ink); box-shadow: 0 2px 6px rgba(58, 42, 32, .35); }
+.mk-cluster b { font-family: var(--font-text); font-weight: 700; font-size: 15px; color: var(--ink); }
+.selcard { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 12px; border: 1.5px solid var(--ink); border-radius: var(--r); background: var(--bubble); }
+.selcard-x { position: absolute; top: 0; right: 0; }
+.selcard-top { display: flex; gap: 12px; align-items: center; padding-right: 40px; }
+.selcard .place-txt b { font-family: var(--font-head); font-weight: 500; font-size: 17px; display: block; }
+.selcard .place-txt small { display: block; color: var(--ink-2); font-size: 13px; margin-top: 4px; }
+.selcard-acts { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 8px; }
+.btn.sm { min-height: 44px; padding: 8px 8px; font-size: 14px; border-radius: 12px; gap: 6px; box-shadow: none; }
+.btn.sm svg { width: 18px; height: 18px; margin: 0 !important; }
+.btn.sm span { flex: initial; }
+.btn.ghost.on { background: var(--accent-soft); border-color: var(--btn); color: var(--btn-d); }
+.map-empty { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.map-empty p { margin: 0; color: var(--ink-2); }
+.selcard-acts .btn.sm { flex-direction: column; justify-content: center; gap: 2px; min-height: 58px; padding: 6px 4px; font-size: 13.5px; line-height: 1.15; text-align: center; }
+.selcard-acts .btn.sm span { text-align: center; }
+.btn.sm { justify-content: center; }

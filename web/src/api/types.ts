@@ -174,7 +174,7 @@ export type StoryEvent =
   | { type: 'error'; code: ErrorCode; message: string; traceId: string };
 
 // ---------- Маршрут ----------
-export interface RoutePoint { place: Place; level: Level; reason: string }
+export interface RoutePoint { place: Place; level: Level; reason: string; /** переход от предыдущего места этой остановки */ walkMinutes?: number | null; walkMeters?: number | null; visitMinutes?: number }
 export interface RouteStop {
   order: number;
   name: string;
@@ -183,6 +183,9 @@ export interface RouteStop {
   legMinutes: number | null;
   legMeters: number | null;
   points: RoutePoint[];
+  /** контракт этапа 1: места остановки (points — устаревший алиас) и итоги по остановке */
+  places?: RoutePoint[];
+  walkMinutes?: number | null; walkMeters?: number | null; totalMinutes?: number | null;
 }
 export interface Route {
   stops: RouteStop[];
@@ -190,6 +193,8 @@ export interface Route {
   totalMinutes: number | null;
   /** вся дорога, м */
   totalMeters: number | null;
+  /** итоги сервера (дорога = Σ ноги + Σ внутри остановок + возврат; всего = дорога + осмотр) */
+  walkMinutes?: number | null; visitMinutes?: number | null; returnMinutes?: number | null; returnMeters?: number | null;
   /** черновик 3: линия по дорогам [[lat, lon], …]; null — рисовать пунктир по точкам */
   geometry: [number, number][] | null;
   message: string | null;
@@ -203,14 +208,22 @@ export interface SuggestPoint {
   see: string;
   visitMinutes: number;
   preselected: boolean;
+  /** точка пользователя («В маршрут»): молча снять нельзя — снятие убирает её из набора */
+  required?: boolean;
 }
 /** До 15 точек; preselected идут первыми и уже в порядке обхода. */
-export interface SuggestResult { points: SuggestPoint[]; message: string | null; warnings: string[] }
+export interface SuggestEstimate { stops: number; places: number; walkMinutes: number; visitMinutes: number; totalMinutes: number; totalMeters: number }
+export interface SuggestResult { points: SuggestPoint[]; message: string | null; warnings: string[]; /** итог по предвыбранным */ estimate?: SuggestEstimate | null; /** Б3: когда рядом пусто — 1–3 района, откуда лучше начать */ starts?: StartArea[] }
 
-export interface SuggestRequest { origin: LatLon; profile: Profile; seen: Seen }
+/** Район, откуда стоит начать: центр, название, сколько подходящих мест рядом (~800 м), минуты пешком и на машине. */
+export interface StartArea { title: string; center: LatLon; count: number; examples: { id: string; name: string; kind: string }[]; walkMinutes: number | null; carMinutes: number | null }
+export interface StartsRequest { origin: LatLon; profile: Profile; seen: Seen }
+
+/** mustInclude (Б2) — точки, добавленные с карты: всегда в предложении, предвыбраны, считаются в бюджете. */
+export interface SuggestRequest { origin: LatLon; profile: Profile; seen: Seen; mustInclude?: string[] }
 /** include — не больше MAX_INCLUDE id; с include сервер строит ровно по этим точкам, оптимальный порядок, без возврата в начало. */
 export interface RouteRequest { origin: LatLon; profile: Profile; seen: Seen; include?: string[] }
-export const MAX_INCLUDE = 20;
+export const MAX_INCLUDE = 40;
 
 // ---------- Ошибки ----------
 export type ErrorCode =

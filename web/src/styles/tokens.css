@@ -7,9 +7,11 @@
   --line: #dccbb8;
   --ink: #3a2a20;
   --ink-2: #6b574a;
-  --muted: #9a8574;
+  --muted: #746253;
   --accent: #b8643f;
   --accent-d: #9a4f2f;
+  --btn: #a14e30;   /* кнопки и выбранные чипы: контраст с --on-accent ≈ 5,8:1 */
+  --btn-d: #823d24;
   --accent-soft: #ecd3c2;
   --on-accent: #fff8f1;
   --desk: #e9dfd2; /* фон вокруг колонки на ПК */

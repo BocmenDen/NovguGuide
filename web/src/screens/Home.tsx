@@ -22,7 +22,7 @@ export function Home() {
       </header>
 
       <section class="hello">
-        <Ottis mode="stamp" width={100} class="hello-ottis" />
+        <Ottis mode="stamp" width={92} class="hello-ottis" />
         <Bubble tail="side" class="hello-bubble"><Typewriter phrases={[t('home.say1'), t('home.say2'), t('home.say3')]} /></Bubble>
       </section>
 

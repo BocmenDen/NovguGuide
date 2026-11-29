@@ -14,7 +14,11 @@ public static partial class PlaceValue
     /// <summary>Известность места (sitelinks Wikidata), если её знает сервер; null — нет данных (тесты, mock).</summary>
     public static Func<ObjectRef, int?>? SitelinksLookup { get; set; }
 
+    /// <summary>Просмотры статьи Википедии в месяц (среднее за год), если их знает сервер; null — нет данных.</summary>
+    public static Func<ObjectRef, int?>? ViewsLookup { get; set; }
+
     static int? Sitelinks(ObjectRef o) => o.Sitelinks ?? SitelinksLookup?.Invoke(o);
+    static int? Views(ObjectRef o) => ViewsLookup?.Invoke(o);
     public static int? KnownSitelinks(ObjectRef o) => Sitelinks(o);
 
     /// <summary>Значимость без интересов, 0..1: теги каталога (охрана, статьи) и известность (sitelinks Wikidata).</summary>
@@ -23,7 +27,15 @@ public static partial class PlaceValue
         var tags = c.Significance ?? c.Popularity ?? 0.5;
         // известность: 1 статья — 0, ~10 языков — 0,6, 40+ — 1; неизвестно — по тегам (не наказываем за отсутствие данных)
         double? fame = Sitelinks(c.Object) is { } n ? Math.Clamp(Math.Log(1 + Math.Max(0, n - 1)) / Math.Log(40), 0, 1) : null;
-        var s = fame is { } f ? 0.55 * tags + 0.45 * f : tags;
+        // читаемость статьи: 100 просмотров в месяц — 0,44, 3 000 — 0,77, 30 000 — 1
+        double? read = Views(c.Object) is { } v ? Math.Clamp(Math.Log10(1 + v) / 4.5, 0, 1) : null;
+        var s = (fame, read) switch
+        {
+            ({ } f, { } r) => 0.4 * tags + 0.3 * f + 0.3 * r,
+            ({ } f, null) => 0.55 * tags + 0.45 * f,
+            (null, { } r) => 0.6 * tags + 0.4 * r,
+            _ => tags,
+        };
         if (c.Object.Heritage is 1 or 2) s += 0.05;
         return Math.Round(Math.Clamp(s, 0.05, 1), 3);
     }
@@ -55,6 +67,12 @@ public static partial class PlaceValue
         Interest.ViewsPhoto => kind switch { "viewpoint" => 1, "square" => 0.8, "fortress" or "monastery" => 0.8, "temple" or "building" => 0.4, _ => 0 },
         _ => 0,
     };
+
+    /// <summary>Мелочь: скульптура, памятный знак, «просто место» без значимости (нет статьи, охраны). Берётся только по пути и не предвыбирается.</summary>
+    public static bool IsTrifle(CatalogItem c) => PlaceInterest.KindOf(c) is "monument" or "place"
+        && ((c.Significance ?? c.Popularity ?? 0.5) < 0.3
+            // скульптура и «шуточный» памятник: не охраняется, о нём почти нет статей и её мало читают
+            || (c.Object.Heritage is null && Sitelinks(c.Object) is < 3 && (Views(c.Object) ?? 0) < 1500));
 
     /// <summary>Видовая точка без статьи Wikidata (подпись «вид на …», служебная) — не выше ★★.</summary>
     public static bool MinorView(CatalogItem c) => PlaceInterest.KindOf(c) == "viewpoint" && !c.Object.SourceRefs.Any(r => r.StartsWith("wikidata:"));

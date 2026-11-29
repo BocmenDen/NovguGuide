@@ -3,7 +3,7 @@
 import { MAX_INCLUDE } from './types';
 import type {
   ApiErrorBody, ErrorCode, Health, LatLon, ObjectsResult, ProfileSchema, Language, RecognizeResult,
-  Route, RouteRequest, Story, StoryEvent, StoryRequest, SuggestRequest, SuggestResult,
+  Route, RouteRequest, StartArea, StartsRequest, Story, StoryEvent, StoryRequest, SuggestRequest, SuggestResult,
 } from './types';
 import { isMock, mock } from './mock';
 import { readNdjson } from './ndjson';
@@ -131,9 +131,17 @@ export const api = {
   },
 
   /** Поиск по названию и/или рядом с точкой. */
-  objects(p: { query?: string; at?: LatLon; radius?: number; limit?: number; lang?: Language }, signal?: AbortSignal): Promise<ObjectsResult> {
+  /**
+   * bbox = [south, west, north, east], диагональ ≤ 12 км, без lat/lon/radius.
+   */
+  objects(p: { query?: string; at?: LatLon; radius?: number; limit?: number; lang?: Language; bbox?: [number, number, number, number] }, signal?: AbortSignal): Promise<ObjectsResult> {
     if (isMock()) return mock.objects(p);
-    return json('GET', '/objects', { query: { query: p.query, lat: p.at?.lat, lon: p.at?.lon, radius: p.radius == null ? undefined : Math.min(5000, Math.max(100, Math.round(p.radius))), limit: p.limit, lang: p.lang ?? lang.value }, signal, timeoutMs: 30_000 });
+    const common = { query: p.query, limit: p.limit, lang: p.lang ?? lang.value };
+    const near = { lat: p.at?.lat, lon: p.at?.lon, radius: p.radius == null ? undefined : Math.min(5000, Math.max(100, Math.round(p.radius))) };
+    if (!p.bbox) return json('GET', '/objects', { query: { ...common, ...near }, signal, timeoutMs: 30_000 });
+    // контракт: bbox не совмещается с lat/lon/radius. Старый сервер bbox не знает и ответит 400 — тогда берём центр + radius.
+    return json<ObjectsResult>('GET', '/objects', { query: { ...common, bbox: p.bbox.map((v) => v.toFixed(5)).join(',') }, signal, timeoutMs: 30_000 })
+      .catch((e) => { if (e instanceof ApiError && e.code === 'bad_request' && p.at) return json<ObjectsResult>('GET', '/objects', { query: { ...common, ...near }, signal, timeoutMs: 30_000 }); throw e; });
   },
 
   async recognize(photo: Blob, at: LatLon | null, signal?: AbortSignal): Promise<RecognizeResult> {
@@ -177,6 +185,13 @@ export const api = {
 
   routesSuggest(req: SuggestRequest, signal?: AbortSignal): Promise<SuggestResult> {
     return isMock() ? mock.routesSuggest() : json('POST', '/routes/suggest', { body: req, signal });
+  },
+
+  /** Б3: откуда начать, когда рядом пусто. Пока эндпойнта нет — пустой список (экран просто не покажет карточки). */
+  async routesStarts(req: StartsRequest, signal?: AbortSignal): Promise<StartArea[]> {
+    if (isMock()) return mock.routesStarts();
+    try { return (await json<{ starts: StartArea[] }>('POST', '/routes/starts', { body: req, signal })).starts ?? []; }
+    catch (e) { if (e instanceof ApiError && (e.status === 404 || e.status === 405)) return []; throw e; }
   },
 
   routes(req: RouteRequest, signal?: AbortSignal): Promise<Route> {

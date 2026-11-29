@@ -141,7 +141,7 @@ details p { font-size: 15px; margin-top: 4px; }
 .x-thennow { display: flex; flex-direction: column; gap: 8px; }
 .seg { display: inline-flex; align-self: flex-start; border: 1.5px solid var(--line); border-radius: 999px; padding: 3px; }
 .seg button { padding: 5px 14px; border-radius: 999px; font-size: 14px; }
-.seg button[aria-selected="true"] { background: var(--accent); color: var(--on-accent); }
+.seg button[aria-selected="true"] { background: var(--btn); color: var(--on-accent); }
 
 /* хронология, фото, факты, источники, часы */
 .f-timeline.big p { font-size: 16px; }
@@ -165,7 +165,7 @@ details p { font-size: 15px; margin-top: 4px; }
 /* «Куда дальше» */
 .next { display: flex; flex-direction: column; gap: 10px; }
 .next-map { height: 230px; border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); }
-.mk-badge { position: absolute; left: 50%; top: -9px; transform: translateX(-50%); padding: 0 5px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 10px; line-height: 15px; white-space: nowrap; font-weight: 700; }
+.mk-badge { position: absolute; left: 50%; top: -9px; transform: translateX(-50%); padding: 0 5px; border-radius: 999px; background: var(--btn); color: var(--on-accent); font-size: 10px; line-height: 15px; white-space: nowrap; font-weight: 700; }
 .next-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
 .next-list button { width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
 .next-txt { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 3px; }
@@ -187,7 +187,7 @@ details p { font-size: 15px; margin-top: 4px; }
 /* референс: вкладки — пилюли в строку, выбранная терракотой; «Ключевые даты» — линия с узлами, дата крупно */
 .tabs { background: transparent; backdrop-filter: blur(6px); }
 .tabs button { border: 1.4px solid var(--line); background: var(--card); color: var(--ink); }
-.tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.tabs button[aria-selected="true"] { background: var(--btn); border-color: var(--btn); color: var(--on-accent); }
 .f-timeline::before { background: var(--accent); opacity: .55; width: 1.6px; left: 5px; }
 .f-timeline li::before { background: var(--accent); border-color: var(--paper); box-shadow: 0 0 0 1.6px var(--accent); width: 9px; height: 9px; left: -17px; }
 .f-timeline time { font-size: 19px; line-height: 1.2; color: var(--ink); }

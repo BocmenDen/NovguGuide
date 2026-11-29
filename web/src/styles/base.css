@@ -19,7 +19,7 @@ img { max-width: 100%; display: block; }
   background: image-set(url(/bg-paper.webp) type("image/webp"), url(/bg-paper.jpg) type("image/jpeg")) center / cover no-repeat,
     var(--paper-texture);
   background-size: cover, var(--paper-texture-size);
-  opacity: .55; pointer-events: none;
+  opacity: .32; pointer-events: none;
 }
 .screen {
   min-height: 100dvh; padding: 12px var(--gutter) calc(var(--nav-h) + var(--safe-b) + 22px);

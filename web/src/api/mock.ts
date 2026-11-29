@@ -1,6 +1,6 @@
 // Мок-режим: ?mock=1 в адресе (запоминается до ?mock=0) или VITE_MOCK=1 (npm run dev:mock).
 // Ответы — из web/mocks/*.json (их собирает scripts/build-mocks.mjs из реальных примеров). JSON грузится лениво.
-import type { Health, LatLon, ObjectsResult, Place, ProfileSchema, Route, RouteRequest, Story, StoryEvent, SuggestResult } from './types';
+import type { StartArea, Health, LatLon, ObjectsResult, Place, ProfileSchema, Route, RouteRequest, Story, StoryEvent, SuggestResult } from './types';
 import { distanceM } from '../lib/geo';
 import { store } from '../lib/storage';
 
@@ -84,6 +84,14 @@ export const mock = {
   async routesSuggest(): Promise<SuggestResult> {
     await delay(1200);
     return clone((await import('../../mocks/routes-suggest.json')).default as unknown as SuggestResult);
+  },
+
+  async routesStarts(): Promise<StartArea[]> {
+    await delay(500);
+    return [
+      { title: 'Кремль и Ярославово дворище', center: { lat: 58.5208, lon: 31.2755 }, count: 14, examples: [{ id: 'm1', name: 'Софийский собор', kind: 'temple' }, { id: 'm2', name: 'Кремль', kind: 'fortress' }, { id: 'm3', name: 'Грановитая палата', kind: 'building' }], walkMinutes: 79, carMinutes: 12 },
+      { title: 'Юрьев монастырь', center: { lat: 58.4875, lon: 31.2805 }, count: 6, examples: [{ id: 'm4', name: 'Георгиевский собор', kind: 'temple' }, { id: 'm5', name: 'Юрьев монастырь', kind: 'monastery' }], walkMinutes: 95, carMinutes: 14 },
+    ];
   },
 
   async routes(req: RouteRequest): Promise<Route> {

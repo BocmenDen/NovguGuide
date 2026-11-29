@@ -108,7 +108,7 @@ public sealed partial class EnglishPass
     {
         var t = text.Trim();
         if (WikiSuffix().Match(t) is { Success: true } m) return "Wikipedia (Russian): " + PlaceNames.Translit(m.Groups[1].Value.Trim());
-        return PlaceNames.Translit(t);
+        return PlaceNames.En(null, t);   // название места (районы старта) — по реестру имён, иначе транслит
     }
 
     [GeneratedRegex(@"\b(1[0-9]{3}|20[0-9]{2})\b")] private static partial Regex Year();

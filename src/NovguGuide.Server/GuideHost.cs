@@ -91,6 +91,7 @@ public static class GuideHost
                         // известность мест (sitelinks Wikidata) — для ценности в подборе и маршруте; потом фото ленты «рядом»
                         var fame = app.Services.GetRequiredService<V1.PlaceFame>();
                         NovguGuide.Guide.Services.PlaceValue.SitelinksLookup = fame.Sitelinks;
+                        NovguGuide.Guide.Services.PlaceValue.ViewsLookup = fame.Views;
                         NovguGuide.Guide.Services.PlaceNames.LabelLookup = fame.Label;
                         await fame.WarmAsync(city.Select(c => c.Object));
                         await app.Services.GetRequiredService<V1.PlacePhotos>().WarmAsync(city.Select(c => c.Object));   // фото ленты «рядом» — заранее

@@ -68,19 +68,19 @@
 /* ---------- кнопки ---------- */
 .btn {
   display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 17px 22px; border-radius: 14px;
-  background: var(--accent); color: var(--on-accent); font-family: var(--font-head); font-size: 19px; box-shadow: 0 3px 0 var(--accent-d);
+  background: var(--btn); color: var(--on-accent); font-family: var(--font-text); font-weight: 700; font-size: 18px; box-shadow: 0 3px 0 var(--btn-d);
 }
-.btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--accent-d); }
+.btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--btn-d); }
 .btn span { flex: 1; text-align: center; }
 .btn svg { width: 24px; height: 24px; }
 .btn.ghost { background: var(--card); color: var(--ink); border: 1.5px solid var(--line); box-shadow: none; }
 
 .photo {
   display: flex; align-items: center; gap: 18px; padding: 28px 22px; border-radius: 16px;
-  background: var(--accent); color: var(--on-accent); box-shadow: 0 3px 0 var(--accent-d), var(--shadow);
+  background: var(--btn); color: var(--on-accent); box-shadow: 0 3px 0 var(--btn-d), var(--shadow);
   font-family: var(--font-head); font-size: 23px; transition: transform .1s;
 }
-.photo:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--accent-d); }
+.photo:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--btn-d); }
 .photo svg { width: 42px; height: 42px; flex-shrink: 0; }
 .photo .ar { width: 24px; height: 24px; margin-left: auto; }
 

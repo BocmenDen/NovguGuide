@@ -276,6 +276,8 @@ public sealed class RoutePoint
     public double? DurationFromPreviousSeconds { get; set; }
     /// <summary>Номер остановки (объекты одного комплекса — одна остановка с подпунктами).</summary>
     public int Stop { get; set; }
+    /// <summary>Осмотр этого места, мин (по виду места); сумма по остановке — её осмотр. В публичный ответ v0 не идёт.</summary>
+    [JsonIgnore] public int VisitMinutes { get; set; }
     /// <summary>Подсказка для плеча, например «пешком ~32 мин — удобнее на автобусе или такси».</summary>
     public string? LegHint { get; set; }
     /// <summary>Переход к точке (§3, приём 6): сколько идти, в какую сторону, к чему. Считает код по геометрии маршрута.</summary>
@@ -300,11 +302,17 @@ public sealed class SuggestedPoint
     public int VisitMinutes { get; set; }
     /// <summary>Входит в маршрут, уложенный в бюджет времени.</summary>
     public bool Preselected { get; set; }
+    /// <summary>Место из mustInclude: всегда в предложении, сверх бюджета тоже.</summary>
+    public bool Required { get; set; }
 }
 
 public sealed class RouteSuggestion
 {
     public List<SuggestedPoint> Points { get; set; } = [];
+    /// <summary>Маршрут по предвыбранным (для итогов estimate); в публичный ответ не идёт.</summary>
+    [JsonIgnore] public Route? Route { get; set; }
+    /// <summary>Нужно ли предложить другие районы старта (рядом мало).</summary>
+    [JsonIgnore] public bool SparseHere { get; set; }
     public string? Message { get; set; }
     public List<string> Warnings { get; set; } = [];
 }
@@ -332,6 +340,9 @@ public sealed class Route
     public GeoJsonLineString? Geometry { get; set; }
     public double? TotalDistanceMeters { get; set; }
     public double? TotalDurationSeconds { get; set; }
+    /// <summary>Нога назад к старту у кольцевого маршрута (иначе 0); входит в итоги.</summary>
+    [JsonIgnore] public double? ReturnSeconds { get; set; }
+    [JsonIgnore] public double? ReturnMeters { get; set; }
     public RoutingStatus RoutingStatus { get; set; }
     /// <summary>Предупреждения для пользователя (служебные подробности — в diagnostics).</summary>
     public List<string> Warnings { get; set; } = [];

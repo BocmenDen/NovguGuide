@@ -29,7 +29,8 @@ const uid = () => Math.random().toString(36).slice(2, 10);
 
 export type HistoryItem =
   | { id: string; at: string; type: 'query'; query: string }
-  | { id: string; at: string; type: 'place'; place: Place };
+  | { id: string; at: string; type: 'place'; place: Place }
+  | { id: string; at: string; type: 'route'; title: string; route: Route; origin: LatLon; prof: Profile };
 
 export const history = signal<HistoryItem[]>(store.get<HistoryItem[]>(K.history) ?? []);
 const saveHistory = (list: HistoryItem[]) => { history.value = list.slice(0, MAX_HISTORY); store.set(K.history, history.value); };
@@ -41,6 +42,11 @@ export function addQuery(query: string): void {
 }
 export function addPlaceVisit(place: Place): void {
   saveHistory([{ id: uid(), at: now(), type: 'place', place }, ...history.value.filter((h) => !(h.type === 'place' && h.place.id === place.id))]);
+}
+/** Построенный маршрут сам попадает в историю (повторный — поднимается наверх). */
+export function addRouteVisit(b: { route: Route; origin: LatLon; prof: Profile }): void {
+  const key = routeKey(b.route);
+  saveHistory([{ id: uid(), at: now(), type: 'route', title: routeTitle(b.route), ...b }, ...history.value.filter((h) => !(h.type === 'route' && routeKey(h.route) === key))]);
 }
 export const removeHistory = (id: string) => saveHistory(history.value.filter((h) => h.id !== id));
 export const clearHistory = () => saveHistory([]);

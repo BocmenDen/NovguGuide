@@ -81,9 +81,9 @@ public class ApiV1Draft3Tests
         {
             Points =
             [
-                new RoutePoint { Order = 1, Stop = 1, Object = a, DistanceFromPreviousMeters = 640.4, DurationFromPreviousSeconds = 512 },
-                new RoutePoint { Order = 2, Stop = 1, Object = b, DistanceFromPreviousMeters = 90, DurationFromPreviousSeconds = 70 },
-                new RoutePoint { Order = 3, Stop = 2, Object = c, DistanceFromPreviousMeters = 1210, DurationFromPreviousSeconds = 20 },
+                new RoutePoint { Order = 1, Stop = 1, Object = a, DistanceFromPreviousMeters = 640.4, DurationFromPreviousSeconds = 512, VisitMinutes = 7 },
+                new RoutePoint { Order = 2, Stop = 1, Object = b, DistanceFromPreviousMeters = 90, DurationFromPreviousSeconds = 70, VisitMinutes = 6 },
+                new RoutePoint { Order = 3, Stop = 2, Object = c, DistanceFromPreviousMeters = 1210, DurationFromPreviousSeconds = 20, VisitMinutes = 10 },
             ],
             Stops =
             [
@@ -95,13 +95,16 @@ public class ApiV1Draft3Tests
         };
         var v = V1Map.Route(r, "ru");
         var json = JsonNode.Parse(System.Text.Json.JsonSerializer.Serialize(v, GuideJson.Options))!.AsObject();
-        Assert.Equal(["stops", "totalMinutes", "totalMeters", "geometry", "message", "warnings"], json.Select(kv => kv.Key));
-        Assert.Equal(33, json["totalMinutes"]!.GetValue<int>());
+        Assert.Equal(["stops", "returnMinutes", "returnMeters", "walkMinutes", "visitMinutes", "totalMinutes", "totalMeters", "geometry", "message", "warnings"], json.Select(kv => kv.Key));
+        // дорога 9 + 1 (переход внутри остановки) + 1 = 11, осмотр 7 + 6 + 10 = 23: итог — сумма видимого
+        Assert.Equal((11, 23, 34), (json["walkMinutes"]!.GetValue<int>(), json["visitMinutes"]!.GetValue<int>(), json["totalMinutes"]!.GetValue<int>()));
         Assert.Equal(1940, json["totalMeters"]!.GetValue<int>());
         // [lat, lon], повтор подряд убран, 5 знаков
         Assert.Equal("[[58.1,31.12346],[58.2,31.2]]", json["geometry"]!.ToJsonString());
         var stop1 = json["stops"]![0]!;
-        Assert.Equal(["order", "name", "visitMinutes", "legMinutes", "legMeters", "points"], stop1.AsObject().Select(kv => kv.Key));
+        Assert.Equal(["order", "name", "visitMinutes", "legMinutes", "legMeters", "walkMinutes", "walkMeters", "totalMinutes", "places", "points"], stop1.AsObject().Select(kv => kv.Key));
+        Assert.Equal((1, 90, 6), (stop1["places"]![1]!["walkMinutes"]!.GetValue<int>(), stop1["places"]![1]!["walkMeters"]!.GetValue<int>(), stop1["places"]![1]!["visitMinutes"]!.GetValue<int>()));
+        Assert.Equal(9 + 1 + 13, stop1["totalMinutes"]!.GetValue<int>());
         Assert.Equal((9, 640), (stop1["legMinutes"]!.GetValue<int>(), stop1["legMeters"]!.GetValue<int>()));
         // короткое плечо — не 0 мин
         Assert.Equal((1, 1210), (v.Stops[1].LegMinutes, v.Stops[1].LegMeters));
@@ -132,8 +135,8 @@ public class ApiV1Draft3Tests
         Assert.True(s1 == HttpStatusCode.OK, sug?.ToJsonString());
         var pts = sug!["points"].Arr().ToList();
         Assert.InRange(pts.Count, 2, 15);
-        Assert.Equal(["place", "level", "reason", "see", "visitMinutes", "preselected"], pts[0].AsObject().Select(kv => kv.Key));
-        Assert.Equal(["points", "message", "warnings"], sug.AsObject().Select(kv => kv.Key));
+        Assert.Equal(["place", "level", "reason", "see", "visitMinutes", "preselected", "required"], pts[0].AsObject().Select(kv => kv.Key));
+        Assert.Equal(["points", "estimate", "message", "warnings"], sug.AsObject().Select(kv => kv.Key));
         // отмеченные — первыми, и это ровно маршрут под бюджет
         var pre = pts.TakeWhile(p => p["preselected"]!.GetValue<bool>()).Select(p => p["place"]!["id"].S()).ToList();
         Assert.NotEmpty(pre);
@@ -153,7 +156,7 @@ public class ApiV1Draft3Tests
         var (s3, r3) = await app.PostAsync("/api/v1/routes", new { origin = Origin, profile, include = new[] { picked[0], "osm:node/1" } });
         Assert.Equal(HttpStatusCode.OK, s3);
         Assert.Contains(r3!["warnings"].Strings(), w => w.Contains("osm:node/1"));
-        var (s4, r4) = await app.PostAsync("/api/v1/routes", new { origin = Origin, profile, include = Enumerable.Range(1, 21).Select(i => $"osm:node/{i}").ToArray() });
+        var (s4, r4) = await app.PostAsync("/api/v1/routes", new { origin = Origin, profile, include = Enumerable.Range(1, 41).Select(i => $"osm:node/{i}").ToArray() });
         Assert.Equal(HttpStatusCode.BadRequest, s4);
         Assert.Equal("bad_request", r4!["code"].S());
     }

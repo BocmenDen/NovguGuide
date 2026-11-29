@@ -1,6 +1,13 @@
+using System.Net;
+using System.Text;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Logging.Abstractions;
+using NovguGuide.Guide.Contracts;
 using NovguGuide.Guide.Services;
+using NovguGuide.Guide.Services.Story;
 using NovguGuide.Server.V1;
 
 namespace NovguGuide.Guide.Tests;
@@ -116,5 +123,71 @@ public class EnglishTests
         Assert.Empty(Cyrillic(error));
         var (_, badProfile) = await app.PostAsync("/api/v1/routes/suggest", new { origin, profile = new { language = "en", style = "novel" } });
         Assert.Empty(Cyrillic(badProfile));
+    }
+}
+
+/// <summary>Б6: нет источников — не пустой ответ, а минимальная справка (sparse) и карта рядом; широкие запросы поиска.</summary>
+public class SparseStoryTests
+{
+    static StoryObject Obj(StoryObjectType t = StoryObjectType.Church) => new() { Id = "osm:way/9", Name = "Церковь Власия", Type = t, City = "Великий Новгород", Hint = "Большая Московская улица, 5", Aliases = ["Власьевская церковь", "Церковь Власия"] };
+
+    [Fact]
+    public void Text_OnlyKnownFacts_NoInvention()
+    {
+        var known = new ObjectRef { Id = "x", Name = "Церковь Власия", Built = "1407", Heritage = 2, Address = "Большая Московская улица, 5" };
+        var ru = SparseStory.Text(Obj(), known, en: false);
+        Assert.Contains("храм XV века", ru);
+        Assert.Contains("федерального значения", ru);
+        Assert.Contains("Адрес: Большая Московская улица, 5.", ru);
+        Assert.Contains("Также известен как: Власьевская церковь.", ru);   // повтор имени не выводим
+        Assert.DoesNotContain("Церковь Власия; Церковь Власия", ru);
+        Assert.EndsWith("только то, что известно наверняка.", ru);
+        // без данных — только название, тип и честная фраза
+        var bare = SparseStory.Text(new StoryObject { Id = "w", Name = "Объект", City = "Город" }, null, en: false);
+        Assert.Equal("Объект — малоизвестный объект. Подробных сведений о месте найти не удалось — здесь только то, что известно наверняка.", bare);
+        Assert.Equal("Church of Vlasiya is a church, 15th-century. It is a heritage site of federal importance. Address: Bolshaya Moskovskaya ulitsa, 5. Also known as: Vlasevskaya Church. We could not find detailed sources about this place, so only what is known for sure is shown.",
+            EnglishPassText(SparseStory.Text(Obj(), known, en: true)));
+    }
+
+    // en: имена и адрес латиницей — как в ответе после EnglishPass
+    static string EnglishPassText(string text)
+    {
+        var node = System.Text.Json.Nodes.JsonNode.Parse(System.Text.Json.JsonSerializer.Serialize(new { text }))!;
+        new NovguGuide.Server.V1.EnglishPass().Fix(node);
+        return node["text"]!.GetValue<string>();
+    }
+
+    [Fact]
+    public async Task NoSources_Stream_GivesSparseBlock_Map_AndSparseFlag()
+    {
+        await using var app = await GuideTestApp.StartAsync(
+            new Dictionary<string, string?> { ["Guide:Story:ApiKey"] = "test-not-a-key", ["Guide:Story:PulseSeconds"] = "0.02" },
+            (services, guide) =>
+            {
+                services.RemoveAll<NovguGuide.Server.V1.StoryEngine>();
+                services.AddSingleton(sp => new NovguGuide.Server.V1.StoryEngine(sp.GetRequiredService<NovguGuide.Server.V1.StoryServerOptions>(), guide, sp.GetRequiredService<NovguGuide.Server.ProviderSet>().Catalog,
+                    NullLogger<NovguGuide.Server.V1.StoryEngine>.Instance, call => Task.FromResult(new StoryResult { Warnings = ["Не нашлось источников об объекте — рассказ не составлен."] })));
+            });
+        using var resp = await app.Client.PostAsync("/api/v1/story?stream=true", new StringContent("""{"objectId":"demo:sofia","profile":{}}""", Encoding.UTF8, "application/json"));
+        Assert.Equal(HttpStatusCode.OK, resp.StatusCode);
+        var lines = (await resp.Content.ReadAsStringAsync()).Split('\n', StringSplitOptions.RemoveEmptyEntries).Select(l => JsonNode.Parse(l)!).ToList();
+        var done = lines.Single(l => l["type"]!.GetValue<string>() == "done")["story"]!;
+        Assert.True(done["sparse"]!.GetValue<bool>());
+        Assert.Equal("О месте известно немного", done["blocks"]![0]!["title"]!.GetValue<string>());
+        Assert.NotEmpty(done["blocks"]![0]!["text"]!.GetValue<string>());
+        Assert.DoesNotContain(done["warnings"]!.AsArray(), w => w!.GetValue<string>().StartsWith("Не нашлось"));   // вместо пустого ответа
+        Assert.Contains(lines, l => l["type"]!.GetValue<string>() == "block");
+        Assert.NotNull(done["map"]);   // «Рядом интересно»
+        Assert.Equal("Рядом интересно", done["map"]!["title"]!.GetValue<string>());
+        Assert.DoesNotContain(done["map"]!["points"]!.AsArray(), p => p!["place"]!["id"]!.GetValue<string>() == "demo:sofia");
+    }
+
+    [Fact]
+    public void BroadQueries_NameStreetCity_Aliases_Plain_AtMostThree()
+    {
+        var q = StorySources.BroadQueries(Obj());
+        Assert.Equal(["Церковь Власия Большая Московская улица, 5 Великий Новгород", "Власьевская церковь Великий Новгород", "Церковь Власия Великий Новгород"], q.Take(3));
+        Assert.True(q.Count <= 3);
+        Assert.Equal(["Объект Город"], StorySources.BroadQueries(new StoryObject { Id = "w", Name = "Объект", City = "Город" }));
     }
 }

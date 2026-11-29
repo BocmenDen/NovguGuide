@@ -49,6 +49,15 @@ public sealed class RouteSuggestRequestV1
     public LatLonV1? Origin { get; set; }
     public ProfileV1? Profile { get; set; }
     public SeenV1? Seen { get; set; }
+    /// <summary>Места, которые человек уже отметил (кнопка «В маршрут» на карте): всегда в предложении и предвыбраны, сверх бюджета тоже.</summary>
+    public List<string>? MustInclude { get; set; }
+}
+
+public sealed class StartsRequestV1
+{
+    public LatLonV1? Origin { get; set; }
+    public ProfileV1? Profile { get; set; }
+    public SeenV1? Seen { get; set; }
 }
 
 public sealed record TimeSpanV1(string Open, string Close);
@@ -214,6 +223,8 @@ public sealed class StoryV1
     public MapV1? Map { get; set; }
     public List<SourceV1> Sources { get; set; } = [];
     public List<string> Warnings { get; set; } = [];
+    /// <summary>true — подробных источников нет: справка из того, что известно наверняка, плюс «Рядом интересно».</summary>
+    public bool Sparse { get; set; }
 }
 
 // ---------------- Route ----------------
@@ -223,25 +234,45 @@ public sealed class RoutePointV1
     public PlaceV1 Place { get; set; } = new();
     public int Level { get; set; } = 1;
     public string Reason { get; set; } = "";
+    /// <summary>Пеший переход от предыдущего места ЭТОЙ остановки (у первого — 0): дорога к остановке в её legMinutes.</summary>
+    public int WalkMinutes { get; set; }
+    public int WalkMeters { get; set; }
+    /// <summary>Осмотр этого места, мин.</summary>
+    public int VisitMinutes { get; set; }
 }
 
 public sealed class RouteStopV1
 {
     public int Order { get; set; }
     public string Name { get; set; } = "";
+    /// <summary>Σ places[].visitMinutes.</summary>
     public int VisitMinutes { get; set; }
     /// <summary>Дорога от предыдущей остановки (у первой — от origin), мин; null — геосервис не ответил и оценки нет.</summary>
     public int? LegMinutes { get; set; }
     public int? LegMeters { get; set; }
+    /// <summary>Σ places[].walk* — переходы внутри остановки.</summary>
+    public int? WalkMinutes { get; set; }
+    public int? WalkMeters { get; set; }
+    /// <summary>legMinutes + walkMinutes + visitMinutes.</summary>
+    public int? TotalMinutes { get; set; }
+    public List<RoutePointV1> Places { get; set; } = [];
+    /// <summary>Устаревший алиас places: уберём после перехода интерфейса.</summary>
     public List<RoutePointV1> Points { get; set; } = [];
 }
 
 public sealed class RouteV1
 {
     public List<RouteStopV1> Stops { get; set; } = [];
-    /// <summary>Дорога + осмотр, мин.</summary>
+    /// <summary>Нога назад к старту (кольцо ≤ 45 мин пешком), иначе 0; входит в итоги.</summary>
+    public int ReturnMinutes { get; set; }
+    public int ReturnMeters { get; set; }
+    /// <summary>В пути (пешком или на выбранном транспорте): Σ legMinutes + Σ stops.walkMinutes + returnMinutes.</summary>
+    public int? WalkMinutes { get; set; }
+    /// <summary>Σ stops.visitMinutes.</summary>
+    public int VisitMinutes { get; set; }
+    /// <summary>walkMinutes + visitMinutes — ровно сумма видимых слагаемых.</summary>
     public int? TotalMinutes { get; set; }
-    /// <summary>Вся дорога, м.</summary>
+    /// <summary>Σ legMeters + Σ stops.walkMeters + returnMeters, м.</summary>
     public int? TotalMeters { get; set; }
     /// <summary>Линия по дорогам (OSRM): [lat, lon]; null — линии нет (рисовать отрезками между точками).</summary>
     public List<double[]>? Geometry { get; set; }
@@ -257,11 +288,53 @@ public sealed class SuggestPointV1
     public string See { get; set; } = "";
     public int VisitMinutes { get; set; }
     public bool Preselected { get; set; }
+    /// <summary>Из mustInclude: в маршруте всегда, даже сверх бюджета.</summary>
+    public bool Required { get; set; }
+}
+
+/// <summary>Итог по предвыбранным местам (те же правила, что у /routes).</summary>
+public sealed class EstimateV1
+{
+    public int Stops { get; set; }
+    public int Places { get; set; }
+    public int WalkMinutes { get; set; }
+    public int VisitMinutes { get; set; }
+    public int TotalMinutes { get; set; }
+    public int TotalMeters { get; set; }
+}
+
+public sealed class StartExampleV1
+{
+    public string Id { get; set; } = "";
+    public string Name { get; set; } = "";
+    public string Kind { get; set; } = "";
+}
+
+/// <summary>Район, откуда стоит начать: рядом с ним много ценных мест.</summary>
+public sealed class StartV1
+{
+    public LatLonV1 Center { get; set; } = new();
+    public string Title { get; set; } = "";
+    /// <summary>Сколько ценных мест в ~800 м от центра района.</summary>
+    public int Count { get; set; }
+    public List<StartExampleV1> Examples { get; set; } = [];
+    /// <summary>≈ минут от origin до центра района пешком / на машине (по прямой ×1,3).</summary>
+    public int WalkMinutes { get; set; }
+    public int CarMinutes { get; set; }
+}
+
+public sealed class StartsV1
+{
+    public List<StartV1> Starts { get; set; } = [];
 }
 
 public sealed class RouteSuggestV1
 {
     public List<SuggestPointV1> Points { get; set; } = [];
+    public EstimateV1? Estimate { get; set; }
+    /// <summary>Другие районы старта — только когда рядом мало.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public List<StartV1>? Starts { get; set; }
     public string? Message { get; set; }
     public List<string> Warnings { get; set; } = [];
 }

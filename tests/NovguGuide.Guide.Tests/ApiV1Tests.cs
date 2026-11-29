@@ -156,7 +156,7 @@ public class StoryMappingTests
     {
         var v = V1Map.Story(Sample(), new StoryObject { Id = "wd:Q1", Name = "Тестовый храм", Type = StoryObjectType.Church }, "osm:way/9", "ru");
         var json = JsonNode.Parse(System.Text.Json.JsonSerializer.Serialize(v, GuideJson.Options))!.AsObject();
-        Assert.Equal(["object", "essence", "cover", "blocks", "timeline", "facts", "gallery", "map", "sources", "warnings"], json.Select(kv => kv.Key));
+        Assert.Equal(["object", "essence", "cover", "blocks", "timeline", "facts", "gallery", "map", "sources", "warnings", "sparse"], json.Select(kv => kv.Key));
         Assert.Equal("osm:way/9", json["object"]!["id"].S());
         Assert.Equal("XV век", json["object"]!["built"].S());
         Assert.Null(json["object"]!["status"]);
@@ -208,19 +208,19 @@ public class StoryMappingTests
         var b = new ObjectRef { Id = "osm:way/2", Name = "Б", Categories = [ObjectCategory.Viewpoint], Location = new GeoPoint(1, 2) };
         var r = new Route
         {
-            Points = [new RoutePoint { Order = 1, Object = a, Reason = "причина", InterestLevel = 3, DistanceFromPreviousMeters = 100 }, new RoutePoint { Order = 2, Object = b, Reason = "рядом" }],
+            Points = [new RoutePoint { Order = 1, Object = a, Reason = "причина", InterestLevel = 3, DistanceFromPreviousMeters = 100, VisitMinutes = 9 }, new RoutePoint { Order = 2, Object = b, Reason = "рядом", VisitMinutes = 6 }],
             Stops = [new RouteStop { Order = 1, Name = "А и ещё 1", PointIds = ["osm:way/1", "osm:way/2"], VisitMinutes = 15 }],
             TotalDistanceMeters = 500, Geometry = new GeoJsonLineString(), Message = "",
         };
         var v = V1Map.Route(r, "ru");
         var json = JsonNode.Parse(System.Text.Json.JsonSerializer.Serialize(v, GuideJson.Options))!.AsObject();
-        Assert.Equal(["stops", "totalMinutes", "totalMeters", "geometry", "message", "warnings"], json.Select(kv => kv.Key));
+        Assert.Equal(["stops", "returnMinutes", "returnMeters", "walkMinutes", "visitMinutes", "totalMinutes", "totalMeters", "geometry", "message", "warnings"], json.Select(kv => kv.Key));
         Assert.Null(json["message"]);
         Assert.Null(json["geometry"]);   // пустая линия — null
         var stop = json["stops"]![0]!;
         Assert.Equal(15, stop["visitMinutes"]!.GetValue<int>());
         Assert.Equal(["temple", "viewpoint"], stop["points"].Arr().Select(p => p["place"]!["kind"].S()));
-        Assert.Equal(["place", "level", "reason"], stop["points"]![0]!.AsObject().Select(kv => kv.Key));
+        Assert.Equal(["place", "level", "reason", "walkMinutes", "walkMeters", "visitMinutes"], stop["places"]![0]!.AsObject().Select(kv => kv.Key));
         Assert.Equal("Mon–Fri 10:00–18:00", V1Map.Route(r, "en").Stops[0].Points[0].Place.Hours!.Text);
         Assert.DoesNotContain("istance", json.ToJsonString());
     }
@@ -365,7 +365,7 @@ public class ApiV1EndpointTests
         await using var app = await GuideTestApp.StartAsync();
         var (s, b) = await app.PostAsync("/api/v1/routes", new { origin = new { lat = Demo.Center.Latitude, lon = Demo.Center.Longitude }, profile = new { interests = new[] { "architecture" }, timeBudgetMinutes = 120 } });
         Assert.True(s == HttpStatusCode.OK, b?.ToJsonString());
-        Assert.Equal(["stops", "totalMinutes", "totalMeters", "geometry", "message", "warnings"], b!.AsObject().Select(kv => kv.Key));
+        Assert.Equal(["stops", "returnMinutes", "returnMeters", "walkMinutes", "visitMinutes", "totalMinutes", "totalMeters", "geometry", "message", "warnings"], b!.AsObject().Select(kv => kv.Key));
         Assert.NotEmpty(b["stops"]!.AsArray());
         Assert.DoesNotContain("coordinates", b.ToJsonString());   // линия — [lat, lon], не GeoJSON
         var (s2, b2) = await app.PostAsync("/api/v1/routes", new { profile = new { } });

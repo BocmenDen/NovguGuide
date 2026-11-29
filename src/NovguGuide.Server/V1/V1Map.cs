@@ -1,5 +1,6 @@
 using System.Text.RegularExpressions;
 using NovguGuide.Guide.Contracts;
+using NovguGuide.Guide.Services;
 using NovguGuide.Guide.Services.Story;
 
 namespace NovguGuide.Server.V1;
@@ -203,35 +204,65 @@ public static class V1Map
 
     public static RouteV1 Route(NovguGuide.Guide.Contracts.Route r, string language)
     {
-        var byId = r.Points.ToDictionary(p => p.Object.Id);
-        var stops = r.Stops.Count > 0
-            ? r.Stops.OrderBy(s => s.Order).Select(s => new RouteStopV1
-            {
-                Order = s.Order, Name = s.Name, VisitMinutes = s.VisitMinutes,
-                Points = s.PointIds.Where(byId.ContainsKey).Select(id => Point(byId[id], language)).ToList(),
-            }).ToList()
-            : r.Points.OrderBy(p => p.Order).Select((p, i) => new RouteStopV1 { Order = i + 1, Name = p.Object.Name, Points = [Point(p, language)] }).ToList();
-        // дорога до остановки — плечо к её первой точке (подпункты комплекса — пешком внутри остановки)
-        foreach (var s in stops)
+        // итоги — сумма видимых слагаемых (RouteMetrics): дорога к остановкам + переходы внутри остановок + нога назад + осмотр
+        var totals = RouteMetrics.Compute(r);
+        var index = new Dictionary<string, int>();
+        for (int i = 0; i < r.Points.Count; i++) index[r.Points[i].Object.Id] = i;
+        var groups = r.Stops.Count > 0
+            ? r.Stops.OrderBy(s => s.Order).Select(s => (s.Order, s.Name, Ids: s.PointIds.Where(index.ContainsKey).ToList())).ToList()
+            : r.Points.OrderBy(p => p.Order).Select((p, i) => (Order: i + 1, p.Object.Name, Ids: new List<string> { p.Object.Id })).ToList();
+        var stops = new List<RouteStopV1>();
+        foreach (var (order, name, ids) in groups)
         {
-            var first = r.Stops.Count > 0
-                ? r.Points.FirstOrDefault(p => p.Stop == s.Order)
-                : s.Points.Count > 0 ? r.Points.FirstOrDefault(p => p.Object.Id == s.Points[0].Place.Id) : null;
-            if (first is not null) (s.LegMinutes, s.LegMeters) = Leg(first);
+            var stop = new RouteStopV1 { Order = order, Name = name };
+            int walkMin = 0, walkMeters = 0, leg = 0, legMeters = 0;
+            foreach (var id in ids)
+            {
+                var i = index[id];
+                var point = Point(r.Points[i], language);
+                point.VisitMinutes = r.Points[i].VisitMinutes;
+                if (totals is not null)
+                {
+                    var m = totals.Points[i];
+                    if (m.IsLeg) (leg, legMeters) = (m.Minutes, m.Meters);
+                    else { point.WalkMinutes = m.Minutes; point.WalkMeters = m.Meters; walkMin += m.Minutes; walkMeters += m.Meters; }
+                }
+                stop.Places.Add(point);
+            }
+            stop.Points = stop.Places;
+            stop.VisitMinutes = stop.Places.Sum(p => p.VisitMinutes);
+            if (totals is not null)
+            {
+                (stop.LegMinutes, stop.LegMeters) = (leg, legMeters);
+                (stop.WalkMinutes, stop.WalkMeters) = (walkMin, walkMeters);
+                stop.TotalMinutes = leg + walkMin + stop.VisitMinutes;
+            }
+            stops.Add(stop);
         }
         return new RouteV1
         {
             Stops = stops,
-            TotalMinutes = r.EstimatedTotalMinutes,
-            TotalMeters = r.TotalDistanceMeters is double m ? (int)Math.Round(m) : null,
+            ReturnMinutes = totals?.ReturnMinutes ?? 0, ReturnMeters = totals?.ReturnMeters ?? 0,
+            WalkMinutes = totals?.TravelMinutes, VisitMinutes = stops.Sum(s => s.VisitMinutes),
+            TotalMinutes = totals?.TotalMinutes, TotalMeters = totals?.TotalMeters,
             Geometry = Line(r.Geometry),
             Message = Empty(r.Message), Warnings = r.Warnings,
         };
     }
 
-    static (int?, int?) Leg(RoutePoint p) => p.DurationFromPreviousSeconds is double sec
-        ? ((int)Math.Max(sec > 0 ? 1 : 0, Math.Round(sec / 60)), p.DistanceFromPreviousMeters is double m ? (int)Math.Round(m) : null)
-        : (null, null);
+    public static List<StartV1> Starts(IEnumerable<StartArea> areas) => areas.Select(a => new StartV1
+    {
+        Center = new LatLonV1 { Lat = Math.Round(a.Center.Latitude, 5), Lon = Math.Round(a.Center.Longitude, 5) },
+        Title = a.Main.Object.Name, Count = a.Count, WalkMinutes = a.WalkMinutes, CarMinutes = a.CarMinutes,
+        Examples = a.Examples.Select(c => new StartExampleV1 { Id = c.Object.Id, Name = c.Object.Name, Kind = Kind(c.Object) }).ToList(),
+    }).ToList();
+
+    /// <summary>Итог по предвыбранным местам предложения: те же правила и слагаемые, что у маршрута.</summary>
+    public static EstimateV1? Estimate(NovguGuide.Guide.Contracts.Route? r)
+    {
+        if (r is null || RouteMetrics.Compute(r) is not { } t) return null;
+        return new EstimateV1 { Stops = r.Stops.Count, Places = r.Points.Count, WalkMinutes = t.TravelMinutes, VisitMinutes = t.VisitMinutes, TotalMinutes = t.TotalMinutes, TotalMeters = t.TotalMeters };
+    }
 
     /// <summary>GeoJSON [lon, lat] → [lat, lon], 5 знаков (≈1 м), без повторов подряд.</summary>
     public static List<double[]>? Line(GeoJsonLineString? g)
@@ -253,8 +284,9 @@ public static class V1Map
         Points = s.Points.Select(p => new SuggestPointV1
         {
             Place = Place(p.Object, language), Level = p.InterestLevel, Reason = p.Reason,
-            See = see?.GetValueOrDefault(p.Object.Id) ?? "", VisitMinutes = p.VisitMinutes, Preselected = p.Preselected,
+            See = see?.GetValueOrDefault(p.Object.Id) ?? "", VisitMinutes = p.VisitMinutes, Preselected = p.Preselected, Required = p.Required,
         }).ToList(),
+        Estimate = Estimate(s.Route),
         Message = Empty(s.Message), Warnings = s.Warnings,
     };
 

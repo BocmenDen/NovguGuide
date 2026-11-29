@@ -174,6 +174,166 @@ public class RouteValueTests
         Assert.StartsWith("музей", PlaceInterest.Reason(museum, [Interest.Museums], false));
     }
 
+    // ---------- Б2: маршрут от любого старта ----------
+
+    /// <summary>Окраина: центр города в ~4,5 км, рядом (2,5 км) только мелочь и один храм.</summary>
+    static readonly List<CatalogItem> EdgeCity =
+    [
+        P("e:junk1", "Уточки", ObjectCategory.Monument, 0.1, 100, 100),
+        P("e:junk2", "Стул", ObjectCategory.Monument, 0.1, -200, 150),
+        P("e:near", "Храм у дома", ObjectCategory.Temple, 0.5, 400, 300, sitelinks: 2),
+        P("e:sofia", "Собор Софии", ObjectCategory.Temple, 1.0, 3800, 2500, heritage: 1, sitelinks: 45, built: "1050"),
+        P("e:church", "Церковь в центре", ObjectCategory.Temple, 0.9, 3900, 2400, heritage: 2, sitelinks: 15, built: "1360"),
+        P("e:museum", "Музей в центре", ObjectCategory.Museum, 0.9, 3700, 2600, sitelinks: 12),
+    ];
+
+    [Fact]
+    public void WalkRadius_GrowsWithBudget()
+    {
+        Assert.Equal(2500, RouteService.RadiusFor(Transport.Walk));
+        Assert.Equal(2500, RouteService.RadiusFor(Transport.Walk, 60));
+        Assert.InRange(RouteService.RadiusFor(Transport.Walk, 120), 3500, 5000);
+        Assert.InRange(RouteService.RadiusFor(Transport.Walk, 495), 15000, 20000);
+        Assert.Equal(25000, RouteService.RadiusFor(Transport.Walk, 600 * 4));   // потолок
+        Assert.Equal(25000, RouteService.RadiusFor(Transport.Car, 30));
+    }
+
+    [Fact]
+    public async Task EdgeStart_LongWalk_ReachesTheCentre_NotJunk()
+    {
+        var s = await Suggest([Interest.IconsFrescoes, Interest.Architecture], 495, catalog: new Catalog(EdgeCity));
+        var picked = s.Points.Where(p => p.Preselected).Select(p => p.Object.Id).ToList();
+        Assert.Contains("e:sofia", picked);
+        Assert.DoesNotContain("e:junk1", picked);   // мелочь не по интересам не предвыбирается
+        Assert.DoesNotContain("e:junk2", picked);
+        Assert.DoesNotContain(s.Points, p => p.Object.Id is "e:junk1" or "e:junk2");
+        Assert.True(s.Route!.EstimatedTotalMinutes is > 0, "в итог входит дорога до центра");
+    }
+
+    [Fact]
+    public async Task MustInclude_IsAlwaysThere_Preselected_AndSaysOverBudgetInOnePhrase()
+    {
+        var req = new RouteRequest
+        {
+            Origin = Origin,
+            Preferences = new Preferences { Interests = [Interest.Architecture], TimeBudgetMinutes = 30, Transport = Transport.Walk },
+            Constraints = new RouteConstraints { MustVisitObjectIds = ["t:fort", "t:museum"] },
+        };
+        var options = new GuideOptions { Mode = GuideMode.Mock };
+        options.Routing.CenterLatitude = Origin.Latitude; options.Routing.CenterLongitude = Origin.Longitude;
+        var svc = new RouteService(options, new Catalog(City), routing: null, llm: null!, NullLogger<RouteService>.Instance);
+        var s = await svc.SuggestAsync(req, CancellationToken.None);
+        foreach (var id in new[] { "t:fort", "t:museum" })
+        {
+            var p = s.Points.Single(x => x.Object.Id == id);
+            Assert.True(p.Preselected);
+            Assert.True(p.Required);
+        }
+        Assert.Contains(s.Points, p => !p.Required);   // остальное — обычные предложения
+        Assert.Matches(@"^С выбранными местами выходит ≈ \d+ мин — больше времени, чем вы указали\.$", s.Message);
+        Assert.DoesNotContain(s.Warnings, w => w.StartsWith("С обязательными"));
+        Assert.DoesNotContain("Крепость", s.Message);   // без перечня названий
+    }
+
+    // ---------- Б3: откуда начать ----------
+
+    static readonly List<CatalogItem> TwoDistricts =
+    [
+        // восток: плотный район из четырёх значимых мест
+        P("s:e1", "Собор Востока", ObjectCategory.Temple, 0.95, 3000, 0, heritage: 1, sitelinks: 30),
+        P("s:e2", "Церковь Востока", ObjectCategory.Temple, 0.8, 3100, 100, heritage: 2, sitelinks: 10),
+        P("s:e3", "Музей Востока", ObjectCategory.Museum, 0.8, 2900, -150, sitelinks: 9),
+        P("s:e4", "Башня Востока", ObjectCategory.HistoricBuilding, 0.7, 3050, 200, hint: "fortress", sitelinks: 8),
+        // север: два места
+        P("s:n1", "Церковь Севера", ObjectCategory.Temple, 0.85, 0, 4000, heritage: 2, sitelinks: 12),
+        P("s:n2", "Часовня Севера", ObjectCategory.Temple, 0.6, 50, 4100, sitelinks: 4),
+        // мелочь, которой не должно быть ни в счёте, ни в примерах
+        P("s:junk", "Уточки", ObjectCategory.Monument, 0.1, 3000, 50),
+    ];
+
+    [Fact]
+    public void Starts_RankByValueDensity_NoJunk_NoSeen_WithMinutes()
+    {
+        var found = RouteStarts.Find(TwoDistricts, [Interest.IconsFrescoes, Interest.Architecture], Origin);
+        Assert.Equal(2, found.Count);
+        Assert.Equal("Собор Востока", found[0].Main.Object.Name);
+        Assert.Equal(4, found[0].Count);   // уточки не считаются
+        Assert.Equal(["s:e1", "s:e2", "s:e3"], found[0].Examples.Select(e => e.Object.Id).Order());   // ≤ 3, самые ценные
+        Assert.DoesNotContain(found.SelectMany(f => f.Examples), e => e.Object.Id == "s:junk");
+        Assert.Equal("Церковь Севера", found[1].Main.Object.Name);
+        Assert.InRange(found[0].WalkMinutes, 40, 60);   // ≈ 3 км × 1,3 / 1,25 м/с ≈ 52 мин
+        Assert.InRange(found[0].CarMinutes, 5, 12);
+        Assert.True(found[0].WalkMinutes > found[0].CarMinutes);
+        // уже виденное (seen) в районы не идёт: тот, что без собора, всё равно районом остаётся
+        var unseen = RouteStarts.Find(TwoDistricts.Where(c => c.Object.Id != "s:e1"), [Interest.IconsFrescoes, Interest.Architecture], Origin);
+        Assert.Equal(3, unseen[0].Count);
+        // «рядом мало»: районы ближе 600 м к старту не предлагаем
+        var near = new List<CatalogItem>(TwoDistricts) { P("s:o1", "Храм у старта", ObjectCategory.Temple, 0.9, 100, 0, heritage: 2, sitelinks: 20), P("s:o2", "Храм у старта 2", ObjectCategory.Temple, 0.9, 150, 0, heritage: 2, sitelinks: 20) };
+        Assert.DoesNotContain(RouteStarts.Find(near, [Interest.Architecture], Origin, 3, excludeNearMeters: 600), f => f.Examples.Any(e => e.Object.Id == "s:o1"));
+        Assert.Equal(3, RouteStarts.Find(near, [Interest.Architecture], Origin).Count);
+    }
+
+    [Fact]
+    public async Task StartsAsync_FromTheCatalog_AndSparseFlagInSuggest()
+    {
+        var options = new GuideOptions { Mode = GuideMode.Mock };
+        options.Routing.CenterLatitude = Origin.Latitude; options.Routing.CenterLongitude = Origin.Longitude;
+        var svc = new RouteService(options, new Catalog(TwoDistricts), routing: null, llm: null!, NullLogger<RouteService>.Instance);
+        var req = new RouteRequest { Origin = Origin, Preferences = new Preferences { Interests = [Interest.Architecture], TimeBudgetMinutes = 60, Transport = Transport.Walk } };
+        var starts = await svc.StartsAsync(req, CancellationToken.None);
+        Assert.InRange(starts.Count, 1, 3);
+        Assert.Equal("Собор Востока", starts[0].Main.Object.Name);
+        // seen
+        req.History = new History { ViewedObjects = [new ViewedObject { ObjectId = "s:e1", ViewedAt = DateTimeOffset.UtcNow }] };
+        Assert.DoesNotContain((await svc.StartsAsync(req, CancellationToken.None)).SelectMany(a => a.Examples), e => e.Object.Id == "s:e1");
+        // за час пешком рядом (2,5 км) ничего нет — предложение просит районы
+        req.History = null;
+        var s = await svc.SuggestAsync(req, CancellationToken.None);
+        Assert.True(s.SparseHere);
+    }
+
+    // ---------- Б5: просмотры статей, мелочь ----------
+
+    [Fact]
+    public void Trifle_FunnyMonumentWithoutHeritageAndArticles()
+    {
+        Assert.True(PlaceValue.IsTrifle(P("f:chair", "Стул", ObjectCategory.Monument, 0.4, 0, 0, sitelinks: 1)));
+        Assert.False(PlaceValue.IsTrifle(P("f:her", "Памятник", ObjectCategory.Monument, 0.4, 0, 0, heritage: 3, sitelinks: 1)));   // охраняется
+        Assert.False(PlaceValue.IsTrifle(P("f:wide", "Памятник известный", ObjectCategory.Monument, 0.4, 0, 0, sitelinks: 12)));      // о нём много статей
+        Assert.False(PlaceValue.IsTrifle(P("f:temple", "Храм", ObjectCategory.Temple, 0.4, 0, 0, sitelinks: 1)));                      // храм не мелочь
+        Assert.True(PlaceValue.IsTrifle(P("f:low", "Табличка", ObjectCategory.Monument, 0.2, 0, 0)));                                   // слабая значимость и так мелочь
+    }
+
+    [Fact]
+    public void Views_RaiseSignificance_OnlyForThatPlace()
+    {
+        var a = P("v:a", "Храм А", ObjectCategory.Temple, 0.5, 0, 0, sitelinks: 10);
+        var b = P("v:b", "Храм Б", ObjectCategory.Temple, 0.5, 0, 0, sitelinks: 10);
+        var before = PlaceValue.Significance(a);
+        var saved = PlaceValue.ViewsLookup;
+        PlaceValue.ViewsLookup = o => o.Id == "v:a" ? 30000 : null;
+        try
+        {
+            Assert.True(PlaceValue.Significance(a) > before + 0.05);
+            Assert.Equal(before, PlaceValue.Significance(b));   // у остальных просмотров нет — значимость прежняя
+        }
+        finally { PlaceValue.ViewsLookup = saved; }
+    }
+
+    [Fact]
+    public async Task Trifle_NeverPreselected_StarOne_OnTheWayLabel()
+    {
+        var city = new List<CatalogItem>(City) { P("f:duck", "Уточки", ObjectCategory.Monument, 0.45, 650, 350, sitelinks: 1) };
+        var s = await Suggest([Interest.IconsFrescoes, Interest.Architecture], 240, catalog: new Catalog(city));
+        var duck = s.Points.SingleOrDefault(p => p.Object.Id == "f:duck");
+        Assert.NotNull(duck);                       // рядом с выбранным — как добор «по пути»
+        Assert.False(duck!.Preselected);
+        Assert.Equal(1, duck.InterestLevel);
+        Assert.Equal("Памятник по пути.", duck.Reason);
+        Assert.DoesNotContain(s.Route!.Points, p => p.Object.Id == "f:duck");
+        Assert.True(s.Points.Count(p => !p.Preselected && p.Reason.EndsWith("по пути.")) <= 2);
+    }
+
     [Fact]
     public async Task Museums_OneHour_HonestOneMuseumMessage()
     {
@@ -185,7 +345,7 @@ public class RouteValueTests
         ];
         var s = await Suggest([Interest.Museums], 60, catalog: new Catalog(two));
         Assert.Single(s.Points, p => p.Preselected);
-        Assert.Matches(@"^За 1 час пешком успеете 1 музей \(Музей (икон|города), \d+ мин\); для двух — от \d(,5)? ч\.$", s.Message);
+        Assert.Matches(@"^За 1 час пешком успеете 1 музей \(\d+ мин\); для двух — от \d(,5)? ч\.$", s.Message);   // одна фраза, без названий
     }
 
     [Fact]

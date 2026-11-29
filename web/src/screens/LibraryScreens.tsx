@@ -36,7 +36,7 @@ export function Empty({ text, children }: { text: string; children?: ComponentCh
 
 export function HistoryScreen() {
   const list = history.value;
-  const open = (h: HistoryItem) => (h.type === 'query' ? go('/search', { q: h.query }) : openPlace(h.place));
+  const open = (h: HistoryItem) => (h.type === 'query' ? go('/search', { q: h.query }) : h.type === 'route' ? openBuilt({ route: h.route, origin: h.origin, prof: h.prof }) : openPlace(h.place));
   return (
     <main class="screen">
       <TopBar title={t('home.history')} flat />
@@ -51,11 +51,11 @@ export function HistoryScreen() {
               <li key={h.id} class="hist-row">
                 <button type="button" class="hist-main" onClick={() => open(h)}>
                   <span class="hist-ico">
-                    {h.type === 'query' ? <Icon name="search" /> : h.place.photo ? <img src={h.place.photo} alt="" loading="lazy" /> : <Icon name={kindIcon(h.place.kind)} />}
+                    {h.type === 'query' ? <Icon name="search" /> : h.type === 'route' ? <Icon name="route" /> : h.place.photo ? <img src={h.place.photo} alt="" loading="lazy" /> : <Icon name={kindIcon(h.place.kind)} />}
                   </span>
                   <span class="pick-txt">
-                    <b>{h.type === 'query' ? `«${h.query}»` : h.place.name}</b>
-                    <small class="pick-meta">{h.type === 'query' ? t('lib.query') : kindLabel(h.place.kind)} · {fmtWhen(h.at)}</small>
+                    <b>{h.type === 'query' ? `«${h.query}»` : h.type === 'route' ? h.title : h.place.name}</b>
+                    <small class="pick-meta">{h.type === 'query' ? t('lib.query') : h.type === 'route' ? t('lib.routeMeta', { s: t('common.stops', { n: h.route.stops.length }) }) : kindLabel(h.place.kind)} · {fmtWhen(h.at)}</small>
                   </span>
                 </button>
                 <button type="button" class="ib" aria-label={t('lib.removeHistory')} onClick={() => removeHistory(h.id)}><Icon name="close" /></button>

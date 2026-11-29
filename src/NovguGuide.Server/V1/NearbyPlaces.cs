@@ -38,6 +38,19 @@ public static class NearbyPlaces
     public static double Score(CatalogItem c, double meters, int radius) =>
         Sig(c) + KindBonus(V1Map.Kind(c.Object)) - 0.4 * meters / Math.Max(1, radius);
 
+    /// <summary>Места в прямоугольнике карты (без мелочи): сначала значимые, при равенстве — ближе к центру области.</summary>
+    public static List<CatalogItem> RankBox(IEnumerable<CatalogItem> items, double south, double west, double north, double east, int limit)
+    {
+        var center = new GeoPoint((south + north) / 2, (west + east) / 2);
+        int half = (int)Math.Max(1, Geo.DistanceMeters(new GeoPoint(south, west), new GeoPoint(north, east)) / 2);
+        return items
+            .Where(c => c.Object.Location is { } l && l.Latitude >= south && l.Latitude <= north && l.Longitude >= west && l.Longitude <= east && !IsMinor(c))
+            .Select(c => (c, d: Geo.DistanceMeters(center, c.Object.Location!)))
+            .DistinctBy(x => x.c.Object.Id)
+            .OrderByDescending(x => Score(x.c, x.d, half)).ThenBy(x => x.d).ThenBy(x => x.c.Object.Id, StringComparer.Ordinal)
+            .Take(limit).Select(x => x.c).ToList();
+    }
+
     public static List<CatalogItem> Rank(IEnumerable<CatalogItem> items, GeoPoint at, int radius, int limit) => items
         .Where(c => c.Object.Location is not null && !IsMinor(c))
         .Select(c => (c, d: Geo.DistanceMeters(at, c.Object.Location!)))
