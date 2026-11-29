@@ -1,0 +1,630 @@
+{
+  "id": "route-c93c5cd9b508",
+  "origin": {
+    "latitude": 58.4867,
+    "longitude": 31.2842
+  },
+  "points": [
+    {
+      "order": 1,
+      "object": {
+        "id": "osm:way/243268891",
+        "name": "Мельница начала XX века",
+        "aliases": [],
+        "categories": [
+          "architecture"
+        ],
+        "location": {
+          "latitude": 58.4888422,
+          "longitude": 31.2823785
+        },
+        "address": null,
+        "sourceRefs": [
+          "https://www.openstreetmap.org/way/243268891"
+        ],
+        "thumbnail": null
+      },
+      "reason": "Интересное место поблизости.",
+      "distanceFromPreviousMeters": 391,
+      "durationFromPreviousSeconds": 312,
+      "stop": 1,
+      "legHint": null,
+      "transition": "От старта 5 мин пешком на северо-запад — к «Мельница начала XX века»."
+    },
+    {
+      "order": 2,
+      "object": {
+        "id": "osm:node/4570994237",
+        "name": "Часовня Спаса Преображения",
+        "aliases": [
+          "Chapel of the Transfiguration"
+        ],
+        "categories": [
+          "other"
+        ],
+        "location": {
+          "latitude": 58.4912807,
+          "longitude": 31.2763703
+        },
+        "address": null,
+        "sourceRefs": [
+          "https://www.openstreetmap.org/node/4570994237"
+        ],
+        "thumbnail": null
+      },
+      "reason": "Интересное место поблизости.",
+      "distanceFromPreviousMeters": 570,
+      "durationFromPreviousSeconds": 456,
+      "stop": 2,
+      "legHint": null,
+      "transition": "Дальше 8 мин пешком на северо-запад — к «Часовня Спаса Преображения»."
+    },
+    {
+      "order": 3,
+      "object": {
+        "id": "osm:way/220270246",
+        "name": "Амбар",
+        "aliases": [
+          "Granary"
+        ],
+        "categories": [
+          "other"
+        ],
+        "location": {
+          "latitude": 58.4921484,
+          "longitude": 31.2770818
+        },
+        "address": null,
+        "sourceRefs": [
+          "https://www.openstreetmap.org/way/220270246",
+          "wikidata:Q111289891",
+          "wikipedia:ru:Амбар из деревни Углы Шимского района"
+        ],
+        "thumbnail": null
+      },
+      "reason": "Интересное место поблизости.",
+      "distanceFromPreviousMeters": 110,
+      "durationFromPreviousSeconds": 88,
+      "stop": 2,
+      "legHint": null,
+      "transition": "Рядом, в той же остановке: «Амбар»."
+    },
+    {
+      "order": 4,
+      "object": {
+        "id": "osm:relation/2907704",
+        "name": "Музей деревянного зодчества «Витославлицы»",
+        "aliases": [],
+        "categories": [
+          "museum"
+        ],
+        "location": {
+          "latitude": 58.4910381,
+          "longitude": 31.2726587
+        },
+        "address": null,
+        "sourceRefs": [
+          "https://www.openstreetmap.org/relation/2907704",
+          "wikidata:Q4112456",
+          "wikipedia:ru:Витославлицы"
+        ],
+        "thumbnail": null
+      },
+      "reason": "Интересное место поблизости.",
+      "distanceFromPreviousMeters": 376,
+      "durationFromPreviousSeconds": 301,
+      "stop": 2,
+      "legHint": null,
+      "transition": "Рядом, в той же остановке: «Музей деревянного зодчества «Витославлицы»»."
+    },
+    {
+      "order": 5,
+      "object": {
+        "id": "osm:node/3504083572",
+        "name": "Колокол",
+        "aliases": [],
+        "categories": [
+          "other"
+        ],
+        "location": {
+          "latitude": 58.49172,
+          "longitude": 31.2703
+        },
+        "address": null,
+        "sourceRefs": [
+          "https://www.openstreetmap.org/node/3504083572"
+        ],
+        "thumbnail": null
+      },
+      "reason": "Интересное место поблизости.",
+      "distanceFromPreviousMeters": 197,
+      "durationFromPreviousSeconds": 158,
+      "stop": 2,
+      "legHint": null,
+      "transition": "Рядом, в той же остановке: «Колокол»."
+    }
+  ],
+  "geometry": {
+    "type": "LineString",
+    "coordinates": [
+      [
+        31.28422,
+        58.486735
+      ],
+      [
+        31.284094,
+        58.486755
+      ],
+      [
+        31.284168,
+        58.48693
+      ],
+      [
+        31.284543,
+        58.487782
+      ],
+      [
+        31.284574,
+        58.487858
+      ],
+      [
+        31.284617,
+        58.487966
+      ],
+      [
+        31.284658,
+        58.488062
+      ],
+      [
+        31.283645,
+        58.488194
+      ],
+      [
+        31.28352,
+        58.488209
+      ],
+      [
+        31.282158,
+        58.488412
+      ],
+      [
+        31.282246,
+        58.488545
+      ],
+      [
+        31.282279,
+        58.488595
+      ],
+      [
+        31.282352,
+        58.488655
+      ],
+      [
+        31.282373,
+        58.488673
+      ],
+      [
+        31.282272,
+        58.488684
+      ],
+      [
+        31.28218,
+        58.488714
+      ],
+      [
+        31.282117,
+        58.488758
+      ],
+      [
+        31.282091,
+        58.488795
+      ],
+      [
+        31.282087,
+        58.48885
+      ],
+      [
+        31.282118,
+        58.488902
+      ],
+      [
+        31.282179,
+        58.488943
+      ],
+      [
+        31.282266,
+        58.488973
+      ],
+      [
+        31.282333,
+        58.488979
+      ],
+      [
+        31.282266,
+        58.488973
+      ],
+      [
+        31.282179,
+        58.488943
+      ],
+      [
+        31.282118,
+        58.488902
+      ],
+      [
+        31.282087,
+        58.48885
+      ],
+      [
+        31.282091,
+        58.488795
+      ],
+      [
+        31.282117,
+        58.488758
+      ],
+      [
+        31.28218,
+        58.488714
+      ],
+      [
+        31.282272,
+        58.488684
+      ],
+      [
+        31.282373,
+        58.488673
+      ],
+      [
+        31.282352,
+        58.488655
+      ],
+      [
+        31.28226,
+        58.488653
+      ],
+      [
+        31.281799,
+        58.488674
+      ],
+      [
+        31.281488,
+        58.488719
+      ],
+      [
+        31.28107,
+        58.488813
+      ],
+      [
+        31.277517,
+        58.491172
+      ],
+      [
+        31.277041,
+        58.491413
+      ],
+      [
+        31.276413,
+        58.49149
+      ],
+      [
+        31.276585,
+        58.49138
+      ],
+      [
+        31.276568,
+        58.491272
+      ],
+      [
+        31.276585,
+        58.49138
+      ],
+      [
+        31.276413,
+        58.49149
+      ],
+      [
+        31.276881,
+        58.491786
+      ],
+      [
+        31.2773,
+        58.492056
+      ],
+      [
+        31.276881,
+        58.491786
+      ],
+      [
+        31.27539,
+        58.49187
+      ],
+      [
+        31.274681,
+        58.491611
+      ],
+      [
+        31.272697,
+        58.491753
+      ],
+      [
+        31.272505,
+        58.49158
+      ],
+      [
+        31.272397,
+        58.491494
+      ],
+      [
+        31.272349,
+        58.491178
+      ],
+      [
+        31.272328,
+        58.491054
+      ],
+      [
+        31.272349,
+        58.491178
+      ],
+      [
+        31.272397,
+        58.491494
+      ],
+      [
+        31.272087,
+        58.491532
+      ],
+      [
+        31.271368,
+        58.491596
+      ],
+      [
+        31.27013,
+        58.491591
+      ],
+      [
+        31.270151,
+        58.491706
+      ],
+      [
+        31.270153,
+        58.491724
+      ]
+    ]
+  },
+  "totalDistanceMeters": 1644,
+  "totalDurationSeconds": 1315,
+  "routingStatus": "verified",
+  "warnings": [],
+  "transport": "walk",
+  "timeBudgetMinutes": 60,
+  "isLoop": false,
+  "stops": [
+    {
+      "order": 1,
+      "name": "Мельница начала XX века",
+      "pointIds": [
+        "osm:way/243268891"
+      ],
+      "visitMinutes": 10
+    },
+    {
+      "order": 2,
+      "name": "Музей деревянного зодчества «Витославлицы»",
+      "pointIds": [
+        "osm:node/4570994237",
+        "osm:way/220270246",
+        "osm:relation/2907704",
+        "osm:node/3504083572"
+      ],
+      "visitMinutes": 19
+    }
+  ],
+  "totalVisitSeconds": 1740,
+  "estimatedTotalMinutes": 51,
+  "message": "До центра города около 5,1 км — пешком примерно 68 мин, в этот маршрут он не вошёл.",
+  "alternative": null,
+  "diagnostics": {
+    "llmCalls": 0,
+    "llmAttempts": 0,
+    "retries": 0,
+    "fallbacks": 0,
+    "failedCalls": 0,
+    "llmMs": 0,
+    "totalMs": 7976,
+    "stages": [],
+    "calls": [],
+    "service": {
+      "legs": [
+        {
+          "to": "Мельница начала XX века",
+          "stop": 1,
+          "minutes": 5.2,
+          "meters": 391
+        },
+        {
+          "to": "Часовня Спаса Преображения",
+          "stop": 2,
+          "minutes": 7.6,
+          "meters": 570
+        },
+        {
+          "to": "Амбар",
+          "stop": 2,
+          "minutes": 1.5,
+          "meters": 110
+        },
+        {
+          "to": "Музей деревянного зодчества «Витославлицы»",
+          "stop": 2,
+          "minutes": 5,
+          "meters": 376
+        },
+        {
+          "to": "Колокол",
+          "stop": 2,
+          "minutes": 2.6,
+          "meters": 197
+        }
+      ],
+      "routePlan": {
+        "transport": "walk",
+        "radiusMeters": 2500,
+        "candidates": 55,
+        "stopsConsidered": 17,
+        "matrixFromRoutingService": true,
+        "loop": false,
+        "finish": null,
+        "mustVisit": 0,
+        "maxLegMinutes": 25,
+        "removedForConstraints": 0,
+        "trimmedForBudget": 1,
+        "valid": true,
+        "checks": [
+          {
+            "name": "budget",
+            "passed": true,
+            "detail": "дорога 18 мин + осмотр 39 мин = 57 из 60 мин"
+          },
+          {
+            "name": "noBacktrack",
+            "passed": true,
+            "detail": "возвратов к старту и разворотов нет"
+          },
+          {
+            "name": "startExcluded",
+            "passed": true,
+            "detail": "объекты ближе 150 м к старту исключены до планирования"
+          },
+          {
+            "name": "complexTogether",
+            "passed": true,
+            "detail": "объекты одного комплекса — одна остановка"
+          },
+          {
+            "name": "walkLeg",
+            "passed": true,
+            "detail": "самое длинное плечо 11 мин"
+          },
+          {
+            "name": "budgetActual",
+            "passed": true,
+            "detail": "по плечам геосервиса: 51 из 60 мин, убрано остановок: 1"
+          }
+        ],
+        "topStops": [
+          {
+            "name": "Музей деревянного зодчества «Витославлицы»",
+            "members": 4,
+            "complex": "Музей деревянного зодчества «Витославлицы»",
+            "score": 1.85,
+            "visitMin": 19,
+            "fromStartMin": 14.7,
+            "taken": true
+          },
+          {
+            "name": "церковь Благовещения на Городище",
+            "members": 1,
+            "complex": null,
+            "score": 1.05,
+            "visitMin": 10,
+            "fromStartMin": 265.1,
+            "taken": false
+          },
+          {
+            "name": "Место, где в языческие времена стоял идол Перуна",
+            "members": 1,
+            "complex": null,
+            "score": 1.05,
+            "visitMin": 10,
+            "fromStartMin": 24.2,
+            "taken": false
+          },
+          {
+            "name": "церковь Спаса на Нередице",
+            "members": 1,
+            "complex": null,
+            "score": 1.05,
+            "visitMin": 10,
+            "fromStartMin": 253.2,
+            "taken": false
+          },
+          {
+            "name": "Церковь Благовещения Пресвятой Богородицы в Аркажах",
+            "members": 1,
+            "complex": null,
+            "score": 1.05,
+            "visitMin": 10,
+            "fromStartMin": 34.8,
+            "taken": false
+          },
+          {
+            "name": "Мельница начала XX века",
+            "members": 1,
+            "complex": null,
+            "score": 0.6,
+            "visitMin": 10,
+            "fromStartMin": 5.2,
+            "taken": true
+          },
+          {
+            "name": "Церковь Рождества Пресвятой Богородицы Перынского скита",
+            "members": 1,
+            "complex": null,
+            "score": 0.6,
+            "visitMin": 10,
+            "fromStartMin": 24.2,
+            "taken": false
+          },
+          {
+            "name": "Собор Воздвижения Креста Господня",
+            "members": 1,
+            "complex": "Юрьев монастырь",
+            "score": 0.55,
+            "visitMin": 10,
+            "fromStartMin": 2.6,
+            "taken": true
+          },
+          {
+            "name": "Михайловская башня",
+            "members": 1,
+            "complex": null,
+            "score": 0.5,
+            "visitMin": 10,
+            "fromStartMin": 8.1,
+            "taken": false
+          },
+          {
+            "name": "Княжий камень",
+            "members": 1,
+            "complex": null,
+            "score": 0.5,
+            "visitMin": 10,
+            "fromStartMin": 265.5,
+            "taken": false
+          },
+          {
+            "name": "Вид на опоры жд моста и Юрьев монастырь",
+            "members": 1,
+            "complex": null,
+            "score": 0.5,
+            "visitMin": 10,
+            "fromStartMin": 259.5,
+            "taken": false
+          },
+          {
+            "name": "Стоянка I тыс. до н.э.",
+            "members": 1,
+            "complex": null,
+            "score": 0.5,
+            "visitMin": 10,
+            "fromStartMin": 70.9,
+            "taken": false
+          }
+        ]
+      }
+    },
+    "note": "llmMs — сумма длительностей вызовов модели (параллельные вызовы складываются), totalMs — время всего запроса на сервере."
+  }
+}

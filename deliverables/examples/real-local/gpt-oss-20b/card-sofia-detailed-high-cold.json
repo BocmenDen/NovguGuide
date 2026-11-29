@@ -1,0 +1,316 @@
+{
+  "type": "https://novguguide.invalid/problems/provider_bad_response",
+  "title": "Ошибка внешнего сервиса",
+  "status": 502,
+  "detail": "LLM не вернула валидный JSON по схеме роли FactVerifier.",
+  "code": "provider_bad_response",
+  "traceId": "00-214c10d1d0ba1ed88c5ecf7c36c964e0-9f48e5ea3c9be787-00",
+  "diagnostics": {
+    "llmCalls": 10,
+    "llmAttempts": 14,
+    "retries": 4,
+    "fallbacks": 0,
+    "failedCalls": 3,
+    "llmMs": 657641,
+    "totalMs": 657965,
+    "stages": [
+      {
+        "stage": "extract",
+        "role": "ResearchExtractor",
+        "calls": 5,
+        "attempts": 7,
+        "retries": 2,
+        "fallbacks": 0,
+        "failed": 1,
+        "llmMs": 431564,
+        "maxCallMs": 157848,
+        "models": [
+          "gpt-oss:20b"
+        ],
+        "statuses": {
+          "invalid_json": 3,
+          "ok": 4
+        },
+        "promptTokens": 6909,
+        "completionTokens": 4714
+      },
+      {
+        "stage": "outline",
+        "role": "CardOutliner",
+        "calls": 1,
+        "attempts": 1,
+        "retries": 0,
+        "fallbacks": 0,
+        "failed": 0,
+        "llmMs": 23536,
+        "maxCallMs": 23536,
+        "models": [
+          "gpt-oss:20b"
+        ],
+        "statuses": {
+          "ok": 1
+        },
+        "promptTokens": 1422,
+        "completionTokens": 332
+      },
+      {
+        "stage": "write",
+        "role": "PersonalizedNarrator",
+        "calls": 3,
+        "attempts": 4,
+        "retries": 1,
+        "fallbacks": 0,
+        "failed": 1,
+        "llmMs": 187642,
+        "maxCallMs": 155282,
+        "models": [
+          "gpt-oss:20b"
+        ],
+        "statuses": {
+          "invalid_json": 2,
+          "ok": 2
+        },
+        "promptTokens": 4596,
+        "completionTokens": 3131
+      },
+      {
+        "stage": "verify",
+        "role": "FactVerifier",
+        "calls": 1,
+        "attempts": 2,
+        "retries": 1,
+        "fallbacks": 0,
+        "failed": 1,
+        "llmMs": 14899,
+        "maxCallMs": 14899,
+        "models": [
+          "gpt-oss:20b"
+        ],
+        "statuses": {
+          "invalid_json": 2
+        },
+        "promptTokens": 1259,
+        "completionTokens": 236
+      }
+    ],
+    "calls": [
+      {
+        "role": "ResearchExtractor",
+        "stage": "extract",
+        "status": "invalid_json",
+        "ms": 157848,
+        "model": "gpt-oss:20b",
+        "attempts": [
+          {
+            "attempt": 1,
+            "model": "gpt-oss:20b",
+            "fallback": false,
+            "status": "invalid_json",
+            "ms": 116108,
+            "promptTokens": 747,
+            "completionTokens": 92
+          },
+          {
+            "attempt": 1,
+            "model": "gpt-oss:20b",
+            "fallback": false,
+            "status": "invalid_json",
+            "ms": 41693,
+            "promptTokens": 1368,
+            "completionTokens": 598
+          }
+        ]
+      },
+      {
+        "role": "ResearchExtractor",
+        "stage": "extract",
+        "status": "ok",
+        "ms": 110480,
+        "model": "gpt-oss:20b",
+        "attempts": [
+          {
+            "attempt": 1,
+            "model": "gpt-oss:20b",
+            "fallback": false,
+            "status": "invalid_json",
+            "ms": 68559,
+            "promptTokens": 755,
+            "completionTokens": 1026
+          },
+          {
+            "attempt": 1,
+            "model": "gpt-oss:20b",
+            "fallback": false,
+            "status": "ok",
+            "ms": 41919,
+            "promptTokens": 2050,
+            "completionTokens": 404
+          }
+        ]
+      },
+      {
+        "role": "ResearchExtractor",
+        "stage": "extract",
+        "status": "ok",
+        "ms": 95322,
+        "model": "gpt-oss:20b",
+        "attempts": [
+          {
+            "attempt": 1,
+            "model": "gpt-oss:20b",
+            "fallback": false,
+            "status": "ok",
+            "ms": 95322,
+            "promptTokens": 763,
+            "completionTokens": 1467
+          }
+        ]
+      },
+      {
+        "role": "ResearchExtractor",
+        "stage": "extract",
+        "status": "ok",
+        "ms": 30222,
+        "model": "gpt-oss:20b",
+        "attempts": [
+          {
+            "attempt": 1,
+            "model": "gpt-oss:20b",
+            "fallback": false,
+            "status": "ok",
+            "ms": 30222,
+            "promptTokens": 636,
+            "completionTokens": 493
+          }
+        ]
+      },
+      {
+        "role": "ResearchExtractor",
+        "stage": "extract",
+        "status": "ok",
+        "ms": 37692,
+        "model": "gpt-oss:20b",
+        "attempts": [
+          {
+            "attempt": 1,
+            "model": "gpt-oss:20b",
+            "fallback": false,
+            "status": "ok",
+            "ms": 37692,
+            "promptTokens": 590,
+            "completionTokens": 634
+          }
+        ]
+      },
+      {
+        "role": "CardOutliner",
+        "stage": "outline",
+        "status": "ok",
+        "ms": 23536,
+        "model": "gpt-oss:20b",
+        "attempts": [
+          {
+            "attempt": 1,
+            "model": "gpt-oss:20b",
+            "fallback": false,
+            "status": "ok",
+            "ms": 23536,
+            "promptTokens": 1422,
+            "completionTokens": 332
+          }
+        ]
+      },
+      {
+        "role": "PersonalizedNarrator",
+        "stage": "write",
+        "status": "invalid_json",
+        "ms": 155282,
+        "model": "gpt-oss:20b",
+        "attempts": [
+          {
+            "attempt": 1,
+            "model": "gpt-oss:20b",
+            "fallback": false,
+            "status": "invalid_json",
+            "ms": 34420,
+            "promptTokens": 1055,
+            "completionTokens": 560
+          },
+          {
+            "attempt": 1,
+            "model": "gpt-oss:20b",
+            "fallback": false,
+            "status": "invalid_json",
+            "ms": 120849,
+            "promptTokens": 2050,
+            "completionTokens": 2046
+          }
+        ]
+      },
+      {
+        "role": "PersonalizedNarrator",
+        "stage": "write",
+        "status": "ok",
+        "ms": 15316,
+        "model": "gpt-oss:20b",
+        "attempts": [
+          {
+            "attempt": 1,
+            "model": "gpt-oss:20b",
+            "fallback": false,
+            "status": "ok",
+            "ms": 15316,
+            "promptTokens": 774,
+            "completionTokens": 235
+          }
+        ]
+      },
+      {
+        "role": "PersonalizedNarrator",
+        "stage": "write",
+        "status": "ok",
+        "ms": 17044,
+        "model": "gpt-oss:20b",
+        "attempts": [
+          {
+            "attempt": 1,
+            "model": "gpt-oss:20b",
+            "fallback": false,
+            "status": "ok",
+            "ms": 17044,
+            "promptTokens": 717,
+            "completionTokens": 290
+          }
+        ]
+      },
+      {
+        "role": "FactVerifier",
+        "stage": "verify",
+        "status": "invalid_json",
+        "ms": 14899,
+        "model": "gpt-oss:20b",
+        "attempts": [
+          {
+            "attempt": 1,
+            "model": "gpt-oss:20b",
+            "fallback": false,
+            "status": "invalid_json",
+            "ms": 8898,
+            "promptTokens": 512,
+            "completionTokens": 141
+          },
+          {
+            "attempt": 1,
+            "model": "gpt-oss:20b",
+            "fallback": false,
+            "status": "invalid_json",
+            "ms": 5998,
+            "promptTokens": 747,
+            "completionTokens": 95
+          }
+        ]
+      }
+    ],
+    "note": "llmMs — сумма длительностей вызовов модели (параллельные вызовы складываются), totalMs — время всего запроса на сервере."
+  }
+}

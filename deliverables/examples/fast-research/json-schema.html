@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Схема карточки JSON</title>
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1d1f23;--muted:#666b73;--line:#dedbd2;--accent:#2f5d8a;--str:#2e7d4f;--arr:#8a5a00;--obj:#7a3e9d;--code:#f1efe8;--bad:#b3261e;--good:#2e7d4f}
+@media (prefers-color-scheme:dark){:root{--bg:#15171a;--card:#1e2126;--ink:#e8e6e1;--muted:#9aa0a8;--line:#33373e;--accent:#7fb0e0;--str:#7fcf9d;--arr:#e0b35c;--obj:#c79be0;--code:#262a30;--bad:#f2867d;--good:#7fcf9d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:24px;margin:0 0 6px}
+h2{font-size:18px;margin:36px 0 12px}
+p.lead{color:var(--muted);margin:0 0 8px;max-width:760px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.step{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;flex:1 1 150px;min-width:140px}
+.step b{display:block;font-size:14px}
+.step span{color:var(--muted);font-size:13px}
+.step.model{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.arrow{align-self:center;color:var(--muted);font-size:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}.arrow{display:none}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.panel h3{margin:0 0 10px;font-size:15px}
+.field{display:grid;grid-template-columns:150px 1fr;gap:4px 12px;padding:8px 0;border-top:1px solid var(--line)}
+.field:first-of-type{border-top:0}
+.key{font-family:ui-monospace,Consolas,monospace;font-size:13px;font-weight:600}
+.t{display:inline-block;font:600 11px/1 ui-monospace,Consolas,monospace;padding:3px 6px;border-radius:5px;margin-right:6px;color:var(--card)}
+.t.s{background:var(--str)}.t.a{background:var(--arr)}.t.o{background:var(--obj)}
+.desc{font-size:13px;color:var(--muted)}
+.sub{margin:6px 0 0 0;padding-left:12px;border-left:2px solid var(--line);font-size:13px}
+.sub div{margin:3px 0}
+pre{background:var(--code);border-radius:8px;padding:12px;overflow:auto;font:12.5px/1.5 ui-monospace,Consolas,monospace;margin:0;white-space:pre-wrap;word-break:break-word}
+.k{color:var(--obj)}.v{color:var(--str)}.c{color:var(--arr);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin:8px 0 0}
+.cmp .panel h3 .tag{font-size:12px;font-weight:600;margin-left:6px}
+.bad{color:var(--bad)}.good{color:var(--good)}
+ul{margin:8px 0 0;padding-left:18px}li{margin:3px 0}
+.card-out .blk{margin:10px 0}.card-out .h{font-weight:700;font-size:14px}
+.card-out .cut{color:var(--bad);text-decoration:line-through;font-size:13px}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{padding:7px 10px;border-top:1px solid var(--line);text-align:left}th{background:var(--code);font-weight:600;border-top:0}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<main>
+<h1>Карточка как JSON: схема v2</h1>
+<p class="lead">Схема задаёт только каркас карточки: какие блоки, в каком порядке, заголовок раздела, дата отдельно от события. Текст внутри блока модель пишет обычной прозой одной строкой с номерами источников [n] — как без JSON. Лимитов на объём в схеме нет.</p>
+
+<h2>Путь данных</h2>
+<div class="flow">
+  <div class="step"><b>Поиск</b><span>Википедия + Tavily → пронумерованные фрагменты [1]…[n]</span></div>
+  <div class="arrow">→</div>
+  <div class="step"><b>План (код)</b><span>по персонализации: какие блоки и «около N слов»</span></div>
+  <div class="arrow">→</div>
+  <div class="step"><b>Схема (код)</b><span>поле на каждый блок плана</span></div>
+  <div class="arrow">→</div>
+  <div class="step model"><b>Gemini 3.5 Flash Lite</b><span>один вызов, response_format = json_schema</span></div>
+  <div class="arrow">→</div>
+  <div class="step"><b>Разбор + проверка (код)</b><span>текст → предложения, каждое сверяется с фрагментом [n]</span></div>
+  <div class="arrow">→</div>
+  <div class="step"><b>Ответ API</b><span>блоки → абзацы → предложения со ссылками</span></div>
+</div>
+
+<h2>Схема для профиля «Рассказ + хронология»</h2>
+<div class="grid">
+  <div class="panel">
+    <h3>Поля (строятся из плана)</h3>
+    <div class="field"><div class="key">hook</div><div><span class="t s">string</span><span class="desc">1–2 предложения-зацепки</span></div></div>
+    <div class="field"><div class="key">story</div><div><span class="t s">string</span><span class="desc">главный рассказ, около 220 слов, абзацы через пустую строку</span></div></div>
+    <div class="field"><div class="key">section-history</div><div><span class="t o">object</span><span class="desc">раздел по интересу</span>
+      <div class="sub"><div><span class="key">heading</span> <span class="t s">string</span><span class="desc">свой заголовок 3–7 слов</span></div><div><span class="key">text</span> <span class="t s">string</span><span class="desc">около 90 слов</span></div></div></div></div>
+    <div class="field"><div class="key">legends</div><div><span class="t s">string</span><span class="desc">только предания, «По преданию…»</span></div></div>
+    <div class="field"><div class="key">facts</div><div><span class="t a">string[]</span><span class="desc">пункт = факт с [n]</span></div></div>
+    <div class="field"><div class="key">look</div><div><span class="t a">string[]</span><span class="desc">куда посмотреть на месте</span></div></div>
+    <div class="field"><div class="key">timeline</div><div><span class="t a">object[]</span><span class="desc">события по порядку</span>
+      <div class="sub"><div><span class="key">date</span> <span class="t s">string</span><span class="desc">год или период</span></div><div><span class="key">event</span> <span class="t s">string</span><span class="desc">событие с [n]</span></div></div></div></div>
+    <div class="legend"><span><span class="t s">string</span>свободный текст</span><span><span class="t a">array</span>список</span><span><span class="t o">object</span>структура</span></div>
+    <p class="note">У детей добавляется <span class="key">question</span>, у «подробно» — второй раздел, у «кратко» разделов нет. Пустая строка или пустой массив = «во фрагментах нет сведений».</p>
+  </div>
+  <div class="panel">
+    <h3>Что возвращает модель</h3>
+<pre>{
+  <span class="k">"hook"</span>: <span class="v">"Посмотрите на средний купол: на кресте сидит свинцовый голубь <span class="c">[1]</span>."</span>,
+  <span class="k">"story"</span>: <span class="v">"Всё началось с пожара: деревянный храм сгорел, и князь Владимир решил строить из камня <span class="c">[3]</span>. Ему помогали отец, Ярослав Мудрый, и княгиня Ирина <span class="c">[1]</span>.\n\nЧерез пять лет собор освятили, а вскоре князя похоронили здесь же <span class="c">[4]</span>. …"</span>,
+  <span class="k">"section-history"</span>: {
+    <span class="k">"heading"</span>: <span class="v">"Княжеская усыпальница"</span>,
+    <span class="k">"text"</span>: <span class="v">"В южной галерее веками хоронили князей и епископов <span class="c">[4]</span>. …"</span>
+  },
+  <span class="k">"legends"</span>: <span class="v">"По преданию, голубь окаменел от ужаса в 1570 году <span class="c">[1]</span>. …"</span>,
+  <span class="k">"facts"</span>: [<span class="v">"На стройку ушло не менее 10 тыс. кубометров камня <span class="c">[2]</span>"</span>, …],
+  <span class="k">"look"</span>: [<span class="v">"Найдите у западного входа бронзовые врата <span class="c">[1]</span>"</span>, …],
+  <span class="k">"timeline"</span>: [
+    { <span class="k">"date"</span>: <span class="v">"1045"</span>, <span class="k">"event"</span>: <span class="v">"Заложен каменный собор <span class="c">[3]</span>"</span> }, …
+  ]
+}</pre>
+    <p class="note">Схема гарантирует набор и порядок полей, заголовок и дату отдельно. Текст внутри строки — проза модели, без ограничений.</p>
+  </div>
+</div>
+
+<h2>Почему v1 портил текст, а v2 нет</h2>
+<div class="grid cmp">
+  <div class="panel">
+    <h3>v1: каждое предложение — объект <span class="tag bad">текст короче и суше</span></h3>
+<pre>"story": { "paragraphs": [ { "sentences": [
+  { "text": "Все началось с гибели деревянного храма.", "cite": 3 },
+  { "text": "Князь Владимир решил строить из камня.", "cite": 3 }
+] } ] }</pre>
+    <ul><li>Модель заполняет анкету: объект → предложение → номер → закрыть.</li><li>Связки «поэтому», «а через сто лет» пропадают, предложения короткие.</li><li>«Академично»: главный рассказ 89 слов вместо 173.</li></ul>
+  </div>
+  <div class="panel">
+    <h3>v2: блок — одна строка <span class="tag good">текст как в разметке</span></h3>
+<pre>"story": "Всё началось с пожара: деревянный храм сгорел,
+и князь Владимир решил строить из камня [3]. Ему
+помогали отец, Ярослав Мудрый, и княгиня Ирина [1].
+
+Через пять лет собор освятили … [4]."</pre>
+    <ul><li>Модель пишет рассказ, как без JSON.</li><li>Структура заканчивается на уровне блока и не лезет внутрь текста.</li><li>«Академично»: 135 слов рассказа + раздел 106 слов.</li></ul>
+  </div>
+</div>
+
+<h2>Разбор и проверка (код, одинаково для всех режимов)</h2>
+<div class="grid">
+  <div class="panel">
+    <h3>Что делает код с ответом</h3>
+    <ul>
+      <li>Режет текст блока на абзацы (пустая строка) и предложения.</li>
+      <li>Достаёт номер [n] и сверяет предложение с этим фрагментом: даты, числа, века, имена, совпадение слов.</li>
+      <li>Не сходится — ищет другой фрагмент, который подтверждает; нет такого — вырезает.</li>
+      <li>Убирает повторы между блоками, клише и легенды без «по преданию».</li>
+      <li>Связка без [n] («Посмотрите наверх!») допустима, но если она пересказывает фрагмент — проверяется как факт.</li>
+    </ul>
+  </div>
+  <div class="panel card-out">
+    <h3>Что уходит в ответ API</h3>
+    <div class="blk"><div class="h">Княжеская усыпальница</div>В южной галерее веками хоронили князей и епископов. <sup>[4]</sup></div>
+    <div class="blk"><div class="h">Хронология</div>1045 — Заложен каменный собор <sup>[3]</sup></div>
+    <div class="blk"><div class="h">Вырезано проверкой</div><div class="cut">Если эта птица улетит, городу придёт конец.</div><span class="desc">предание без оговорки «по преданию»</span></div>
+  </div>
+</div>
+
+<h2>Объём, слов (Gemini 3.5 Flash Lite, Софийский собор, по одному прогону)</h2>
+<table>
+<tr><th>Профиль</th><th>Разметка меток</th><th>JSON v1</th><th>JSON v2</th></tr>
+<tr><td>Для детей</td><td class="n">242</td><td class="n">262</td><td class="n">276</td></tr>
+<tr><td>Подробно</td><td class="n">476</td><td class="n bad">385</td><td class="n">443</td></tr>
+<tr><td>Кратко</td><td class="n">146</td><td class="n">210</td><td class="n">185</td></tr>
+<tr><td>Рассказ + хронология</td><td class="n">330</td><td class="n">293</td><td class="n">274</td></tr>
+<tr><td>Академично</td><td class="n">441</td><td class="n bad">298</td><td class="n">427</td></tr>
+</table>
+<p class="note">Разброс между прогонами одной модели ±15–20 %: для решения нужны 3 прогона на режим. Время карточки во всех режимах 3–12 с.</p>
+</main>
+</body>
+</html>

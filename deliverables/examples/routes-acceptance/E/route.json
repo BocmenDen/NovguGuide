@@ -1,0 +1,935 @@
+{
+  "id": "route-667c24a2d3e1",
+  "origin": {
+    "latitude": 58.5434,
+    "longitude": 31.2629
+  },
+  "points": [
+    {
+      "order": 1,
+      "object": {
+        "id": "osm:way/28285203",
+        "name": "Церковь Симеона Богоприимца",
+        "aliases": [],
+        "categories": [
+          "temple",
+          "architecture"
+        ],
+        "location": {
+          "latitude": 58.5363312,
+          "longitude": 31.2764212
+        },
+        "address": "Бредова-Звериная улица, 20",
+        "sourceRefs": [
+          "https://www.openstreetmap.org/way/28285203",
+          "wikidata:Q4505199",
+          "wikipedia:ru:Церковь Симеона Богоприимца (Великий Новгород)"
+        ],
+        "thumbnail": null
+      },
+      "reason": "Интересное место поблизости.",
+      "distanceFromPreviousMeters": 1168,
+      "durationFromPreviousSeconds": 934,
+      "stop": 1,
+      "legHint": null,
+      "transition": "От старта 16 мин пешком на юго-восток — к «Церковь Симеона Богоприимца»."
+    },
+    {
+      "order": 2,
+      "object": {
+        "id": "osm:way/26539170",
+        "name": "Зверин-Покровский монастырь",
+        "aliases": [],
+        "categories": [
+          "temple"
+        ],
+        "location": {
+          "latitude": 58.5362416,
+          "longitude": 31.2764724
+        },
+        "address": null,
+        "sourceRefs": [
+          "https://www.openstreetmap.org/way/26539170",
+          "wikidata:Q2094477",
+          "wikipedia:ru:Зверин-Покровский монастырь"
+        ],
+        "thumbnail": null
+      },
+      "reason": "Интересное место поблизости.",
+      "distanceFromPreviousMeters": 122,
+      "durationFromPreviousSeconds": 98,
+      "stop": 1,
+      "legHint": null,
+      "transition": "Рядом, в той же остановке: «Зверин-Покровский монастырь»."
+    },
+    {
+      "order": 3,
+      "object": {
+        "id": "osm:way/28285204",
+        "name": "Собор Покрова Пресвятой Богородицы",
+        "aliases": [
+          "Церковь Покрова Пресвятой Богородицы"
+        ],
+        "categories": [
+          "temple",
+          "architecture"
+        ],
+        "location": {
+          "latitude": 58.5360207,
+          "longitude": 31.2764299
+        },
+        "address": "Бредова-Звериная улица, 18",
+        "sourceRefs": [
+          "https://www.openstreetmap.org/way/28285204"
+        ],
+        "thumbnail": null
+      },
+      "reason": "Интересное место поблизости.",
+      "distanceFromPreviousMeters": 0,
+      "durationFromPreviousSeconds": 0,
+      "stop": 1,
+      "legHint": null,
+      "transition": "Рядом, в той же остановке: «Собор Покрова Пресвятой Богородицы»."
+    },
+    {
+      "order": 4,
+      "object": {
+        "id": "osm:way/28285210",
+        "name": "церковь Петра и Павла в Кожевниках",
+        "aliases": [],
+        "categories": [
+          "temple",
+          "architecture"
+        ],
+        "location": {
+          "latitude": 58.5331447,
+          "longitude": 31.2787624
+        },
+        "address": "Бредова-Звериная улица, 4",
+        "sourceRefs": [
+          "https://www.openstreetmap.org/way/28285210",
+          "wikidata:Q4504867",
+          "wikipedia:ru:Церковь Петра и Павла в Кожевниках"
+        ],
+        "thumbnail": null
+      },
+      "reason": "Интересное место поблизости.",
+      "distanceFromPreviousMeters": 454,
+      "durationFromPreviousSeconds": 366,
+      "stop": 2,
+      "legHint": null,
+      "transition": "Дальше 6 мин пешком на юго-восток — к «церковь Петра и Павла в Кожевниках»."
+    },
+    {
+      "order": 5,
+      "object": {
+        "id": "osm:relation/11363852",
+        "name": "Духов монастырь",
+        "aliases": [],
+        "categories": [
+          "temple"
+        ],
+        "location": {
+          "latitude": 58.5323303,
+          "longitude": 31.2723672
+        },
+        "address": null,
+        "sourceRefs": [
+          "https://www.openstreetmap.org/relation/11363852",
+          "wikidata:Q4171288",
+          "wikipedia:ru:Духов монастырь (Великий Новгород)"
+        ],
+        "thumbnail": null
+      },
+      "reason": "Интересное место поблизости.",
+      "distanceFromPreviousMeters": 467,
+      "durationFromPreviousSeconds": 376,
+      "stop": 3,
+      "legHint": null,
+      "transition": "Дальше 6 мин пешком на запад — к «Духов монастырь»."
+    },
+    {
+      "order": 6,
+      "object": {
+        "id": "osm:way/28285167",
+        "name": "Церковь Троицы Живоначальной",
+        "aliases": [],
+        "categories": [
+          "temple",
+          "architecture"
+        ],
+        "location": {
+          "latitude": 58.5324229,
+          "longitude": 31.272209
+        },
+        "address": "улица Мусы Джалиля-Духовская, 20",
+        "sourceRefs": [
+          "https://www.openstreetmap.org/way/28285167"
+        ],
+        "thumbnail": null
+      },
+      "reason": "Интересное место поблизости.",
+      "distanceFromPreviousMeters": 12,
+      "durationFromPreviousSeconds": 10,
+      "stop": 4,
+      "legHint": null,
+      "transition": "Дальше 1 мин пешком на северо-запад — к «Церковь Троицы Живоначальной»."
+    },
+    {
+      "order": 7,
+      "object": {
+        "id": "osm:node/8264217068",
+        "name": "Государственный архив Новгородской области",
+        "aliases": [],
+        "categories": [
+          "museum"
+        ],
+        "location": {
+          "latitude": 58.5320728,
+          "longitude": 31.2716616
+        },
+        "address": null,
+        "sourceRefs": [
+          "https://www.openstreetmap.org/node/8264217068"
+        ],
+        "thumbnail": null
+      },
+      "reason": "Интересное место поблизости.",
+      "distanceFromPreviousMeters": 78,
+      "durationFromPreviousSeconds": 62,
+      "stop": 5,
+      "legHint": null,
+      "transition": "Дальше 1 мин пешком на юго-запад — к «Государственный архив Новгородской области»."
+    },
+    {
+      "order": 8,
+      "object": {
+        "id": "osm:way/122580933",
+        "name": "Кордегардия у Петербургской заставы",
+        "aliases": [],
+        "categories": [
+          "architecture"
+        ],
+        "location": {
+          "latitude": 58.5314836,
+          "longitude": 31.2700389
+        },
+        "address": "Большая Санкт-Петербургская улица, 20",
+        "sourceRefs": [
+          "https://www.openstreetmap.org/way/122580933",
+          "wikidata:Q4232753",
+          "wikipedia:ru:Кордегардия у Петербургской заставы"
+        ],
+        "thumbnail": null
+      },
+      "reason": "Интересное место поблизости.",
+      "distanceFromPreviousMeters": 206,
+      "durationFromPreviousSeconds": 164,
+      "stop": 6,
+      "legHint": null,
+      "transition": "Дальше 3 мин пешком на юго-запад — к «Кордегардия у Петербургской заставы»."
+    }
+  ],
+  "geometry": {
+    "type": "LineString",
+    "coordinates": [
+      [
+        31.262901,
+        58.5434
+      ],
+      [
+        31.262924,
+        58.543357
+      ],
+      [
+        31.263019,
+        58.543241
+      ],
+      [
+        31.263095,
+        58.543154
+      ],
+      [
+        31.263204,
+        58.543057
+      ],
+      [
+        31.263279,
+        58.543009
+      ],
+      [
+        31.263349,
+        58.542947
+      ],
+      [
+        31.2634,
+        58.542881
+      ],
+      [
+        31.263509,
+        58.542816
+      ],
+      [
+        31.26364,
+        58.542751
+      ],
+      [
+        31.263782,
+        58.542698
+      ],
+      [
+        31.263921,
+        58.542661
+      ],
+      [
+        31.263883,
+        58.542603
+      ],
+      [
+        31.263875,
+        58.542517
+      ],
+      [
+        31.263937,
+        58.542519
+      ],
+      [
+        31.264019,
+        58.54252
+      ],
+      [
+        31.264262,
+        58.542503
+      ],
+      [
+        31.264492,
+        58.54248
+      ],
+      [
+        31.264851,
+        58.542424
+      ],
+      [
+        31.265097,
+        58.542374
+      ],
+      [
+        31.265325,
+        58.5423
+      ],
+      [
+        31.265421,
+        58.542232
+      ],
+      [
+        31.265556,
+        58.542086
+      ],
+      [
+        31.265949,
+        58.541302
+      ],
+      [
+        31.266061,
+        58.541204
+      ],
+      [
+        31.266403,
+        58.541064
+      ],
+      [
+        31.266719,
+        58.540935
+      ],
+      [
+        31.267905,
+        58.540453
+      ],
+      [
+        31.269654,
+        58.539741
+      ],
+      [
+        31.269819,
+        58.539706
+      ],
+      [
+        31.270653,
+        58.539525
+      ],
+      [
+        31.270858,
+        58.539471
+      ],
+      [
+        31.271163,
+        58.539356
+      ],
+      [
+        31.271939,
+        58.539074
+      ],
+      [
+        31.273184,
+        58.538632
+      ],
+      [
+        31.273371,
+        58.53856
+      ],
+      [
+        31.273808,
+        58.538391
+      ],
+      [
+        31.274385,
+        58.538073
+      ],
+      [
+        31.275187,
+        58.537613
+      ],
+      [
+        31.275232,
+        58.537587
+      ],
+      [
+        31.275932,
+        58.537185
+      ],
+      [
+        31.276573,
+        58.536804
+      ],
+      [
+        31.276176,
+        58.536686
+      ],
+      [
+        31.276027,
+        58.536633
+      ],
+      [
+        31.275743,
+        58.536532
+      ],
+      [
+        31.275502,
+        58.536421
+      ],
+      [
+        31.275238,
+        58.53629
+      ],
+      [
+        31.275311,
+        58.536187
+      ],
+      [
+        31.275446,
+        58.536121
+      ],
+      [
+        31.27553,
+        58.536068
+      ],
+      [
+        31.275617,
+        58.535967
+      ],
+      [
+        31.275941,
+        58.53601
+      ],
+      [
+        31.275941,
+        58.53601
+      ],
+      [
+        31.275941,
+        58.53601
+      ],
+      [
+        31.275617,
+        58.535967
+      ],
+      [
+        31.275701,
+        58.535827
+      ],
+      [
+        31.276016,
+        58.535196
+      ],
+      [
+        31.277112,
+        58.535368
+      ],
+      [
+        31.277347,
+        58.534901
+      ],
+      [
+        31.277674,
+        58.534253
+      ],
+      [
+        31.278125,
+        58.533329
+      ],
+      [
+        31.278237,
+        58.5331
+      ],
+      [
+        31.278544,
+        58.533134
+      ],
+      [
+        31.278544,
+        58.533134
+      ],
+      [
+        31.278237,
+        58.5331
+      ],
+      [
+        31.278125,
+        58.533329
+      ],
+      [
+        31.273759,
+        58.533146
+      ],
+      [
+        31.273559,
+        58.532618
+      ],
+      [
+        31.273415,
+        58.532239
+      ],
+      [
+        31.272902,
+        58.532218
+      ],
+      [
+        31.272576,
+        58.532233
+      ],
+      [
+        31.272333,
+        58.532274
+      ],
+      [
+        31.272138,
+        58.532306
+      ],
+      [
+        31.272576,
+        58.532233
+      ],
+      [
+        31.272551,
+        58.532185
+      ],
+      [
+        31.272487,
+        58.532192
+      ],
+      [
+        31.272428,
+        58.532198
+      ],
+      [
+        31.271808,
+        58.532305
+      ],
+      [
+        31.271103,
+        58.532426
+      ],
+      [
+        31.27092,
+        58.532172
+      ],
+      [
+        31.2709,
+        58.532176
+      ],
+      [
+        31.270878,
+        58.532178
+      ],
+      [
+        31.270856,
+        58.532175
+      ],
+      [
+        31.270838,
+        58.532169
+      ],
+      [
+        31.270824,
+        58.53216
+      ],
+      [
+        31.270817,
+        58.532149
+      ],
+      [
+        31.27046,
+        58.531997
+      ],
+      [
+        31.270356,
+        58.531846
+      ],
+      [
+        31.270347,
+        58.531835
+      ],
+      [
+        31.270334,
+        58.531828
+      ],
+      [
+        31.270315,
+        58.531828
+      ],
+      [
+        31.269962,
+        58.531854
+      ],
+      [
+        31.269923,
+        58.531856
+      ],
+      [
+        31.269895,
+        58.531851
+      ],
+      [
+        31.269864,
+        58.531841
+      ],
+      [
+        31.269699,
+        58.531774
+      ],
+      [
+        31.269838,
+        58.531576
+      ],
+      [
+        31.269913,
+        58.531468
+      ],
+      [
+        31.269917,
+        58.531462
+      ]
+    ]
+  },
+  "totalDistanceMeters": 2507,
+  "totalDurationSeconds": 2010,
+  "routingStatus": "verified",
+  "warnings": [],
+  "transport": "walk",
+  "timeBudgetMinutes": 120,
+  "isLoop": false,
+  "stops": [
+    {
+      "order": 1,
+      "name": "Зверин-Покровский монастырь",
+      "pointIds": [
+        "osm:way/28285203",
+        "osm:way/26539170",
+        "osm:way/28285204"
+      ],
+      "visitMinutes": 16
+    },
+    {
+      "order": 2,
+      "name": "церковь Петра и Павла в Кожевниках",
+      "pointIds": [
+        "osm:way/28285210"
+      ],
+      "visitMinutes": 10
+    },
+    {
+      "order": 3,
+      "name": "Духов монастырь",
+      "pointIds": [
+        "osm:relation/11363852"
+      ],
+      "visitMinutes": 10
+    },
+    {
+      "order": 4,
+      "name": "Церковь Троицы Живоначальной",
+      "pointIds": [
+        "osm:way/28285167"
+      ],
+      "visitMinutes": 10
+    },
+    {
+      "order": 5,
+      "name": "Государственный архив Новгородской области",
+      "pointIds": [
+        "osm:node/8264217068"
+      ],
+      "visitMinutes": 10
+    },
+    {
+      "order": 6,
+      "name": "Кордегардия у Петербургской заставы",
+      "pointIds": [
+        "osm:way/122580933"
+      ],
+      "visitMinutes": 10
+    }
+  ],
+  "totalVisitSeconds": 3960,
+  "estimatedTotalMinutes": 100,
+  "message": null,
+  "alternative": null,
+  "diagnostics": {
+    "llmCalls": 0,
+    "llmAttempts": 0,
+    "retries": 0,
+    "fallbacks": 0,
+    "failedCalls": 0,
+    "llmMs": 0,
+    "totalMs": 7933,
+    "stages": [],
+    "calls": [],
+    "service": {
+      "legs": [
+        {
+          "to": "Церковь Симеона Богоприимца",
+          "stop": 1,
+          "minutes": 15.6,
+          "meters": 1168
+        },
+        {
+          "to": "Зверин-Покровский монастырь",
+          "stop": 1,
+          "minutes": 1.6,
+          "meters": 122
+        },
+        {
+          "to": "Собор Покрова Пресвятой Богородицы",
+          "stop": 1,
+          "minutes": 0,
+          "meters": 0
+        },
+        {
+          "to": "церковь Петра и Павла в Кожевниках",
+          "stop": 2,
+          "minutes": 6.1,
+          "meters": 454
+        },
+        {
+          "to": "Духов монастырь",
+          "stop": 3,
+          "minutes": 6.3,
+          "meters": 467
+        },
+        {
+          "to": "Церковь Троицы Живоначальной",
+          "stop": 4,
+          "minutes": 0.2,
+          "meters": 12
+        },
+        {
+          "to": "Государственный архив Новгородской области",
+          "stop": 5,
+          "minutes": 1,
+          "meters": 78
+        },
+        {
+          "to": "Кордегардия у Петербургской заставы",
+          "stop": 6,
+          "minutes": 2.7,
+          "meters": 206
+        }
+      ],
+      "routePlan": {
+        "transport": "walk",
+        "radiusMeters": 2500,
+        "candidates": 72,
+        "stopsConsidered": 24,
+        "matrixFromRoutingService": true,
+        "loop": false,
+        "finish": null,
+        "mustVisit": 0,
+        "maxLegMinutes": 25,
+        "removedForConstraints": 1,
+        "trimmedForBudget": 0,
+        "valid": true,
+        "checks": [
+          {
+            "name": "budget",
+            "passed": true,
+            "detail": "дорога 33 мин + осмотр 66 мин = 99 из 120 мин"
+          },
+          {
+            "name": "noBacktrack",
+            "passed": true,
+            "detail": "возвратов к старту и разворотов нет"
+          },
+          {
+            "name": "startExcluded",
+            "passed": true,
+            "detail": "объекты ближе 150 м к старту исключены до планирования"
+          },
+          {
+            "name": "complexTogether",
+            "passed": true,
+            "detail": "объекты одного комплекса — одна остановка"
+          },
+          {
+            "name": "walkLeg",
+            "passed": true,
+            "detail": "самое длинное плечо 17 мин"
+          },
+          {
+            "name": "budgetActual",
+            "passed": true,
+            "detail": "по плечам геосервиса: 100 из 120 мин"
+          }
+        ],
+        "topStops": [
+          {
+            "name": "Софийский собор",
+            "members": 4,
+            "complex": "Новгородский кремль",
+            "score": 2.34,
+            "visitMin": 19,
+            "fromStartMin": 38.5,
+            "taken": false
+          },
+          {
+            "name": "Церковь Сретения Господня",
+            "members": 3,
+            "complex": "Антониев монастырь",
+            "score": 1.76,
+            "visitMin": 16,
+            "fromStartMin": 53.1,
+            "taken": false
+          },
+          {
+            "name": "Зверин-Покровский монастырь",
+            "members": 3,
+            "complex": "Зверин-Покровский монастырь",
+            "score": 1.6,
+            "visitMin": 16,
+            "fromStartMin": 16.8,
+            "taken": true
+          },
+          {
+            "name": "Церковь Иоанна Богослова",
+            "members": 1,
+            "complex": null,
+            "score": 1.3,
+            "visitMin": 10,
+            "fromStartMin": 52.7,
+            "taken": false
+          },
+          {
+            "name": "Духов монастырь",
+            "members": 1,
+            "complex": null,
+            "score": 1.15,
+            "visitMin": 10,
+            "fromStartMin": 20,
+            "taken": true
+          },
+          {
+            "name": "Кордегардия у Петербургской заставы",
+            "members": 1,
+            "complex": null,
+            "score": 1.15,
+            "visitMin": 10,
+            "fromStartMin": 19.3,
+            "taken": true
+          },
+          {
+            "name": "Пантелеймоновская церковь",
+            "members": 1,
+            "complex": null,
+            "score": 1.15,
+            "visitMin": 10,
+            "fromStartMin": 28.5,
+            "taken": false
+          },
+          {
+            "name": "Стела \"Город Воинской Славы\"",
+            "members": 1,
+            "complex": null,
+            "score": 1.15,
+            "visitMin": 10,
+            "fromStartMin": 34,
+            "taken": false
+          },
+          {
+            "name": "Церковь Николая Чудотворца",
+            "members": 1,
+            "complex": null,
+            "score": 1.05,
+            "visitMin": 10,
+            "fromStartMin": 18,
+            "taken": false
+          },
+          {
+            "name": "церковь Петра и Павла в Кожевниках",
+            "members": 1,
+            "complex": null,
+            "score": 1.05,
+            "visitMin": 10,
+            "fromStartMin": 22.4,
+            "taken": true
+          },
+          {
+            "name": "церковь Успения Пресвятой Богородицы в Колмово",
+            "members": 1,
+            "complex": null,
+            "score": 1.05,
+            "visitMin": 10,
+            "fromStartMin": 24,
+            "taken": false
+          },
+          {
+            "name": "Костёл Петра и Павла",
+            "members": 1,
+            "complex": null,
+            "score": 1.05,
+            "visitMin": 10,
+            "fromStartMin": 24.2,
+            "taken": false
+          },
+          {
+            "name": "Церковь Троицы Живоначальной",
+            "members": 1,
+            "complex": null,
+            "score": 0.6,
+            "visitMin": 10,
+            "fromStartMin": 19.9,
+            "taken": true
+          },
+          {
+            "name": "Государственный архив Новгородской области",
+            "members": 1,
+            "complex": null,
+            "score": 0.6,
+            "visitMin": 10,
+            "fromStartMin": 19.6,
+            "taken": true
+          }
+        ]
+      }
+    },
+    "note": "llmMs — сумма длительностей вызовов модели (параллельные вызовы складываются), totalMs — время всего запроса на сервере."
+  }
+}

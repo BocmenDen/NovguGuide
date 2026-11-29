@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
+    <!-- Ключи: dotnet user-secrets (хранятся вне репозитория) или переменные окружения Guide__Llm__ApiKey и т. п. -->
+    <UserSecretsId>novguguide-aiguide-server</UserSecretsId>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
+    <!-- нативная SkiaSharp для Linux (сервер в контейнере): перекодирование фото при распознавании -->
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="3.116.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NovguGuide.Guide\NovguGuide.Guide.csproj" />
+    <ProjectReference Include="..\NovguGuide.Guide.Onnx\NovguGuide.Guide.Onnx.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- локальный кэш источников и каталога не публикуется -->
+    <Content Remove="cache\**" />
+    <None Remove="cache\**" />
+  </ItemGroup>
+</Project>

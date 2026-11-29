@@ -1,0 +1,68 @@
+{
+  "_comment": "DEMO: записанный ответ модели для демонстрационных данных; факты не проверены по реальным источникам. Роль ResearchExtractor: выписка из ОДНОГО источника s4 объекта demo:palace (цитаты дословные).",
+  "_demo": true,
+  "_documentTitle": "Готика в Новгородском кремле (демо-блог путешественника)",
+  "facts": [
+    {
+      "text": "Реставрация палаты завершилась в 1980-х годах.",
+      "kind": "fact",
+      "topic": "history",
+      "dateLabel": "1980-е",
+      "yearFrom": 1980,
+      "yearTo": 1989,
+      "quote": "Реставрация палаты завершилась в 1980-х годах",
+      "eventTitle": "Реставрация"
+    },
+    {
+      "text": "Площадь главного зала — около 300 квадратных метров.",
+      "kind": "fact",
+      "topic": "architecture",
+      "dateLabel": null,
+      "yearFrom": null,
+      "yearTo": null,
+      "quote": "Площадь главного зала — около 300 квадратных метров",
+      "eventTitle": null
+    },
+    {
+      "text": "Сегодня в палате размещается экспозиция ювелирного искусства.",
+      "kind": "fact",
+      "topic": "culture",
+      "dateLabel": null,
+      "yearFrom": null,
+      "yearTo": null,
+      "quote": "Сегодня в палате размещается экспозиция ювелирного искусства",
+      "eventTitle": null
+    },
+    {
+      "text": "Палату называют также Грановитой.",
+      "kind": "fact",
+      "topic": "curiosities",
+      "dateLabel": null,
+      "yearFrom": null,
+      "yearTo": null,
+      "quote": "Палату называют также Грановитой",
+      "eventTitle": null
+    },
+    {
+      "text": "По преданию, в подвалах палаты хранилась вечевая казна.",
+      "kind": "legend",
+      "topic": "legends",
+      "dateLabel": null,
+      "yearFrom": null,
+      "yearTo": null,
+      "quote": "По преданию, в подвалах палаты хранилась вечевая казна",
+      "eventTitle": null
+    },
+    {
+      "text": "Рассказывают, что от Владычного двора к Волхову вёл подземный ход.",
+      "kind": "legend",
+      "topic": "legends",
+      "dateLabel": null,
+      "yearFrom": null,
+      "yearTo": null,
+      "quote": "Рассказывают, что от Владычного двора к Волхову вёл подземный ход",
+      "eventTitle": null
+    }
+  ],
+  "warnings": []
+}

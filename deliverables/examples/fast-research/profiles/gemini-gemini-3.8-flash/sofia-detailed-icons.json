@@ -1,0 +1,15 @@
+{
+ "error": 503,
+ "body": "{\"type\":\"https://novguguide.invalid/problems/provider_unavailable\",\"title\":\"Сервис недоступен\",\"status\":503,\"detail\":\"cloud-llm вернул 503.\",\"code\":\"provider_unavailable\",\"traceId\":\"00-a72b27e8083c4e65104ee3a8e4963a88-926c792e41de42a2-00\"}",
+ "_title": "Подробно: рассказ, иконы и фрески + история",
+ "_prefs": {
+  "narrativeStyle": "story",
+  "textLength": "detailed",
+  "interests": [
+   "iconsFrescoes",
+   "historyPeople"
+  ],
+  "legendDensity": "low"
+ },
+ "_wall": 47.7
+}

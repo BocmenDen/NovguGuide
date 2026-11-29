@@ -1,0 +1,88 @@
+{
+  "_comment": "DEMO: записанный ответ модели для демонстрационных данных; факты не проверены по реальным источникам. Роль ResearchExtractor: выписка из ОДНОГО источника s3 объекта demo:spas-ilyina (цитаты дословные).",
+  "_demo": true,
+  "_documentTitle": "Церковь Спаса Преображения на Ильине улице — Википедия (демонстрационная копия)",
+  "facts": [
+    {
+      "text": "Церковь Спаса Преображения на Ильине улице построена в 1374 году.",
+      "kind": "fact",
+      "topic": "history",
+      "dateLabel": "1374",
+      "yearFrom": 1374,
+      "yearTo": 1374,
+      "quote": "Церковь Спаса Преображения на Ильине улице построена в 1374 году",
+      "eventTitle": "Постройка церкви"
+    },
+    {
+      "text": "Церковь заказали жители Ильиной улицы.",
+      "kind": "fact",
+      "topic": "history",
+      "dateLabel": null,
+      "yearFrom": null,
+      "yearTo": null,
+      "quote": "Церковь заказали жители Ильиной улицы",
+      "eventTitle": null
+    },
+    {
+      "text": "Церковь стоит на Торговой стороне, недалеко от Ярославова дворища.",
+      "kind": "fact",
+      "topic": "history",
+      "dateLabel": null,
+      "yearFrom": null,
+      "yearTo": null,
+      "quote": "Церковь стоит на Торговой стороне, недалеко от Ярославова дворища",
+      "eventTitle": null
+    },
+    {
+      "text": "В 1378 году храм расписал Феофан Грек.",
+      "kind": "fact",
+      "topic": "people",
+      "dateLabel": "1378",
+      "yearFrom": 1378,
+      "yearTo": 1378,
+      "quote": "В 1378 году храм расписал Феофан Грек",
+      "eventTitle": "Росписи Феофана Грека"
+    },
+    {
+      "text": "Феофан Грек приехал на Русь из Византии.",
+      "kind": "fact",
+      "topic": "people",
+      "dateLabel": null,
+      "yearFrom": null,
+      "yearTo": null,
+      "quote": "Феофан Грек приехал на Русь из Византии",
+      "eventTitle": null
+    },
+    {
+      "text": "Позже Феофан Грек работал в Москве.",
+      "kind": "fact",
+      "topic": "people",
+      "dateLabel": null,
+      "yearFrom": null,
+      "yearTo": null,
+      "quote": "Позже Феофан Грек работал в Москве",
+      "eventTitle": null
+    },
+    {
+      "text": "Фасады храма украшены декоративными нишами, крестами и бровками.",
+      "kind": "fact",
+      "topic": "architecture",
+      "dateLabel": null,
+      "yearFrom": null,
+      "yearTo": null,
+      "quote": "Фасады храма украшены декоративными нишами, крестами и бровками",
+      "eventTitle": null
+    },
+    {
+      "text": "По преданию, Феофан Грек писал без образцов, полагаясь только на воображение.",
+      "kind": "legend",
+      "topic": "legends",
+      "dateLabel": null,
+      "yearFrom": null,
+      "yearTo": null,
+      "quote": "По преданию, Феофан Грек писал без образцов, полагаясь только на воображение",
+      "eventTitle": null
+    }
+  ],
+  "warnings": []
+}

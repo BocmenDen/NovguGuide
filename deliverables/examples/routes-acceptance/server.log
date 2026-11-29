@@ -1,0 +1,10 @@
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://127.0.0.1:5093
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Acceptance
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: D:\GitHub\NovguGuide\src\NovguGuide.Server\bin\Test2\net10.0
+info: NovguGuide.Guide.Services.RouteService[0]
+      Route: Car, 8 stops, 18 points, status Verified, valid True

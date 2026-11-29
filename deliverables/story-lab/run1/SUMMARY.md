@@ -1,0 +1,34 @@
+| объект | профиль | вариант | слов | шагов | проблем (крит.) | 1-й шаг, с | текст, с | всего, с | вызовов |
+|---|---|---|---|---|---|---|---|---|---|
+| sofia | icons-medium | steps | 521 | 6 | 4 (0) | 3.5 | 7.6 | 13.1 | 1 |
+| sofia | icons-medium | paragraphs | 494 | 6 | 3 (0) | 2.3 | 5.4 | 6.4 | 1 |
+| sofia | arch-detailed | steps | 566 | 5 | 5 (0) | 3.4 | 7.3 | 7.9 | 1 |
+| sofia | arch-detailed | paragraphs | 519 | 6 | 4 (0) | — | 5.8 | 6.4 | 1 |
+| sofia | kids8-short | steps | 301 | 3 | 5 (0) | 2.3 | 4.1 | 4.4 | 1 |
+| sofia | kids8-short | paragraphs | 260 | 4 | 6 (0) | 1.8 | 3.3 | 3.6 | 1 |
+| sofia | none-short | steps | 300 | 4 | 2 (0) | 1.5 | 3.5 | 4.0 | 1 |
+| sofia | none-short | paragraphs | 275 | 4 | 4 (0) | 1.2 | 2.9 | 3.3 | 1 |
+| granovitaya | icons-medium | steps | 466 | 5 | 8 (1) | 1.9 | 5.1 | 5.6 | 1 |
+| granovitaya | icons-medium | paragraphs | 432 | 6 | 5 (1) | 1.5 | 4.4 | 6.5 | 1 |
+| granovitaya | arch-detailed | steps | 614 | 5 | 8 (1) | 2.4 | 6.7 | 8.7 | 1 |
+| granovitaya | arch-detailed | paragraphs | 457 | 6 | 3 (0) | — | 4.4 | 5.3 | 1 |
+| granovitaya | kids8-short | steps | 313 | 4 | 7 (1) | 1.9 | 4.4 | 5.4 | 1 |
+| granovitaya | kids8-short | paragraphs | 244 | 4 | 4 (1) | 1.5 | 2.9 | 3.1 | 1 |
+| granovitaya | none-short | steps | 321 | 4 | 1 (0) | 1.7 | 3.9 | 4.5 | 1 |
+| granovitaya | none-short | paragraphs | 272 | 4 | 2 (0) | 1.1 | 2.8 | 3.4 | 1 |
+| klopsky | icons-medium | steps | 506 | 5 | 3 (0) | 2.9 | 6.9 | 7.8 | 1 |
+| klopsky | icons-medium | paragraphs | 441 | 6 | 6 (1) | 1.6 | 4.5 | 5.4 | 1 |
+| klopsky | arch-detailed | steps | 435 | 5 | 4 (0) | 3.3 | 6.6 | 10.4 | 1 |
+| klopsky | arch-detailed | paragraphs | 516 | 8 | 6 (1) | — | 5.4 | 6.2 | 1 |
+| klopsky | kids8-short | steps | 268 | 4 | 7 (0) | 2.3 | 4.7 | 5.4 | 1 |
+| klopsky | kids8-short | paragraphs | 253 | 4 | 5 (0) | 2.0 | 3.7 | 4.7 | 1 |
+| klopsky | none-short | steps | 358 | 4 | 4 (0) | 1.5 | 4.0 | 4.7 | 1 |
+| klopsky | none-short | paragraphs | 380 | 5 | 4 (0) | 1.1 | 3.3 | 4.2 | 1 |
+| chaburin | icons-medium | steps | 166 | 2 | 2 (0) | 1.2 | 2.0 | 2.2 | 1 |
+| chaburin | icons-medium | paragraphs | 177 | 4 | 1 (0) | 0.7 | 2.2 | 2.3 | 1 |
+| chaburin | arch-detailed | steps | 198 | 3 | 4 (0) | 1.3 | 2.9 | 3.1 | 1 |
+| chaburin | arch-detailed | paragraphs | 215 | 4 | 3 (0) | 0.8 | 2.1 | 2.2 | 1 |
+| chaburin | kids8-short | steps | 182 | 3 | 1 (0) | 0.9 | 2.4 | 2.5 | 1 |
+| chaburin | kids8-short | paragraphs | 183 | 3 | 0 (0) | 0.8 | 1.8 | 1.9 | 1 |
+| chaburin | none-short | steps | 140 | 3 | 1 (0) | 1.1 | 2.1 | 3.2 | 1 |
+| chaburin | none-short | paragraphs | 163 | 4 | 1 (0) | 0.7 | 1.9 | 3.0 | 1 |

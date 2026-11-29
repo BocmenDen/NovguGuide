@@ -1,0 +1,40 @@
+/* Дизайн-система «Оттиск»: бумага, чернила, терракота. Значения — из согласованной беты (web/legacy). */
+:root {
+  --paper: #f4ebe0;
+  --paper-2: #efe3d4;
+  --card: #f8f1e8;
+  --bubble: #fffaf3;
+  --line: #dccbb8;
+  --ink: #3a2a20;
+  --ink-2: #6b574a;
+  --muted: #9a8574;
+  --accent: #b8643f;
+  --accent-d: #9a4f2f;
+  --accent-soft: #ecd3c2;
+  --on-accent: #fff8f1;
+  --desk: #e9dfd2; /* фон вокруг колонки на ПК */
+
+  --font-text: "PT Sans", system-ui, sans-serif;
+  --font-head: "Lora", Georgia, serif;
+  --font-logo: "Cormorant Garamond", Georgia, serif;
+
+  --r: 16px;
+  --r-sm: 12px;
+  --shadow: 0 2px 0 rgba(90, 60, 40, .05), 0 10px 24px -14px rgba(90, 60, 40, .35);
+  --shadow-up: 0 -8px 24px -14px rgba(90, 60, 40, .45);
+
+  --col: 440px;     /* ширина «телефонной» колонки */
+  --gutter: 18px;
+  --nav-h: 0px; /* нижней панели нет */
+  --safe-b: env(safe-area-inset-bottom, 0px);
+
+  /* текстура бумаги */
+  --paper-texture:
+    radial-gradient(rgba(120, 90, 60, .07) 1px, transparent 1px),
+    radial-gradient(rgba(120, 90, 60, .045) 1px, transparent 1px);
+  --paper-texture-size: 7px 7px, 13px 13px;
+  --paper-texture-pos: 0 0, 3px 5px;
+
+  /* сепия для тайлов карты */
+  --tiles-filter: sepia(.5) saturate(.6) hue-rotate(-8deg) brightness(1.03) contrast(.95);
+}

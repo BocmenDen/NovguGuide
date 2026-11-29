@@ -1,0 +1,10 @@
+{
+  "_comment": "DEMO / НЕГАТИВНЫЙ ТЕСТ: заведомо плохой ответ модели или шлюза; данные демонстрационные. Шлюз отвечает 503.",
+  "status": 503,
+  "body": {
+    "error": {
+      "message": "The model is overloaded",
+      "type": "server_error"
+    }
+  }
+}

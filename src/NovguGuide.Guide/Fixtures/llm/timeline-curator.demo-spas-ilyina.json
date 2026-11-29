@@ -1,0 +1,23 @@
+{
+  "_comment": "DEMO: записанный ответ модели для демонстрационных данных; факты не проверены по реальным источникам. Роль TimelineCurator, demo:spas-ilyina; порядок = приоритет, maxEvents применяет ответчик.",
+  "_demo": true,
+  "events": [
+    {
+      "eventRef": "~Росписи Феофана Грека",
+      "reconstructionDescription": "Интерьер церкви Спаса Преображения в 1378 году: стены, расписанные Феофаном Греком в сдержанной гамме с белильными бликами."
+    },
+    {
+      "eventRef": "~Постройка церкви",
+      "reconstructionDescription": "Новая одноглавая церковь Спаса Преображения на Ильине улице, 1374 год."
+    },
+    {
+      "eventRef": "~Раскрытие росписей",
+      "reconstructionDescription": null
+    },
+    {
+      "eventRef": "~Повреждения в войну",
+      "reconstructionDescription": null
+    }
+  ],
+  "warnings": []
+}

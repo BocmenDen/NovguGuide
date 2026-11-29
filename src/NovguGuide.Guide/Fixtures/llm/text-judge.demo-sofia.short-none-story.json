@@ -1,0 +1,7 @@
+{
+  "_comment": "DEMO: записанный ответ модели для демонстрационных данных. Роль TextJudge: оценка карточки demo:sofia, профиль short-none-story (рубрика §3 плана).",
+  "_demo": true,
+  "scores": { "engaging": 4, "whereToLook": 5, "styleMatch": 5, "noFluff": 4 },
+  "remarks": [],
+  "warnings": []
+}

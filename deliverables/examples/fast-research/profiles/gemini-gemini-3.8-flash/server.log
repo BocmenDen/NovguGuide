@@ -1,0 +1,14 @@
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://127.0.0.1:5094
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Acceptance
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: D:\GitHub\NovguGuide\src\NovguGuide.Server\bin\Test2\net10.0
+warn: NovguGuide.Guide.Services.Fast.FastCardService[0]
+      fast-card: wikipedia provider_rate_limited
+warn: NovguGuide.Server.ErrorAndTimeoutMiddleware[0]
+      Provider error provider_unavailable from cloud-llm (-)
+warn: NovguGuide.Server.ErrorAndTimeoutMiddleware[0]
+      Provider error provider_unavailable from cloud-llm (-)

@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Карточки рассказа</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  :root {
+    --bg: #f6f5f1; --panel: #ffffff; --text: #1f1d1a; --muted: #6b665e; --line: #e3e0d8;
+    --accent: #2f5d8a; --warn: #b26a00; --bad: #b3261e; --good: #2e7d32; --mark: #fff3c4; --markbad: #fde2df;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #171614; --panel: #201f1c; --text: #ecebe7; --muted: #a29d93; --line: #34322e;
+      --accent: #8db7e0; --warn: #e0a54a; --bad: #ef8a80; --good: #86c98a; --mark: #4a3f17; --markbad: #4d2420; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { padding: 12px 16px; border-bottom: 1px solid var(--line); display: flex; gap: 12px; align-items: center; flex-wrap: wrap; background: var(--panel); position: sticky; top: 0; z-index: 5; }
+  header h1 { font-size: 18px; margin: 0; }
+  header .sp { flex: 1; }
+  button, select { font: inherit; padding: 6px 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); border-radius: 8px; cursor: pointer; }
+  .wrap { display: grid; grid-template-columns: 260px 1fr; min-height: calc(100vh - 56px); }
+  nav { border-right: 1px solid var(--line); padding: 8px; overflow: auto; max-height: calc(100vh - 56px); position: sticky; top: 56px; }
+  nav a { display: block; padding: 6px 10px; border-radius: 8px; color: var(--text); text-decoration: none; font-size: 14px; }
+  nav a.on { background: var(--accent); color: #fff; }
+  nav .grp { font-size: 12px; color: var(--muted); margin: 10px 10px 4px; text-transform: uppercase; letter-spacing: .04em; }
+  nav .rated::after { content: " ✓"; color: var(--good); }
+  main { padding: 16px; min-width: 0; }
+  .cols { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  .cols.two { grid-template-columns: 1fr 1fr; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; min-width: 0; }
+  .card h2 { margin: 0 0 4px; font-size: 20px; }
+  .card .run { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .meta { color: var(--muted); font-size: 13px; margin: 4px 0 12px; }
+  .story p { margin: 0 0 12px; }
+  .story .stitle { font-weight: 600; margin: 14px 0 4px; }
+  sup.ref { color: var(--accent); cursor: pointer; font-size: 11px; }
+  .iss { background: var(--mark); border-radius: 3px; cursor: help; }
+  .iss.crit { background: var(--markbad); }
+  figure { margin: 8px 0 14px; }
+  figure img { max-width: 100%; max-height: 320px; border-radius: 8px; display: block; }
+  figcaption { font-size: 12px; color: var(--muted); }
+  h3 { font-size: 15px; margin: 18px 0 6px; }
+  ul.tl { list-style: none; padding: 0; margin: 0; }
+  ul.tl li { padding: 6px 0; border-top: 1px solid var(--line); font-size: 14px; }
+  ul.tl .date { font-weight: 600; margin-right: 6px; }
+  .badge { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 6px; border: 1px solid currentColor; margin-right: 4px; }
+  .b-tr { color: var(--warn); } .b-hy { color: var(--accent); } .b-crit { color: var(--bad); } .b-ok { color: var(--good); }
+  .thumb { height: 64px; border-radius: 6px; vertical-align: middle; margin-left: 6px; }
+  details { margin-top: 10px; font-size: 14px; }
+  details summary { cursor: pointer; color: var(--muted); }
+  .small { font-size: 13px; color: var(--muted); }
+  .judge { border-left: 3px solid var(--accent); padding: 8px 12px; margin: 0 0 16px; background: var(--panel); border-radius: 8px; font-size: 14px; }
+  .rate { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .stars button { border: none; background: none; font-size: 22px; padding: 0 2px; color: var(--muted); }
+  .stars button.on { color: #e0a000; }
+  textarea { width: 100%; min-height: 60px; font: inherit; font-size: 14px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+  #src { position: fixed; right: 16px; bottom: 16px; width: min(560px, calc(100vw - 32px)); max-height: 60vh; overflow: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; box-shadow: 0 8px 30px rgba(0,0,0,.25); display: none; z-index: 10; font-size: 14px; }
+  #src .x { float: right; }
+  #src mark { background: var(--mark); color: inherit; }
+  .plan { background: var(--bg); border-radius: 10px; padding: 10px 14px; margin: 0 0 14px; }
+  .plan ol { margin: 6px 0 0; padding-left: 20px; }
+  .plan li { margin: 4px 0; }
+  .plan a { color: var(--text); font-weight: 600; text-decoration: none; }
+  .chip { display: inline-block; font-size: 11px; font-weight: 500; padding: 1px 8px; border-radius: 999px; background: var(--line); color: var(--muted); vertical-align: 2px; }
+  .chip.main { background: var(--accent); color: #fff; }
+  .step { padding: 6px 0 4px; border-top: 1px solid var(--line); }
+  .step:first-child { border-top: none; }
+  .step.focus { border-left: 3px solid var(--accent); padding-left: 12px; margin-left: -15px; }
+  .story .stitle { font-size: 17px; }
+
+  .ex { margin: 10px 0 12px; border-radius: 10px; padding: 10px 14px; font-size: 14.5px; }
+  .ex.quote { border-left: 4px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); font-style: italic; }
+  .ex.quote .who { display: block; font-style: normal; color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .ex.number { display: flex; gap: 14px; align-items: center; background: color-mix(in srgb, var(--good) 9%, transparent); }
+  .ex.number .v { font-size: 30px; font-weight: 700; color: var(--good); white-space: nowrap; }
+  .ex.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: transparent; padding: 0; }
+  .ex.compare > div { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
+  .ex.compare b { display: block; margin-bottom: 4px; color: var(--accent); }
+  .ex.timeline ol { margin: 0; padding-left: 0; list-style: none; border-left: 3px solid var(--line); }
+  .ex.timeline li { padding: 2px 0 6px 12px; }
+  .ex.timeline .d { font-weight: 700; margin-right: 6px; }
+  .ex.riddle { background: var(--mark); }
+  .ex.riddle details summary { cursor: pointer; color: var(--accent); margin-top: 4px; }
+  .ex.thennow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0; }
+  .ex.thennow figure { margin: 0; } .ex.thennow img { width: 100%; border-radius: 8px; aspect-ratio: 4/3; object-fit: cover; }
+  .ex.thennow figcaption { font-size: 12px; color: var(--muted); }
+  .routes { margin-top: 18px; }
+  .route { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin: 12px 0; }
+  .route h4 { margin: 0 0 2px; } .route .blurb { color: var(--muted); font-size: 13px; margin-bottom: 8px; }
+  .route .map { height: 300px; border-radius: 10px; margin-bottom: 8px; }
+  .route ol { margin: 0; padding-left: 22px; } .route li { margin: 6px 0; font-size: 14px; }
+  .route li img { float: right; width: 64px; height: 48px; object-fit: cover; border-radius: 6px; margin-left: 8px; }
+  .route .why { margin: 0 0 8px; font-size: 14px; }
+  .route .k { color: var(--muted); font-size: 12px; }
+  ul.look { list-style: none; padding: 0; margin: 0 0 10px; }
+  ul.look li { padding: 4px 0 4px 26px; position: relative; font-size: 14px; }
+  ul.look li::before { content: "👁"; position: absolute; left: 0; }
+  .question { background: var(--mark); border-radius: 8px; padding: 8px 12px; margin: 0 0 12px; font-size: 15px; }
+  a.subj { color: var(--accent); text-decoration: underline dotted; }
+  figure.hl img { outline: 3px solid var(--accent); }
+  figure.cover img { max-height: 260px; width: 100%; object-fit: cover; }
+  @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } nav { position: static; max-height: none; border-right: none; border-bottom: 1px solid var(--line); } .cols.two { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="ttl">Карточки рассказа</h1>
+  <span class="small" id="sub"></span>
+  <span class="sp"></span>
+  <label class="small"><input type="checkbox" id="showIss" checked> подсветка замечаний</label>
+  <button id="export">Скачать мои оценки</button>
+</header>
+<div class="wrap">
+  <nav id="nav"></nav>
+  <main id="main"></main>
+</div>
+<div id="src"></div>
+<script>
+const D = /*DATA*/null;
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem("sv:" + k) || "null"); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem("sv:" + k, JSON.stringify(v)); } catch {} },
+};
+const PROFILE = { "icons-medium": "иконы и фрески, средне", "arch-detailed": "архитектура, подробно", "kids8-short": "ребёнок 8 лет, коротко", "none-short": "без интересов, коротко" };
+const INTEREST = { basics: "что это", legend: "предание", legends: "предания", icons: "иконы", frescoes: "фрески", architecture: "архитектура", architecture_details: "детали архитектуры",
+  creation: "история создания", people: "люди", war: "война", restoration: "реставрация", religion: "смысл", curiosities: "необычное", unusual_details: "необычное", city: "город", daily_life: "быт", crafts: "ремёсла" };
+let cur = location.hash.slice(1) || D.keys[0];
+
+document.getElementById("ttl").textContent = "Карточки рассказа · " + D.title;
+document.getElementById("sub").textContent = D.compareTitle ? `сравнение: ${D.compareTitle} (было) → ${D.title} (стало), вариант ${D.variant}` : `вариант ${D.variant}`;
+
+function nav() {
+  const byObj = {};
+  for (const k of D.keys) { const [o] = k.split("__"); (byObj[o] ||= []).push(k); }
+  let h = "";
+  for (const [o, ks] of Object.entries(byObj)) {
+    const name = (D.new[ks[0]] || D.old[ks[0]]).objectName;
+    h += `<div class="grp">${esc(name)}</div>`;
+    for (const k of ks) {
+      const p = k.split("__")[1];
+      const rated = store.get("rate:" + D.title + ":" + k);
+      h += `<a href="#${k}" class="${k === cur ? "on" : ""} ${rated && rated.stars ? "rated" : ""}">${esc(PROFILE[p] || p)}</a>`;
+    }
+  }
+  document.getElementById("nav").innerHTML = h;
+}
+
+function storyHtml(r, runId) {
+  const issues = document.getElementById("showIss").checked ? r.issues : [];
+  let h = "";
+  for (const s of r.steps) {
+    let t = esc(s.text);
+    for (const i of issues.filter(i => i.stepId === s.id)) {
+      const body = esc(i.sentence).replace(/[.!?…]$/, "");
+      const at = t.indexOf(body.slice(0, Math.min(60, body.length)));
+      if (at < 0) continue;
+      const end = t.indexOf(".", at + Math.min(body.length, 60) - 1);
+      const stop = end < 0 ? t.length : end + 1;
+      t = t.slice(0, at) + `<span class="iss ${i.critical ? "crit" : ""}" title="${esc(i.kind + ": " + i.detail).replaceAll("[", "&#91;")}">` + t.slice(at, stop) + "</span>" + t.slice(stop);
+    }
+    // [n] с цитатой источника при наведении: ближайшее по словам предложение фрагмента
+    t = t.replace(/([^.!?…]*?)\[(\d+(?:\s*[,;–-]\s*\d+)*)\]/g, (m, before, g) => before + g.split(/[,;–-]/).map(n => {
+      n = n.trim();
+      return `<sup class="ref" data-run="${runId}" data-n="${n}" title="${esc(quote(r, n, before)).replaceAll("[", "&#91;")}">[${n}]</sup>`;
+    }).join(""));
+    // название предмета в тексте → ссылка на его фото в этом шаге
+    (s.media || []).forEach((m, k) => {
+      const id = `${runId}-${s.id}-ph${k}`;
+      const words = [m.subject, ...m.subject.split(/\s+/).filter(w => w.length >= 5)];
+      for (const w of words) {
+        const stem = esc(w.length > 6 ? w.slice(0, w.length - 2) : w);
+        const re = new RegExp(`(^|[^а-яёa-z<])(${stem.replace(/[.*+?^${}()|[\]\\]/gi, "\\$&")}[а-яёa-z]*)`, "i");
+        if (re.test(t)) { t = t.replace(re, `$1<a class="subj" href="#" data-ph="${id}" title="фото: ${esc(m.subject)}">$2</a>`); break; }
+      }
+    });
+    const main = (r.profile?.interests || [])[0];
+    const focus = s.focus ? `<span class="chip ${s.focus === main ? "main" : ""}">${esc(INTEREST[s.focus] || s.focus)}${s.focus === main ? " · в фокусе" : ""}</span>` : "";
+    h += `<section class="step${s.focus === main ? " focus" : ""}" id="${runId}-${s.id}">`;
+    if (s.title) h += `<div class="stitle">${esc(s.title)} ${focus}</div>`;
+    h += t.split(/\n\s*\n/).map(p => `<p>${p.replace(/\n/g, "<br>")}</p>`).join("");
+    if (s.look?.length) h += `<ul class="look">${s.look.map(l => `<li>${esc(l)}</li>`).join("")}</ul>`;
+    if (s.question) h += `<div class="question">❓ ${esc(s.question)}</div>`;
+    h += extrasHtml(s, runId);
+    h += (s.media || []).map((m, k) => mediaHtml(m, `${runId}-${s.id}-ph${k}`)).join("");
+    h += `</section>`;
+  }
+  return h;
+}
+
+// предложение фрагмента n, больше всего совпадающее по словам с предложением рассказа
+function quote(r, n, sentence) {
+  const fr = r.fragments.find(x => String(x.n) === String(n));
+  if (!fr) return "нет такого источника";
+  const stems = s => new Set((s.toLowerCase().match(/[а-яёa-z]{5,}/g) || []).map(w => w.slice(0, 5)));
+  const want = stems(sentence);
+  let best = "", score = -1;
+  for (const s of fr.text.split(/(?<=[.!?…])\s+/)) {
+    const have = stems(s); let c = 0; want.forEach(w => have.has(w) && c++);
+    if (c > score) { score = c; best = s; }
+  }
+  return `[${n}] ${fr.title}: «${best.trim().slice(0, 400)}»`;
+}
+
+function mediaHtml(m, id = "") {
+  if (!m?.url) return "";
+  return `<figure${id ? ` id="${id}"` : ""}><a href="${esc(m.pageUrl || m.url)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(m.url)}" alt="${esc(m.caption)}"></a>
+    <figcaption>${esc(m.caption)} · ${esc(m.source)} · совпадение: ${m.match === "verified" ? "проверено" : "вероятно"}${m.license ? " · " + esc(m.license) : ""}</figcaption></figure>`;
+}
+
+function planHtml(r) {
+  if (!r.steps.some(s => s.title)) return "";
+  const main = (r.profile?.interests || [])[0];
+  return `<div class="plan"><div class="small">Ход рассказа</div><ol>${r.steps.map(s =>
+    `<li><a href="#" data-step="${s.id}">${esc(s.title || s.id)}</a>${s.focus ? ` <span class="chip ${s.focus === main ? "main" : ""}">${esc(INTEREST[s.focus] || s.focus)}</span>` : ""}${s.gist ? `<div class="small">${esc(s.gist)}</div>` : ""}</li>`).join("")}</ol></div>`;
+}
+
+const MARK = { tradition: `<span class="badge b-tr">предание</span>`, hypothesis: `<span class="badge b-hy">версия</span>` };
+const refs = (ids, runId) => (ids || []).map(n => `<sup class="ref" data-run="${runId}" data-n="${n}">[${n}]</sup>`).join("");
+
+
+function extrasHtml(s, runId) {
+  return (s.extras || []).map(e => {
+    const ids = refs(e.sourceIds, runId);
+    switch (e.type) {
+      case "quote": return `<blockquote class="ex quote">«${esc(e.text)}»<span class="who">— ${esc(e.who || "из источника")} ${ids}</span></blockquote>`;
+      case "number": return `<div class="ex number"><span class="v">${esc(e.value)}</span><span>${esc(e.caption)} ${ids}</span></div>`;
+      case "compare": return `<div class="ex compare"><div><b>${esc(e.leftTitle || "")}</b>${esc(e.left)}</div><div><b>${esc(e.rightTitle || "")}</b>${esc(e.right)} ${ids}</div></div>`;
+      case "timeline": return `<div class="ex timeline"><ol>${(e.items || []).map(i => `<li><span class="d">${esc(i.date)}</span>${esc(i.text)}</li>`).join("")}</ol>${ids}</div>`;
+      case "riddle": return `<div class="ex riddle">🧩 ${esc(e.text)}<details><summary>ответ</summary>${esc(e.answer)}</details></div>`;
+      case "then_now": return `<div class="ex thennow"><figure><img loading="lazy" src="${esc(e.then?.url)}" alt=""><figcaption>Тогда · ${esc(e.caption)}</figcaption></figure><figure><img loading="lazy" src="${esc(e.now?.url)}" alt=""><figcaption>Сейчас · вы стоите здесь</figcaption></figure></div>`;
+      default: return "";
+    }
+  }).join("");
+}
+
+function routesHtml(r, runId) {
+  if (!r.routes?.length) return "";
+  return `<div class="routes"><h3>Куда дальше</h3>` + r.routes.map((rt, i) => `<div class="route"><h4>${esc(rt.title)}</h4><div class="blurb">${esc(rt.blurb)}</div>${rt.why ? `<div class="why">${esc(rt.why)}</div>` : ""}
+    <div class="map" id="map-${runId}-${i}"></div>
+    <ol>${rt.points.map(p => `<li>${p.photo ? `<img loading="lazy" src="${esc(p.photo)}" alt="">` : ""}<b>${esc(p.name)}</b> <span class="k">${esc(p.kind)} · ${p.walkFromPrevMinutes} мин пешком</span><br>${esc(p.see || "описания нет")}
+      ${p.sourceUrl ? ` <a class="small" href="${esc(p.sourceUrl)}" target="_blank" rel="noopener">источник</a>` : ""}</li>`).join("")}</ol></div>`).join("") + `</div>`;
+}
+
+function drawMaps(r, runId) {
+  if (!window.L || !r?.routes?.length) return;
+  r.routes.forEach((rt, i) => {
+    const el = document.getElementById(`map-${runId}-${i}`); if (!el || el._done) return; el._done = true;
+    const m = L.map(el, { scrollWheelZoom: false });
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(m);
+    const line = L.polyline(rt.line, { color: ["#2f5d8a", "#b26a00", "#2e7d32"][i % 3], weight: 5 }).addTo(m);
+    if (rt.line.length) L.circleMarker(rt.line[0], { radius: 8, color: "#b3261e", fillOpacity: 1 }).bindTooltip("Вы здесь").addTo(m);
+    rt.points.forEach((p, k) => L.marker([p.lat, p.lon]).bindTooltip(`${k + 1}. ${p.name}`).addTo(m));
+    m.fitBounds(line.getBounds().pad(0.15));
+  });
+}
+
+function cardHtml(r, runId, label) {
+  if (!r) return `<div class="card"><div class="run">${esc(label)}</div><p class="small">Нет карточки.</p></div>`;
+  const tm = r.timings || {};
+  const f = x => x == null ? "—" : Number(x).toFixed(1);
+  let h = `<div class="card"><div class="run">${esc(label)}</div><h2>${esc(r.objectName)}</h2>
+    <div class="meta">${esc(PROFILE[r.profileName] || r.profileName)} · слов ${r.words} · первый абзац ${f(tm.firstStep)} с · текст ${f(tm.text)} с · всего ${f(tm.done)} с · ${esc(r.model)}</div>
+    ${r.cover?.url ? `<figure class="cover"><img src="${esc(r.cover.url)}" alt=""><figcaption>Вы стоите здесь · ${esc(r.cover.caption)} · ${esc(r.cover.license || "")}</figcaption></figure>` : ""}
+    ${planHtml(r)}
+    <div class="story">${storyHtml(r, runId)}</div>`;
+  h += routesHtml(r, runId);
+  if (r.extraFacts?.length) h += `<h3>Ещё факты</h3><ul class="tl">${r.extraFacts.map(x => `<li>${MARK[x.certainty] || ""}${esc(x.text)} ${refs(x.sourceIds, runId)}</li>`).join("")}</ul>`;
+  if (r.timeline?.length) h += `<h3>Хронология</h3><ul class="tl">${r.timeline.map(x => `<li><span class="date">${esc(x.date)}</span>${MARK[x.certainty] || ""}${esc(x.text)} ${refs(x.sourceIds, runId)}
+      ${x.oldPhoto?.url ? `<a href="${esc(x.oldPhoto.pageUrl)}" target="_blank" rel="noopener" title="${esc(x.oldPhoto.caption)}"><img class="thumb" loading="lazy" src="${esc(x.oldPhoto.url)}" alt=""></a>` : ""}</li>`).join("")}</ul>`;
+  if (r.gallery?.length) h += `<h3>Как было / другие фото</h3>${r.gallery.map(mediaHtml).join("")}`;
+  const crit = r.issues.filter(i => i.critical).length;
+  h += `<details><summary>Замечания проверки кодом: ${r.issues.length}${crit ? `, критических ${crit}` : ""}</summary><ul>${r.issues.map(i => `<li>${i.critical ? `<span class="badge b-crit">крит.</span>` : ""}${esc(i.stepId)} · ${esc(i.kind)}: ${esc(i.detail)} — «${esc(i.sentence)}»</li>`).join("") || "<li>нет</li>"}</ul></details>`;
+  if (r.repairs?.length) h += `<details><summary>Правки редактора: ${r.repairs.length}</summary><ul>${r.repairs.map(x => `<li>${esc(x.kind)}: «${esc(x.before)}» → «${esc(x.after || "(убрано)")}»</li>`).join("")}</ul></details>`;
+  h += `<details><summary>Источники: ${r.fragments.length}</summary><ol>${r.fragments.map(x => `<li value="${x.n}"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a></li>`).join("")}</ol></details>`;
+  if (r.warnings?.length) h += `<details><summary>Предупреждения: ${r.warnings.length}</summary><ul>${[...new Set(r.warnings)].map(w => `<li>${esc(w)}</li>`).join("")}</ul></details>`;
+  h += rateHtml(runId === "new" ? D.title : D.compareTitle, cur);
+  return h + `</div>`;
+}
+
+function rateHtml(run, key) {
+  const k = "rate:" + run + ":" + key, v = store.get(k) || {};
+  return `<div class="rate" data-k="${esc(k)}"><div class="small">Ваша оценка этой карточки</div>
+    <div class="stars">${[1, 2, 3, 4, 5].map(n => `<button data-s="${n}" class="${(v.stars || 0) >= n ? "on" : ""}" title="${n}">★</button>`).join("")}</div>
+    <textarea placeholder="Что понравилось, что не так (необязательно)">${esc(v.note || "")}</textarea></div>`;
+}
+
+function judgeHtml() {
+  const j = D.judge[cur];
+  if (!j) return "";
+  const map = j.map || {};
+  const side = name => Object.keys(map).find(s => map[s] === name);
+  const sc = name => { const s = side(name); return s ? `${j[s] ?? "—"}${j[s + "ok"] ? " ✓ принят" : " ✗ не принят"}` : "—"; };
+  const win = map[j.winner] || j.winner;
+  const wtxt = { new: "стало", old: "было", tie: "ничья", both_rejected: "оба отклонены" }[win] || win;
+  return `<div class="judge"><b>Судья (ChatGPT):</b> было ${sc("old")} · стало ${sc("new")} · итог: ${esc(wtxt)}<br>${esc(j.summary || "")}</div>`;
+}
+
+function render() {
+  nav();
+  const two = !!D.compareTitle;
+  document.getElementById("main").innerHTML = judgeHtml() + `<div class="cols ${two ? "two" : ""}">` +
+    (two ? cardHtml(D.old[cur], "old", "было · " + D.compareTitle) : "") + cardHtml(D.new[cur], "new", (two ? "стало · " : "") + D.title) + `</div>`;
+  if (two) drawMaps(D.old[cur], "old");
+  drawMaps(D.new[cur], "new");
+}
+
+document.addEventListener("click", e => {
+  const ref = e.target.closest("sup.ref");
+  if (ref) {
+    const r = (ref.dataset.run === "old" ? D.old : D.new)[cur];
+    const fr = r?.fragments.find(x => String(x.n) === ref.dataset.n);
+    const box = document.getElementById("src");
+    box.innerHTML = `<button class="x">✕</button><b>[${esc(ref.dataset.n)}] ${esc(fr?.title || "нет такого источника")}</b><br><a class="small" href="${esc(fr?.url || "#")}" target="_blank" rel="noopener">${esc(fr?.url || "")}</a><p>${esc(fr?.text || "")}</p>`;
+    box.style.display = "block";
+    return;
+  }
+  if (e.target.closest("#src .x")) { document.getElementById("src").style.display = "none"; return; }
+  const subj = e.target.closest("a.subj");
+  if (subj) {
+    e.preventDefault();
+    const fig = document.getElementById(subj.dataset.ph);
+    document.querySelectorAll("figure.hl").forEach(f => f.classList.remove("hl"));
+    if (fig) { fig.classList.add("hl"); fig.scrollIntoView({ behavior: "smooth", block: "center" }); }
+    return;
+  }
+  const stepLink = e.target.closest(".plan a[data-step]");
+  if (stepLink) {
+    e.preventDefault();
+    const card = stepLink.closest(".card");
+    card.querySelector(`section.step[id$="-${stepLink.dataset.step}"]`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
+  }
+  const star = e.target.closest(".stars button");
+  if (star) {
+    const box = star.closest(".rate"), k = box.dataset.k, v = store.get(k) || {};
+    v.stars = Number(star.dataset.s); store.set(k, v);
+    box.querySelectorAll(".stars button").forEach(b => b.classList.toggle("on", Number(b.dataset.s) <= v.stars));
+    nav();
+  }
+});
+document.addEventListener("input", e => {
+  const box = e.target.closest(".rate");
+  if (!box) return;
+  const k = box.dataset.k, v = store.get(k) || {};
+  v.note = e.target.value; store.set(k, v);
+});
+document.getElementById("showIss").addEventListener("change", render);
+document.getElementById("export").addEventListener("click", () => {
+  const out = {};
+  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith("sv:rate:")) out[k.slice(8)] = JSON.parse(localStorage.getItem(k)); } } catch {}
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 2)], { type: "application/json" }));
+  a.download = "my-ratings-" + D.title + ".json"; a.click();
+});
+addEventListener("hashchange", () => { cur = location.hash.slice(1) || D.keys[0]; document.getElementById("src").style.display = "none"; render(); scrollTo(0, 0); });
+render();
+</script>
+</body>
+</html>

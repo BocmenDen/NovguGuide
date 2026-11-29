@@ -1,0 +1,23 @@
+{
+  "_comment": "DEMO: записанный ответ модели для демонстрационных данных; факты не проверены по реальным источникам. Роль TimelineCurator, demo:palace; порядок = приоритет, maxEvents применяет ответчик.",
+  "_demo": true,
+  "events": [
+    {
+      "eventRef": "~Строительство палаты",
+      "reconstructionDescription": "Новая палата 1433 года в Новгородском кремле: главный зал с нервюрными сводами на центральном столбе."
+    },
+    {
+      "eventRef": "~Разрушения войны",
+      "reconstructionDescription": null
+    },
+    {
+      "eventRef": "~Реставрация",
+      "reconstructionDescription": "Палата после завершения реставрации 1980-х годов."
+    },
+    {
+      "eventRef": "~Перестройка палаты",
+      "reconstructionDescription": null
+    }
+  ],
+  "warnings": []
+}

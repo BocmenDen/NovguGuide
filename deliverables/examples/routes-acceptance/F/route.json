@@ -1,0 +1,586 @@
+{
+  "id": "route-0da90c6ef611",
+  "origin": {
+    "latitude": 58.5415,
+    "longitude": 31.2308
+  },
+  "points": [
+    {
+      "order": 1,
+      "object": {
+        "id": "osm:node/6328300598",
+        "name": "Улитки на склоне",
+        "aliases": [],
+        "categories": [
+          "monument"
+        ],
+        "location": {
+          "latitude": 58.5436011,
+          "longitude": 31.216745
+        },
+        "address": null,
+        "sourceRefs": [
+          "https://www.openstreetmap.org/node/6328300598"
+        ],
+        "thumbnail": null
+      },
+      "reason": "Интересное место поблизости.",
+      "distanceFromPreviousMeters": 1156,
+      "durationFromPreviousSeconds": 925,
+      "stop": 1,
+      "legHint": null,
+      "transition": "От старта 15 мин пешком на запад — к «Улитки на склоне»."
+    },
+    {
+      "order": 2,
+      "object": {
+        "id": "osm:way/27904806",
+        "name": "Церковь святого благоверного великого князя Александра Невского",
+        "aliases": [],
+        "categories": [
+          "temple",
+          "architecture"
+        ],
+        "location": {
+          "latitude": 58.5499708,
+          "longitude": 31.2204619
+        },
+        "address": "проспект Александра Корсунова, 56",
+        "sourceRefs": [
+          "https://www.openstreetmap.org/way/27904806",
+          "wikidata:Q24038764",
+          "wikipedia:ru:Церковь Александра Невского (Великий Новгород)"
+        ],
+        "thumbnail": null
+      },
+      "reason": "Интересное место поблизости.",
+      "distanceFromPreviousMeters": 940,
+      "durationFromPreviousSeconds": 752,
+      "stop": 2,
+      "legHint": null,
+      "transition": "Дальше 13 мин пешком на север — к «Церковь святого благоверного великого князя Александра Невского»."
+    }
+  ],
+  "geometry": {
+    "type": "LineString",
+    "coordinates": [
+      [
+        31.230997,
+        58.541485
+      ],
+      [
+        31.230947,
+        58.541306
+      ],
+      [
+        31.230919,
+        58.541209
+      ],
+      [
+        31.229958,
+        58.541281
+      ],
+      [
+        31.229561,
+        58.541124
+      ],
+      [
+        31.229309,
+        58.541148
+      ],
+      [
+        31.227061,
+        58.54131
+      ],
+      [
+        31.226779,
+        58.541333
+      ],
+      [
+        31.226141,
+        58.541392
+      ],
+      [
+        31.225753,
+        58.541427
+      ],
+      [
+        31.225642,
+        58.541289
+      ],
+      [
+        31.225281,
+        58.541338
+      ],
+      [
+        31.225047,
+        58.541365
+      ],
+      [
+        31.224566,
+        58.541387
+      ],
+      [
+        31.223107,
+        58.54148
+      ],
+      [
+        31.223078,
+        58.541374
+      ],
+      [
+        31.222599,
+        58.541402
+      ],
+      [
+        31.222587,
+        58.541352
+      ],
+      [
+        31.222334,
+        58.541371
+      ],
+      [
+        31.222343,
+        58.541417
+      ],
+      [
+        31.221059,
+        58.541504
+      ],
+      [
+        31.221146,
+        58.541723
+      ],
+      [
+        31.221229,
+        58.542036
+      ],
+      [
+        31.220864,
+        58.542262
+      ],
+      [
+        31.220514,
+        58.542478
+      ],
+      [
+        31.218629,
+        58.542605
+      ],
+      [
+        31.218585,
+        58.54246
+      ],
+      [
+        31.217511,
+        58.542529
+      ],
+      [
+        31.217317,
+        58.542542
+      ],
+      [
+        31.217285,
+        58.542421
+      ],
+      [
+        31.21713,
+        58.542436
+      ],
+      [
+        31.216762,
+        58.542465
+      ],
+      [
+        31.216638,
+        58.542488
+      ],
+      [
+        31.216553,
+        58.542505
+      ],
+      [
+        31.21649,
+        58.542659
+      ],
+      [
+        31.216478,
+        58.542716
+      ],
+      [
+        31.216498,
+        58.542771
+      ],
+      [
+        31.216526,
+        58.542829
+      ],
+      [
+        31.216555,
+        58.542915
+      ],
+      [
+        31.216573,
+        58.543021
+      ],
+      [
+        31.216573,
+        58.543117
+      ],
+      [
+        31.216558,
+        58.543194
+      ],
+      [
+        31.216573,
+        58.543272
+      ],
+      [
+        31.216604,
+        58.543331
+      ],
+      [
+        31.216659,
+        58.543395
+      ],
+      [
+        31.216745,
+        58.543507
+      ],
+      [
+        31.216816,
+        58.543583
+      ],
+      [
+        31.216962,
+        58.543738
+      ],
+      [
+        31.217029,
+        58.543798
+      ],
+      [
+        31.217107,
+        58.54385
+      ],
+      [
+        31.21717,
+        58.543926
+      ],
+      [
+        31.217184,
+        58.543963
+      ],
+      [
+        31.217196,
+        58.543992
+      ],
+      [
+        31.217181,
+        58.544012
+      ],
+      [
+        31.21731,
+        58.544125
+      ],
+      [
+        31.217564,
+        58.544182
+      ],
+      [
+        31.217917,
+        58.544673
+      ],
+      [
+        31.218226,
+        58.545015
+      ],
+      [
+        31.218461,
+        58.545207
+      ],
+      [
+        31.21853,
+        58.545264
+      ],
+      [
+        31.219552,
+        58.545875
+      ],
+      [
+        31.22007,
+        58.546182
+      ],
+      [
+        31.220306,
+        58.546324
+      ],
+      [
+        31.221983,
+        58.547289
+      ],
+      [
+        31.223513,
+        58.548128
+      ],
+      [
+        31.223515,
+        58.548375
+      ],
+      [
+        31.223642,
+        58.548455
+      ],
+      [
+        31.223747,
+        58.548535
+      ],
+      [
+        31.222497,
+        58.548981
+      ],
+      [
+        31.221638,
+        58.549286
+      ],
+      [
+        31.220373,
+        58.549755
+      ],
+      [
+        31.220338,
+        58.549761
+      ]
+    ]
+  },
+  "totalDistanceMeters": 2096,
+  "totalDurationSeconds": 1677,
+  "routingStatus": "verified",
+  "warnings": [],
+  "transport": "walk",
+  "timeBudgetMinutes": 60,
+  "isLoop": false,
+  "stops": [
+    {
+      "order": 1,
+      "name": "Улитки на склоне",
+      "pointIds": [
+        "osm:node/6328300598"
+      ],
+      "visitMinutes": 10
+    },
+    {
+      "order": 2,
+      "name": "Церковь святого благоверного великого князя Александра Невского",
+      "pointIds": [
+        "osm:way/27904806"
+      ],
+      "visitMinutes": 10
+    }
+  ],
+  "totalVisitSeconds": 1200,
+  "estimatedTotalMinutes": 48,
+  "message": "До центра города около 4,4 км — пешком примерно 59 мин, в этот маршрут он не вошёл. На машине за то же время — Церковь святого благоверного великого князя Александра Невского, Новгородский кремль.",
+  "alternative": {
+    "transport": "car",
+    "pointNames": [
+      "Церковь святого благоверного великого князя Александра Невского",
+      "Новгородский кремль"
+    ],
+    "estimatedMinutes": 50
+  },
+  "diagnostics": {
+    "llmCalls": 0,
+    "llmAttempts": 0,
+    "retries": 0,
+    "fallbacks": 0,
+    "failedCalls": 0,
+    "llmMs": 0,
+    "totalMs": 17912,
+    "stages": [],
+    "calls": [],
+    "service": {
+      "legs": [
+        {
+          "to": "Улитки на склоне",
+          "stop": 1,
+          "minutes": 15.4,
+          "meters": 1156
+        },
+        {
+          "to": "Церковь святого благоверного великого князя Александра Невского",
+          "stop": 2,
+          "minutes": 12.5,
+          "meters": 940
+        }
+      ],
+      "routePlan": {
+        "transport": "walk",
+        "radiusMeters": 2500,
+        "candidates": 18,
+        "stopsConsidered": 18,
+        "matrixFromRoutingService": true,
+        "loop": false,
+        "finish": null,
+        "mustVisit": 0,
+        "maxLegMinutes": 25,
+        "removedForConstraints": 0,
+        "trimmedForBudget": 0,
+        "valid": true,
+        "checks": [
+          {
+            "name": "budget",
+            "passed": true,
+            "detail": "дорога 28 мин + осмотр 20 мин = 48 из 60 мин"
+          },
+          {
+            "name": "noBacktrack",
+            "passed": true,
+            "detail": "возвратов к старту и разворотов нет"
+          },
+          {
+            "name": "startExcluded",
+            "passed": true,
+            "detail": "объекты ближе 150 м к старту исключены до планирования"
+          },
+          {
+            "name": "complexTogether",
+            "passed": true,
+            "detail": "объекты одного комплекса — одна остановка"
+          },
+          {
+            "name": "walkLeg",
+            "passed": true,
+            "detail": "самое длинное плечо 15 мин"
+          },
+          {
+            "name": "budgetActual",
+            "passed": true,
+            "detail": "по плечам геосервиса: 48 из 60 мин"
+          }
+        ],
+        "topStops": [
+          {
+            "name": "Церковь святого благоверного великого князя Александра Невского",
+            "members": 1,
+            "complex": null,
+            "score": 1.05,
+            "visitMin": 10,
+            "fromStartMin": 19.7,
+            "taken": true
+          },
+          {
+            "name": "Коромыслово",
+            "members": 1,
+            "complex": null,
+            "score": 1.05,
+            "visitMin": 10,
+            "fromStartMin": 39.1,
+            "taken": false
+          },
+          {
+            "name": "Уточки",
+            "members": 1,
+            "complex": null,
+            "score": 0.6,
+            "visitMin": 10,
+            "fromStartMin": 24.1,
+            "taken": false
+          },
+          {
+            "name": "Стул",
+            "members": 1,
+            "complex": null,
+            "score": 0.6,
+            "visitMin": 10,
+            "fromStartMin": 23.1,
+            "taken": false
+          },
+          {
+            "name": "Нулевой километр",
+            "members": 1,
+            "complex": null,
+            "score": 0.6,
+            "visitMin": 10,
+            "fromStartMin": 34.5,
+            "taken": false
+          },
+          {
+            "name": "Вал Окольного города",
+            "members": 1,
+            "complex": null,
+            "score": 0.6,
+            "visitMin": 10,
+            "fromStartMin": 42.8,
+            "taken": false
+          },
+          {
+            "name": "Вал Окольного города",
+            "members": 1,
+            "complex": null,
+            "score": 0.6,
+            "visitMin": 10,
+            "fromStartMin": 42.8,
+            "taken": false
+          },
+          {
+            "name": "А. Невскому",
+            "members": 1,
+            "complex": null,
+            "score": 0.5,
+            "visitMin": 10,
+            "fromStartMin": 34.6,
+            "taken": false
+          },
+          {
+            "name": "Храм Праведного Лазаря Четверодневного",
+            "members": 1,
+            "complex": null,
+            "score": 0.5,
+            "visitMin": 10,
+            "fromStartMin": 38.4,
+            "taken": false
+          },
+          {
+            "name": "И. Ползунову",
+            "members": 1,
+            "complex": null,
+            "score": 0.5,
+            "visitMin": 10,
+            "fromStartMin": 40.8,
+            "taken": false
+          },
+          {
+            "name": "Петру I",
+            "members": 1,
+            "complex": null,
+            "score": 0.5,
+            "visitMin": 10,
+            "fromStartMin": 39.6,
+            "taken": false
+          },
+          {
+            "name": "Авиаторам Волховского фронта",
+            "members": 1,
+            "complex": null,
+            "score": 0.5,
+            "visitMin": 10,
+            "fromStartMin": 42.9,
+            "taken": false
+          },
+          {
+            "name": "Улитки на склоне",
+            "members": 1,
+            "complex": null,
+            "score": 0.4,
+            "visitMin": 10,
+            "fromStartMin": 15.4,
+            "taken": true
+          }
+        ]
+      }
+    },
+    "note": "llmMs — сумма длительностей вызовов модели (параллельные вызовы складываются), totalMs — время всего запроса на сервере."
+  }
+}

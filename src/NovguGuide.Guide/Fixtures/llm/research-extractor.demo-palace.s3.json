@@ -1,0 +1,78 @@
+{
+  "_comment": "DEMO: записанный ответ модели для демонстрационных данных; факты не проверены по реальным источникам. Роль ResearchExtractor: выписка из ОДНОГО источника s3 объекта demo:palace (цитаты дословные).",
+  "_demo": true,
+  "_documentTitle": "Владычная палата — Википедия (демонстрационная копия)",
+  "facts": [
+    {
+      "text": "Владычная палата построена в 1433 году по заказу архиепископа Евфимия II.",
+      "kind": "fact",
+      "topic": "history",
+      "dateLabel": "1433",
+      "yearFrom": 1433,
+      "yearTo": 1433,
+      "quote": "Владычная палата построена в 1433 году по заказу архиепископа Евфимия II",
+      "eventTitle": "Строительство палаты"
+    },
+    {
+      "text": "Палата входила в комплекс Владычного двора — резиденции новгородских архиепископов.",
+      "kind": "fact",
+      "topic": "history",
+      "dateLabel": null,
+      "yearFrom": null,
+      "yearTo": null,
+      "quote": "Палата входила в комплекс Владычного двора — резиденции новгородских архиепископов",
+      "eventTitle": null
+    },
+    {
+      "text": "В XVII веке палату перестраивали и надстраивали.",
+      "kind": "fact",
+      "topic": "history",
+      "dateLabel": "XVII век",
+      "yearFrom": null,
+      "yearTo": null,
+      "quote": "В XVII веке палату перестраивали и надстраивали",
+      "eventTitle": "Перестройка палаты"
+    },
+    {
+      "text": "Владычная палата — одна из древнейших сохранившихся гражданских построек Руси.",
+      "kind": "fact",
+      "topic": "architecture",
+      "dateLabel": null,
+      "yearFrom": null,
+      "yearTo": null,
+      "quote": "Владычная палата — одна из древнейших сохранившихся гражданских построек Руси",
+      "eventTitle": null
+    },
+    {
+      "text": "Стены палаты сложены из кирпича и местного камня.",
+      "kind": "fact",
+      "topic": "architecture",
+      "dateLabel": null,
+      "yearFrom": null,
+      "yearTo": null,
+      "quote": "Стены палаты сложены из кирпича и местного камня",
+      "eventTitle": null
+    },
+    {
+      "text": "Архиепископ Евфимий II причислен к лику святых.",
+      "kind": "fact",
+      "topic": "people",
+      "dateLabel": null,
+      "yearFrom": null,
+      "yearTo": null,
+      "quote": "Архиепископ Евфимий II причислен к лику святых",
+      "eventTitle": null
+    },
+    {
+      "text": "Палату называют также Грановитой.",
+      "kind": "fact",
+      "topic": "curiosities",
+      "dateLabel": null,
+      "yearFrom": null,
+      "yearTo": null,
+      "quote": "Палату называют также Грановитой",
+      "eventTitle": null
+    }
+  ],
+  "warnings": []
+}

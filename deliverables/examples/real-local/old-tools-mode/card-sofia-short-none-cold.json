@@ -1,0 +1,177 @@
+{
+  "type": "https://novguguide.invalid/problems/provider_bad_response",
+  "title": "Ошибка внешнего сервиса",
+  "status": 502,
+  "detail": "LLM не вернула валидный JSON по схеме роли ResearchExtractor.",
+  "code": "provider_bad_response",
+  "traceId": "00-036d0d39049396ab4238e83298c3cb7e-6518d7b8226f4823-00",
+  "diagnostics": {
+    "llmCalls": 5,
+    "llmAttempts": 10,
+    "retries": 5,
+    "fallbacks": 0,
+    "failedCalls": 5,
+    "llmMs": 579251,
+    "totalMs": 579408,
+    "stages": [
+      {
+        "stage": "extract",
+        "role": "ResearchExtractor",
+        "calls": 5,
+        "attempts": 10,
+        "retries": 5,
+        "fallbacks": 0,
+        "failed": 5,
+        "llmMs": 579251,
+        "maxCallMs": 274602,
+        "models": [
+          "gpt-oss:20b"
+        ],
+        "statuses": {
+          "5xx": 2,
+          "invalid_json": 8
+        },
+        "promptTokens": 10760,
+        "completionTokens": 6457
+      }
+    ],
+    "calls": [
+      {
+        "role": "ResearchExtractor",
+        "stage": "extract",
+        "status": "invalid_json",
+        "ms": 274602,
+        "model": "gpt-oss:20b",
+        "attempts": [
+          {
+            "attempt": 1,
+            "model": "gpt-oss:20b",
+            "fallback": false,
+            "status": "invalid_json",
+            "ms": 103175,
+            "promptTokens": 803,
+            "completionTokens": 642
+          },
+          {
+            "attempt": 1,
+            "model": "gpt-oss:20b",
+            "fallback": false,
+            "status": "invalid_json",
+            "ms": 171368,
+            "promptTokens": 2050,
+            "completionTokens": 2046
+          }
+        ]
+      },
+      {
+        "role": "ResearchExtractor",
+        "stage": "extract",
+        "status": "5xx",
+        "ms": 106480,
+        "model": "gpt-oss:20b",
+        "attempts": [
+          {
+            "attempt": 1,
+            "model": "gpt-oss:20b",
+            "fallback": false,
+            "status": "invalid_json",
+            "ms": 87264,
+            "promptTokens": 811,
+            "completionTokens": 1224
+          },
+          {
+            "attempt": 1,
+            "model": "gpt-oss:20b",
+            "fallback": false,
+            "status": "5xx",
+            "ms": 19215,
+            "promptTokens": null,
+            "completionTokens": null
+          }
+        ]
+      },
+      {
+        "role": "ResearchExtractor",
+        "stage": "extract",
+        "status": "5xx",
+        "ms": 66538,
+        "model": "gpt-oss:20b",
+        "attempts": [
+          {
+            "attempt": 1,
+            "model": "gpt-oss:20b",
+            "fallback": false,
+            "status": "invalid_json",
+            "ms": 46124,
+            "promptTokens": 819,
+            "completionTokens": 690
+          },
+          {
+            "attempt": 1,
+            "model": "gpt-oss:20b",
+            "fallback": false,
+            "status": "5xx",
+            "ms": 20413,
+            "promptTokens": null,
+            "completionTokens": null
+          }
+        ]
+      },
+      {
+        "role": "ResearchExtractor",
+        "stage": "extract",
+        "status": "invalid_json",
+        "ms": 73774,
+        "model": "gpt-oss:20b",
+        "attempts": [
+          {
+            "attempt": 1,
+            "model": "gpt-oss:20b",
+            "fallback": false,
+            "status": "invalid_json",
+            "ms": 34541,
+            "promptTokens": 692,
+            "completionTokens": 491
+          },
+          {
+            "attempt": 1,
+            "model": "gpt-oss:20b",
+            "fallback": false,
+            "status": "invalid_json",
+            "ms": 39232,
+            "promptTokens": 2269,
+            "completionTokens": 553
+          }
+        ]
+      },
+      {
+        "role": "ResearchExtractor",
+        "stage": "extract",
+        "status": "invalid_json",
+        "ms": 57857,
+        "model": "gpt-oss:20b",
+        "attempts": [
+          {
+            "attempt": 1,
+            "model": "gpt-oss:20b",
+            "fallback": false,
+            "status": "invalid_json",
+            "ms": 22976,
+            "promptTokens": 646,
+            "completionTokens": 352
+          },
+          {
+            "attempt": 1,
+            "model": "gpt-oss:20b",
+            "fallback": false,
+            "status": "invalid_json",
+            "ms": 34877,
+            "promptTokens": 2670,
+            "completionTokens": 459
+          }
+        ]
+      }
+    ],
+    "note": "llmMs — сумма длительностей вызовов модели (параллельные вызовы складываются), totalMs — время всего запроса на сервере."
+  }
+}

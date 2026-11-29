@@ -1,0 +1,148 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ускорение карточки</title>
+<style>
+:root{--bg:#fbfaf8;--fg:#1d1d1f;--muted:#6b6b70;--line:#e3e1dc;--card:#fff;--accent:#2f6f5e;--hot:#c4572e;--soft:#eef4f1;--bad:#b3261e}
+@media (prefers-color-scheme:dark){:root{--bg:#16171a;--fg:#ececee;--muted:#9a9aa1;--line:#2c2d31;--card:#1e1f23;--accent:#6cc3a8;--hot:#e58a5f;--soft:#1f2a26;--bad:#f28b82}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:28px 16px 60px}h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;margin:36px 0 10px}
+.muted{color:var(--muted)}.bad{color:var(--bad);font-weight:600}
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:13px;color:var(--muted);font-weight:600}.num{text-align:right;font-variant-numeric:tabular-nums}
+.flow{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:760px){.flow,.grid{grid-template-columns:1fr!important}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}.box h3{margin:0 0 8px;font-size:16px}
+.step{display:flex;gap:8px;align-items:baseline;padding:5px 0;border-bottom:1px dashed var(--line)}.step:last-child{border:0}
+.pill{font-size:12px;padding:1px 8px;border-radius:99px;background:var(--soft);color:var(--accent);white-space:nowrap}.pill.llm{background:#f6e3da;color:var(--hot)}
+@media (prefers-color-scheme:dark){.pill.llm{background:#3a251c}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:10px 14px}summary{cursor:pointer}
+.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;margin-top:10px}.text h4{margin:12px 0 4px;font-size:15px}.text p{margin:0 0 8px}
+aside h5{margin:4px 0 6px;font-size:13px;color:var(--muted)}aside ul{margin:0 0 8px;padding-left:18px}
+.bar{display:grid;grid-template-columns:92px 1fr 118px;gap:6px;align-items:center;font-size:13px;margin:3px 0}.track{height:9px;background:var(--line);border-radius:5px;overflow:hidden}
+.fill{display:block;height:100%;background:var(--accent)}.fill.hot{background:var(--hot)}.val{color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+ol li{margin:6px 0}.kpi{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}.kpi div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-width:150px}.kpi b{display:block;font-size:22px}
+</style></head><body><main>
+<h1>Как ускорить карточку и сократить вызовы LLM</h1>
+<p class="muted">Реальные прогоны на ноутбуке (RTX 3060 Laptop, 6 ГБ, Ollama, одна модель на карточку), объект — Софийский собор, демо-источники. Прогоны сделаны до §4.3, поэтому судьи в них нет.</p>
+
+<div class="kpi">
+ <div><span class="muted">Сейчас, холодная</span><b>8–10 вызовов</b><span class="muted">420–1608 с</span></div>
+ <div><span class="muted">Предлагаю, холодная</span><b>2 вызова</b><span class="muted">≈ 30–60 с (оценка, gpt-oss, коротко)</span></div>
+ <div><span class="muted">Повторный запрос</span><b>0 вызовов</b><span class="muted">карточка из кэша</span></div>
+</div>
+
+<h2>1. Куда уходит время</h2>
+<p>Медленно не из-за числа вызовов как такового, а из-за <b>сгенерированных токенов</b>. На этой машине gpt-oss выдаёт ≈ 11–17 токенов/с, qwen3 заметно медленнее: похоже, перед ответом он «думает». Больше всего токенов (≈ 4700 из 8000) уходит на <b style="color:var(--hot)">выписку фактов</b>: модель переписывает цитаты из каждого источника отдельным вызовом. Дальше идут отдельные вызовы плана, текста по блокам и проверки. Повторы из-за невалидного JSON добавляют ещё 20–40%.</p>
+<table><tr><th>Модель</th><th>Профиль</th><th class="num">Холодная</th><th class="num">Вызовов</th><th class="num">С кэшем фактов</th><th class="num">Вызовов</th></tr><tr><td>gpt-oss:20b</td><td>коротко</td><td class="num">420 с</td><td class="num">8</td><td class="num">56 с</td><td class="num">2</td></tr><tr><td>qwen3:8b</td><td>коротко</td><td class="num">909 с</td><td class="num">9</td><td class="num">117 с</td><td class="num">2</td></tr><tr><td>qwen3:8b</td><td>средне</td><td class="num">1608 с</td><td class="num">10</td><td class="num">204 с</td><td class="num">2</td></tr><tr><td>gpt-oss:20b</td><td>подробно</td><td class="num">658 с <span class=bad>502</span></td><td class="num">10</td><td class="num">76 с</td><td class="num">4</td></tr><tr><td>qwen3:8b</td><td>подробно</td><td class="num">1313 с</td><td class="num">10</td><td class="num">429 с</td><td class="num">5</td></tr></table>
+
+<h2>2. Новая схема карточки</h2>
+<div class="flow">
+ <div class="box"><h3>Сейчас: 10–13 вызовов</h3>
+  <div class="step"><span class="pill llm">LLM ×5</span> выписка фактов, по вызову на источник, с цитатами</div>
+  <div class="step"><span class="pill llm">LLM ×1</span> сведение повторов и противоречий</div>
+  <div class="step"><span class="pill llm">LLM ×1</span> план карточки</div>
+  <div class="step"><span class="pill llm">LLM ×1–3</span> текст, по вызову на блок</div>
+  <div class="step"><span class="pill llm">LLM ×1</span> проверка фактов</div>
+  <div class="step"><span class="pill llm">LLM ×1</span> судья (§4.3)</div>
+  <div class="step"><span class="pill llm">LLM ×0–2</span> переписывание и повторная оценка</div>
+ </div>
+ <div class="box"><h3>Предлагаю: 2 вызова (+1 редко)</h3>
+  <div class="step"><span class="pill">код</span> факты = предложения источников дословно: с датой, именем или видимой деталью; повторы, легенды («по преданию», «говорят») и расхождения в годах определяет код. <b>Кэш на объект.</b></div>
+  <div class="step"><span class="pill llm">LLM ×1</span> план + текст всех блоков одним ответом, факты по ID, без «думания», потоковая выдача</div>
+  <div class="step"><span class="pill">код</span> проверки: каждая цифра и имя в предложении есть в его факте, штампы, ритм, стиль</div>
+  <div class="step"><span class="pill llm">LLM ×1</span> «рецензия» = проверка фактов + судья в одном вызове</div>
+  <div class="step"><span class="pill llm">LLM ×0–1</span> переписать только плохие блоки (один раз)</div>
+  <div class="step"><span class="pill">код</span> кэш карточки по (объект, профиль): повтор — 0 вызовов</div>
+ </div>
+</div>
+
+<h2>3. План по шагам — каждый шаг меряем и не теряем качество</h2>
+<ol>
+<li><b>Не падать из-за проверки.</b> Если проверка или судья вернули невалидный JSON, карточка отдаётся с предупреждением, а не с 502 (сейчас так теряются 10 минут работы).</li>
+<li><b>Без «думания»:</b> gpt-oss — <code>reasoning_effort=low</code>, qwen3 — <code>/no_think</code>; <code>num_ctx</code> 8192, чтобы не обрезался ответ (частая причина невалидного JSON).</li>
+<li><b>Текст одним вызовом</b>: план + все блоки сразу, ответ потоком (первый абзац на экране через ≈ 5–10 с). −2–3 вызова.</li>
+<li><b>Проверка + судья → одна «рецензия»</b>, переписывать только проблемные блоки. −1–2 вызова.</li>
+<li><b>Факты кодом вместо LLM-выписки</b>: предложения источников дословно, поэтому привязка к источнику даже строже, чем сейчас. −6 вызовов и ≈ 70–90% времени холодной карточки. Если на A/B код окажется хуже, запасной вариант — один компактный вызов на все источники: модель возвращает номера предложений, а не цитаты (в 3–5 раз меньше токенов).</li>
+<li><b>Кэш карточки</b> по (объект, профиль) после первого запроса: повтор стоит 0 вызовов.</li>
+<li><b>A/B на 10 объектах</b>: старая и новая схема, оценки судьи ≥ 4 и ручная проверка «ни одного утверждения без источника». Переключаемся, только если качество не ниже.</li>
+</ol>
+<p><b>Модель:</b> по замерам gpt-oss:20b быстрее на письме (короткий текст ≈ 15 с против ≈ 60 с у qwen3), но чаще ломает JSON. Шаг 2 должен это поправить; если нет — qwen3 с <code>/no_think</code>. Решим по замеру после шагов 1–3.</p>
+<p class="muted">Оценки времени новой схемы — расчёт по измеренной скорости генерации (токены/с) на этой машине, не замер. Замер — после реализации.</p>
+
+<h2>4. Примеры текстов из реальных прогонов</h2>
+<p class="muted">Теги фактов [f…] из текста убраны. Справа — время по этапам и замечания при ручном чтении.</p>
+
+<details class="card" open>
+  <summary><b>gpt-oss:20b</b> · коротко · 59 слов · холодный</summary>
+  <div class="grid">
+    <div class="text"><h4>Архитектурные особенности</h4>
+<p>Встаньте у западного портала и поднимите голову: над вами пять глав, и центральная горит золотом. Софийский собор — главный храм Новгородского кремля, где каждый камень хранит историю. Стены его сложены из местного известняка на известковом растворе с добавлением кирпича, создавая прочную основу для величия. В XII веке стены собора были побелены, придав им свежий блеск и подчёркивая их монументальность.</p></div>
+    <aside>
+      <h5>Время по этапам (холодный)</h5><div class="bar"><span class="lbl">extract ×5</span><span class="track"><span class="fill hot" style="width:85.6%"></span></span><span class="val">359 с · 3658 ток.</span></div><div class="bar"><span class="lbl">merge ×1</span><span class="track"><span class="fill " style="width:5.0%"></span></span><span class="val">21 с · 58 ток.</span></div><div class="bar"><span class="lbl">outline ×1</span><span class="track"><span class="fill " style="width:6.2%"></span></span><span class="val">26 с · 241 ток.</span></div><div class="bar"><span class="lbl">write ×1</span><span class="track"><span class="fill " style="width:3.3%"></span></span><span class="val">14 с · 142 ток.</span></div>
+      <h5>Что видно при чтении</h5><ul><li>Текст короче ориентира (≈60 слов при ≈100), один блок.</li></ul>
+    </aside>
+  </div>
+</details>
+<details class="card" open>
+  <summary><b>qwen3:8b</b> · коротко · 96 слов · холодный</summary>
+  <div class="grid">
+    <div class="text"><h4>История</h4>
+<p>Посмотрите вверх: над вами пять глав, и центральная горит золотом. Это символ главного события, связанного с собором — его освящением. По одним данным, это произошло в 1050 году, по другим — в 1052. Внутри храма хранилась казна Великого Новгорода, что делало его важным центром власти. Масштабная реставрация в 1950-е годы вернула утраченные детали. Нынешние росписи, выполненные в конце XIX века, добавляют исторической глубины.</p>
+<h4>Архитектура</h4>
+<p>Представьте, как вы входите в храм: стены не были побелены, а кладка оставалась открытой. Это характерно для архитектуры того времени. Собор был кафедральным храмом новгородских архиепископов, что подчеркивает его роль в духовной жизни.</p></div>
+    <aside>
+      <h5>Время по этапам (холодный)</h5><div class="bar"><span class="lbl">extract ×5</span><span class="track"><span class="fill hot" style="width:72.6%"></span></span><span class="val">660 с · 8487 ток.</span></div><div class="bar"><span class="lbl">merge ×1</span><span class="track"><span class="fill " style="width:2.6%"></span></span><span class="val">24 с · 336 ток.</span></div><div class="bar"><span class="lbl">outline ×1</span><span class="track"><span class="fill " style="width:11.6%"></span></span><span class="val">106 с · 1412 ток.</span></div><div class="bar"><span class="lbl">write ×1</span><span class="track"><span class="fill " style="width:7.0%"></span></span><span class="val">63 с · 873 ток.</span></div><div class="bar"><span class="lbl">verify ×1</span><span class="track"><span class="fill " style="width:6.2%"></span></span><span class="val">56 с · 732 ток.</span></div>
+      <h5>Что видно при чтении</h5><ul><li>Сначала показ («Посмотрите вверх: пять глав…») — приём 1 соблюдён.</li></ul>
+    </aside>
+  </div>
+</details>
+<details class="card">
+  <summary><b>qwen3:8b</b> · средне · 150 слов · холодный</summary>
+  <div class="grid">
+    <div class="text"><h4>История сооружения</h4>
+<p>Строительство началось в 1045 году по приказу князя Владимира Ярославича. Однако точная дата освящения остается спорной: некоторые утверждают, что это 1050 год, другие — 1052. В XII веке стены собора были побелены, что придало зданию белоснежный вид. В 1570 году опричники Ивана Грозного разграбили собор, нанеся серьезный ущерб. Во время Великой Отечественной войны здание сильно пострадало, но в 1991 году собор был возвращён Русской православной церкви. Несмотря на споры о дате постройки, факт остается неоспоримым: собор был построен в 1045–1050 годах.</p>
+<h4>Легенды о соборе</h4>
+<p>Согласно легенде, рука Спаса на куполе сжата — в ней он держит Новгород, как драгоценность. По преданию, на кресте центральной главы сидит свинцовый голубь, и пока он там, город защищён от бед.</p>
+<h4>Архитектурные особенности</h4>
+<p>Архитектура Софийского собора — это синтез времен: стены сложены из местного известняка с кирпичом и известковым раствором, что делает их прочными. Главный храм Новгородского кремля — пять глав, центральная покрыта золочёной медью, будто звёзды упали на землю.</p></div>
+    <aside>
+      <h5>Время по этапам (холодный)</h5><div class="bar"><span class="lbl">extract ×5</span><span class="track"><span class="fill hot" style="width:47.2%"></span></span><span class="val">759 с · 9326 ток.</span></div><div class="bar"><span class="lbl">merge ×1</span><span class="track"><span class="fill " style="width:2.0%"></span></span><span class="val">24 с · 336 ток.</span></div><div class="bar"><span class="lbl">outline ×1</span><span class="track"><span class="fill " style="width:8.5%"></span></span><span class="val">136 с · 1556 ток.</span></div><div class="bar"><span class="lbl">write ×1</span><span class="track"><span class="fill " style="width:7.8%"></span></span><span class="val">125 с · 1339 ток.</span></div><div class="bar"><span class="lbl">verify ×1</span><span class="track"><span class="fill " style="width:18.3%"></span></span><span class="val">294 с · 3411 ток.</span></div><div class="bar"><span class="lbl">rewrite ×1</span><span class="track"><span class="fill " style="width:16.7%"></span></span><span class="val">269 с · 2807 ток.</span></div>
+      <h5>Что видно при чтении</h5><ul><li>«будто звёзды упали на землю» — сравнение не из проверяемой величины (§3, приём 7).</li></ul>
+    </aside>
+  </div>
+</details>
+<details class="card">
+  <summary><b>gpt-oss:20b</b> · подробно · 267 слов · с кэшем фактов</summary>
+  <div class="grid">
+    <div class="text"><h4>История собора</h4>
+<p>Восходя к северному фасаду, вы видите величественный каменный храм, возведённый в 1045–1050 годах по приказу новгородского князя Владимира Ярославича, который был сыном Ярослава Мудрого, и который, как отмечают летописи, предшествовал деревянной тринадцатиглавой Софийской церкви.</p>
+<p>Собор был освящён в 1052 году, и с тех пор стал священным местом для верующих, а его каменные стены хранят память о первых храмах Новгорода.</p>
+<p>Однако в 1570 году опричники Ивана Грозного разграбили храм, оставив лишь тень его прежней славы, а в 1611 году шведские войска разорили собор, когда Новгород находился под их контролем.</p>
+<p>Несмотря на эти разрушения, исследователи связывают строителей с киевской архитектурной школой, что подчёркивает культурный обмен того времени.</p>
+<p>В годы Великой Отечественной войны собор сильно пострадал, а немецкие оккупанты сняли позолоченный крест с центральной главы, который был возвращён в 2004 году и теперь хранится внутри собора, символизируя восстановление и память.</p>
+<p>Масштабная реставрация собора проходила в 1950-е годы, в ходе которой были восстановлены многие архитектурные детали, сохранив его статус одного из древнейших храмов России.</p>
+<h4>Легенды и поверья</h4>
+<p>Посмотрите, как в легенде о Софийском соборе описывается происхождение Магдебургских врат XII века: одна версия утверждает, что они были военным трофеем, другая — что их заказали новгородцы.</p>
+<h4>Архитектурные особенности</h4>
+<p>Встаньте у западного портала и поднимите голову: над вами пять глав, и центральная горит золотом. Софийский собор — главный храм Новгородского кремля, и его величие ощущается уже при первом взгляде на массивную каменную структуру. Высота собора до креста центральной главы достигает 38 метров, что делает его заметным даже издалека. С трёх сторон основной объём собора окружают галереи, создающие ощущение открытого пространства внутри и вокруг храма. На вершине лестничной башни в западной галерее венчает шестая глава, подчеркивая вертикальность и торжественность сооружения.</p></div>
+    <aside>
+      <h5>Время по этапам (холодный)</h5><div class="bar"><span class="lbl">extract ×5</span><span class="track"><span class="fill hot" style="width:65.6%"></span></span><span class="val">432 с · 4714 ток.</span></div><div class="bar"><span class="lbl">outline ×1</span><span class="track"><span class="fill " style="width:3.6%"></span></span><span class="val">24 с · 332 ток.</span></div><div class="bar"><span class="lbl">write ×3</span><span class="track"><span class="fill " style="width:28.5%"></span></span><span class="val">188 с · 3131 ток.</span></div><div class="bar"><span class="lbl">verify ×1</span><span class="track"><span class="fill " style="width:2.3%"></span></span><span class="val">15 с · 236 ток.</span></div>
+      <h5>Что видно при чтении</h5><ul><li>Холодный прогон упал с 502: проверка фактов дважды вернула невалидный JSON. Ниже — повтор с кэшем фактов.</li><li>Штамп «статус одного из древнейших храмов России», канцелярит «восходя к северному фасаду».</li><li>Блок «Легенды»: «Посмотрите, как в легенде…» — обращение не к тому, что видно.</li></ul>
+    </aside>
+  </div>
+</details>
+<details class="card">
+  <summary><b>qwen3:8b</b> · подробно · 233 слов · холодный</summary>
+  <div class="grid">
+    <div class="text"><h4>История Софийского собора</h4>
+<p>Посмотрите на восточную стену: здесь, по преданию, в 1050 или 1052 году был освящён первый каменный Софийский собор. Это один из древнейших храмов России, и его история начинается с древних летописей. В древности в этом храме хранилась казна Новгорода — важнейший символ власти и богатства. Воспоминания о деревянной тринадцатиглавой церкви, стоявшей здесь до каменного сооружения, сохранились в летописях. Князь Владимир Ярославич, чьим приказом строили собор, был сыном Ярослава Мудрого. Исследователи считают, что строители собора были связаны с киевской архитектурной школой.</p>
+<p>Внутри храма, по преданию, находится икона «Знамение», почитаемая как защитница Новгорода. Мощи святой Анны, матери князя Владимира Ярославича, покоятся в соборе. В 1108 году здесь была выполнена основная роспись, украшающая интерьер. В конец XIX века были созданы современные росписи, которые мы видим сегодня. В 1611 году собор был разрушен шведскими войсками. В годы оккупации немецкие войска сняли с центральной главы позолоченный крест.</p>
+<h4>Легенды о соборе</h4>
+<p>Согласно легенде, в 1991 году собор был возвращён Русской православной церкви, завершая долгий путь к восстановлению.</p>
+<h4>Архитектура собора</h4>
+<p>Посмотрите на стены: они не были побелены, а оставались открытыми, как будто храм только что возведён. Представьте себе, как в прошлом здесь стояли архиепископы, ведущие службу в этом кафедральном храме. В центре внимания — высокая центральная глава, достигающая 38 метров, словно молитва, поднимающаяся к небесам. По периметру основного здания — галереи, которые словно обрамляют храм, создавая ощущение величия. А на западной галерее, на вершине лестничной башни, венчает всё сооружение шестая глава — символ торжества веры.</p></div>
+    <aside>
+      <h5>Время по этапам (холодный)</h5><div class="bar"><span class="lbl">extract ×5</span><span class="track"><span class="fill hot" style="width:61.2%"></span></span><span class="val">803 с · 8487 ток.</span></div><div class="bar"><span class="lbl">merge ×1</span><span class="track"><span class="fill " style="width:2.0%"></span></span><span class="val">23 с · 336 ток.</span></div><div class="bar"><span class="lbl">outline ×1</span><span class="track"><span class="fill " style="width:20.1%"></span></span><span class="val">263 с · 2911 ток.</span></div><div class="bar"><span class="lbl">write ×3</span><span class="track"><span class="fill " style="width:17.0%"></span></span><span class="val">223 с · 2748 ток.</span></div>
+      <h5>Что видно при чтении</h5><ul><li>Ошибка разметки: «Согласно легенде, в 1991 году собор был возвращён РПЦ» — это факт, а не легенда.</li><li>«по преданию… в 1050 или 1052 году был освящён» — спорная дата подана как предание.</li><li>Противоречие внутри текста: «в XII веке стены были побелены» и «стены не были побелены».</li></ul>
+    </aside>
+  </div>
+</details>
+</main></body></html>

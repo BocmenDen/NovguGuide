@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/NovguGuide.App/NovguGuide.App.csproj" />
+    <Project Path="src/NovguGuide.Cli/NovguGuide.Cli.csproj" />
+    <Project Path="src/NovguGuide.Core/NovguGuide.Core.csproj" />
+    <Project Path="src/NovguGuide.Guide/NovguGuide.Guide.csproj" />
+    <Project Path="src/NovguGuide.Guide.Onnx/NovguGuide.Guide.Onnx.csproj" />
+    <Project Path="src/NovguGuide.Sdk/NovguGuide.Sdk.csproj" />
+    <Project Path="src/NovguGuide.Sdk.Example/NovguGuide.Sdk.Example.csproj" />
+    <Project Path="src/NovguGuide.Server/NovguGuide.Server.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/NovguGuide.Guide.Tests/NovguGuide.Guide.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,7 @@
+{"pack": "chaburin__kids8-detailed.md", "level": "High", "chars": 8519, "seconds": 35, "url": "https://chatgpt.com/c/6b074f83-bb9c-83eb-910a-9c63bcdecdb2"}
+{"pack": "granovitaya__arch-detailed.md", "level": "High", "chars": 14349, "seconds": 55, "url": "https://chatgpt.com/c/6b074fb5-a2b8-83eb-aef3-ed438a3e68ed"}
+{"pack": "granovitaya__none-short.md", "level": "High", "chars": 8338, "seconds": 35, "url": "https://chatgpt.com/c/6b074ffa-97fc-83ed-a632-ee68baa56096"}
+{"pack": "klopsky__icons-medium.md", "level": "High", "chars": 11984, "seconds": 55, "url": "https://chatgpt.com/c/6b07502b-aa48-83ed-af10-e586afe69964"}
+{"pack": "sofia__kids8-short.md", "level": "High", "chars": 8436, "seconds": 45, "url": "https://chatgpt.com/c/6b075070-9a98-83eb-b746-84cc6b411200"}
+{"pack": "sofia__none-detailed.md", "level": "High", "chars": 11681, "seconds": 55, "url": "https://chatgpt.com/c/6b0750ab-c46c-83eb-8bfb-542b9d46750d"}
+EXIT

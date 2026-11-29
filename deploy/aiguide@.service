@@ -1,0 +1,46 @@
+# API ИИ-гида, экземпляр blue/green (Orbit, docs/standards/deploy.md). Оба цвета слушают :8000 через SO_REUSEPORT;
+# у каждого свой локальный порт для проверки здоровья (/etc/aiguide/<цвет>.env). Ставится deploy/remote.sh.
+[Unit]
+Description=NovguGuide AI guide API (%i)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=exec
+User=orbit-aiguide
+Group=orbit-aiguide
+WorkingDirectory=/var/lib/aiguide
+EnvironmentFile=/etc/aiguide/%i.env
+# ключи сервиса (GUIDE__STORY__APIKEY, GUIDE__STORY__TAVILYAPIKEY) — только здесь, кладутся orbit-setenv
+EnvironmentFile=-/etc/orbit/aiguide.env
+Environment=ASPNETCORE_ENVIRONMENT=Production
+Environment=DOTNET_NOLOGO=1
+Environment=DOTNET_CLI_TELEMETRY_OPTOUT=1
+Environment=Server__ReusePort=true
+Environment=Server__ShutdownSeconds=840
+Environment=Guide__Mode=Real
+# шлюз orbit-llm не используется: старые эндпоинты без модели (маршрут ранжирует код)
+Environment=Guide__Llm__BaseUrl=http://127.0.0.1:9/v1
+Environment=Guide__Llm__ApiKey=none
+Environment=Guide__Llm__Model=none
+Environment=Guide__Yandex__ApiKey=
+Environment=Guide__Yandex__FolderId=
+Environment=Guide__Yandex__AllowPaidRequests=false
+Environment=Guide__Catalog__CacheDir=/var/lib/aiguide/cache/overpass
+Environment=Guide__Story__CacheDir=/var/lib/aiguide/cache/story
+# веб-приложение «Оттиск» на том же домене (корень + SPA-fallback); /api и /health — сервер
+Environment=Server__WebRoot=/opt/aiguide/web
+ExecStart=/opt/aiguide/%i/NovguGuide.Server --contentRoot=/opt/aiguide/%i
+KillSignal=SIGTERM
+# старый цвет доливает открытые рассказы (до 10 мин) и выходит
+TimeoutStopSec=15min
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/aiguide
+
+[Install]
+WantedBy=multi-user.target

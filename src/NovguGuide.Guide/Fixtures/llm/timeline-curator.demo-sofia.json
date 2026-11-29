@@ -1,0 +1,43 @@
+{
+  "_comment": "DEMO: записанный ответ модели для демонстрационных данных; факты не проверены по реальным источникам. Роль TimelineCurator, demo:sofia; порядок = приоритет, maxEvents применяет ответчик.",
+  "_demo": true,
+  "events": [
+    {
+      "eventRef": "~Строительство собора",
+      "reconstructionDescription": "Новый каменный пятиглавый собор середины XI века: стены из местного известняка с прослойками кирпича, центральная глава покрыта золочёной медью."
+    },
+    {
+      "eventRef": "~Разрушения войны",
+      "reconstructionDescription": "Собор в годы Великой Отечественной войны: сильные повреждения здания."
+    },
+    {
+      "eventRef": "~Реставрация",
+      "reconstructionDescription": "Собор в ходе масштабной реставрации 1950-х годов."
+    },
+    {
+      "eventRef": "~Разграбление опричниками",
+      "reconstructionDescription": null
+    },
+    {
+      "eventRef": "~Побелка стен",
+      "reconstructionDescription": "Пятиглавый собор XII века с только что побелёнными стенами."
+    },
+    {
+      "eventRef": "~Роспись собора",
+      "reconstructionDescription": "Интерьер собора в 1108 году: свежая роспись стен."
+    },
+    {
+      "eventRef": "~Шведская оккупация",
+      "reconstructionDescription": null
+    },
+    {
+      "eventRef": "~Возвращение церкви",
+      "reconstructionDescription": null
+    },
+    {
+      "eventRef": "~Возвращение креста",
+      "reconstructionDescription": null
+    }
+  ],
+  "warnings": []
+}

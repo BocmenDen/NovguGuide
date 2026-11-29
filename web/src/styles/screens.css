@@ -1,0 +1,71 @@
+/* ---------- Главная ---------- */
+.hello { display: flex; align-items: center; gap: 30px; padding: 10px 0 0 22px; }
+.hello-ottis { flex: 0 0 auto; }
+.hello-bubble { flex: 1; min-width: 0; min-height: 96px; }
+.mapcard { display: flex; flex-direction: column; flex: 1; overflow: hidden; }
+.mapcard:active { transform: scale(.99); }
+.mapcard header { display: flex; align-items: flex-end; justify-content: space-between; padding: 14px 16px 10px; }
+.mapcard header p { font-size: 13px; color: var(--ink-2); margin-top: 2px; }
+.loc { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; border: 1.4px solid var(--line); color: var(--accent); background: var(--bubble); }
+.loc svg { width: 18px; height: 18px; }
+.mapcard-map { flex: 1; min-height: 170px; pointer-events: none; }
+
+/* ---------- Карта ---------- */
+.mapscreen { display: flex; flex-direction: column; }
+.mapwrap { position: relative; flex: 1; min-height: 0; }
+.map-full { position: absolute; inset: 0; }
+.map-ottis { position: absolute; right: 14px; bottom: 30px; z-index: 500; display: flex; align-items: flex-end; gap: 2px; pointer-events: none; }
+.map-ottis .bubble { margin-bottom: 46px; width: 150px; padding: 14px; font-size: 13.5px; line-height: 1.3; }
+.sheet {
+  position: relative; z-index: 600; flex-shrink: 0; margin-top: -18px; padding: 18px 16px 16px;
+  background: var(--paper); border-radius: 22px 22px 0 0; box-shadow: var(--shadow-up);
+}
+.sheet-title { font-size: 19px; margin-bottom: 12px; }
+.sheet .btn { margin-top: 14px; }
+.near { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 2px 16px 4px; scrollbar-width: none; }
+.near::-webkit-scrollbar { display: none; }
+.place {
+  flex: 0 0 100%; scroll-snap-align: center; display: flex; align-items: center; gap: 14px; padding: 10px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); text-align: left;
+}
+.place.sel { border-color: var(--accent); }
+.place.skeleton { height: 84px; animation: shimmer 1.4s ease-in-out infinite; }
+@keyframes shimmer { 50% { opacity: .55; } }
+.thumb { width: 86px; height: 62px; border-radius: 9px; flex-shrink: 0; display: grid; place-items: center; color: #fbf6ee; background: linear-gradient(160deg, #c9b392, #9c7f5c); overflow: hidden; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; filter: sepia(.25); }
+.thumb svg { width: 30px; height: 30px; opacity: .95; }
+.place-txt { min-width: 0; }
+.place b { font-family: var(--font-head); font-weight: 500; font-size: 16px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.place small { display: block; color: var(--ink-2); font-size: 13px; margin-top: 4px; }
+.place .chev { margin-left: auto; width: 22px; height: 22px; color: var(--ink-2); flex-shrink: 0; }
+.dots { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
+.dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--line); transition: .2s; }
+.dots i.on { background: var(--accent); width: 16px; border-radius: 3px; }
+
+/* ---------- Профиль и заглушки ---------- */
+.bar.flat { padding: 0; margin: 0 -8px; }
+.small { font-size: 13.5px; }
+.profile-head { display: flex; align-items: center; gap: 14px; padding: 14px 16px; }
+.field { border: 0; display: flex; flex-direction: column; gap: 10px; }
+.range { width: 100%; accent-color: var(--accent); }
+
+/* ---------- Лаборатория API ---------- */
+.lab-progress { display: flex; align-items: center; gap: 12px; }
+.lab-progress > div { flex: 1; }
+.bar-line { height: 6px; border-radius: 3px; background: var(--line); margin-top: 6px; overflow: hidden; }
+.bar-line i { display: block; height: 100%; background: var(--accent); transition: width .4s; }
+.lab-log { white-space: pre-wrap; font-size: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; min-height: 120px; }
+
+/* ---------- главная: маршрут и плитки ---------- */
+.mapcard { flex: 1 0 auto; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tile { display: flex; align-items: center; gap: 10px; padding: 14px; font-family: var(--font-head); font-size: 15px; }
+.tile svg { width: 26px; height: 26px; color: var(--accent-d); flex-shrink: 0; }
+.tile b { font-weight: 500; line-height: 1.2; }
+.btn > svg:first-child { margin-right: -6px; }
+
+/* переключатель языка в шапке главной */
+.home .head .lang-switch { margin-left: auto; margin-right: 10px; display: flex; padding: 3px; border: 1.4px solid var(--line); border-radius: 999px; background: var(--card); }
+.lang-switch button { min-width: 38px; padding: 6px 8px; border-radius: 999px; font-size: 13.5px; font-weight: 600; letter-spacing: .04em; color: var(--ink-2); }
+.lang-switch button[aria-checked="true"] { background: var(--accent); color: var(--on-accent); }
+.lang-seg button[aria-checked="true"] { background: var(--accent); color: var(--on-accent); }

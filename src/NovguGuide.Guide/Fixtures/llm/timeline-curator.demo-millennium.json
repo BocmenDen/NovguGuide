@@ -1,0 +1,27 @@
+{
+  "_comment": "DEMO: записанный ответ модели для демонстрационных данных; факты не проверены по реальным источникам. Роль TimelineCurator, demo:millennium; порядок = приоритет, maxEvents применяет ответчик.",
+  "_demo": true,
+  "events": [
+    {
+      "eventRef": "~Открытие памятника",
+      "reconstructionDescription": "Памятник 1862 года: бронзовая композиция в форме шара-державы и колокола на гранитном постаменте."
+    },
+    {
+      "eventRef": "~Памятник разобран",
+      "reconstructionDescription": null
+    },
+    {
+      "eventRef": "~Повторное открытие",
+      "reconstructionDescription": "Восстановленный памятник в форме шара-державы и колокола в ноябре 1944 года."
+    },
+    {
+      "eventRef": "~Конкурс проектов",
+      "reconstructionDescription": null
+    },
+    {
+      "eventRef": "~Реставрация",
+      "reconstructionDescription": null
+    }
+  ],
+  "warnings": []
+}

@@ -1,0 +1,301 @@
+{
+  "points": [
+    {
+      "place": {
+        "id": "osm:way/27676501",
+        "name": "Церковь Андрея Стратилата",
+        "kind": "temple",
+        "lat": 58.5194857,
+        "lon": 31.2757774,
+        "address": null,
+        "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Andrey_Stratilat_Church.jpg/330px-Andrey_Stratilat_Church.jpg?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "website": null,
+        "hours": {
+          "week": null,
+          "exceptions": [],
+          "text": "Время работы. 10:00–13:00, 14:00–18:00",
+          "source": "web",
+          "url": "https://ru.trip.com/travel-guide/attraction/veliky-novgorod/church-of-st-stratelates-142438070?poiType=3",
+          "checkedAt": null
+        }
+      },
+      "level": 3,
+      "reason": "по вашему интересу и одно из главных мест рядом",
+      "see": "Если вам интересна архитектура — здесь храм XV—XVII веков с однопролётной звонницей над входом и маленькой главкой.",
+      "visitMinutes": 15,
+      "preselected": true
+    },
+    {
+      "place": {
+        "id": "osm:way/26333895",
+        "name": "Новгородский кремль",
+        "kind": "fortress",
+        "lat": 58.5208588,
+        "lon": 31.2754861,
+        "address": null,
+        "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Velikiy_Novgorod_Detinets_aerial_3.jpg/330px-Velikiy_Novgorod_Detinets_aerial_3.jpg?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "website": null,
+        "hours": {
+          "week": null,
+          "exceptions": [],
+          "text": "Часы работы: 6:00 – 24:00",
+          "source": "web",
+          "url": "https://novgorodmuseum.ru/muzei/novgorodskij-kreml",
+          "checkedAt": null
+        }
+      },
+      "level": 3,
+      "reason": "по вашему интересу и одно из главных мест рядом",
+      "see": "Для любителя архитектуры: памятник федерального значения, крепость на берегу Волхова, впервые упомянутая в 1044 году.",
+      "visitMinutes": 15,
+      "preselected": true
+    },
+    {
+      "place": {
+        "id": "osm:way/27676507",
+        "name": "Церковь Входа Господня в Иерусалим",
+        "kind": "temple",
+        "lat": 58.5216138,
+        "lon": 31.2768398,
+        "address": null,
+        "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Church_of_the_Entrance_into_Jerusalem_in_Veliky_Novgorod._Main_view%2C_winter_2013.jpg/330px-Church_of_the_Entrance_into_Jerusalem_in_Veliky_Novgorod._Main_view%2C_winter_2013.jpg?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "website": null,
+        "hours": null
+      },
+      "level": 3,
+      "reason": "по вашему интересу и одно из главных мест рядом",
+      "see": "По вашему интересу и одно из главных мест рядом: Церковь Входа в Иерусали́м в Великом Новгороде находится на территории Новгородского Детинца с юго-восточной стороны от Софийского собора.",
+      "visitMinutes": 15,
+      "preselected": true
+    },
+    {
+      "place": {
+        "id": "osm:way/27799141",
+        "name": "Музей изобразительных искусств",
+        "kind": "museum",
+        "lat": 58.5217895,
+        "lon": 31.2698065,
+        "address": "Мерецкова-Волосова улица",
+        "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D0%B9_%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%2C_%D0%B4%D0%B2%D0%BE%D1%80%D1%8F%D0%BD%D1%81%D0%BA%D0%BE%D0%B5_%D1%81%D0%BE%D0%B1%D1%80%D0%B0%D0%BD%D0%B8%D0%B5_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83.jpg/330px-%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D0%B9_%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%2C_%D0%B4%D0%B2%D0%BE%D1%80%D1%8F%D0%BD%D1%81%D0%BA%D0%BE%D0%B5_%D1%81%D0%BE%D0%B1%D1%80%D0%B0%D0%BD%D0%B8%D0%B5_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83.jpg?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "website": null,
+        "hours": {
+          "week": {
+            "mon": [],
+            "tue": [
+              {
+                "open": "10:00",
+                "close": "18:00"
+              }
+            ],
+            "wed": [
+              {
+                "open": "10:00",
+                "close": "18:00"
+              }
+            ],
+            "thu": [
+              {
+                "open": "13:00",
+                "close": "21:00"
+              }
+            ],
+            "fri": [
+              {
+                "open": "10:00",
+                "close": "18:00"
+              }
+            ],
+            "sat": [
+              {
+                "open": "10:00",
+                "close": "18:00"
+              }
+            ],
+            "sun": [
+              {
+                "open": "10:00",
+                "close": "18:00"
+              }
+            ]
+          },
+          "exceptions": [
+            "последняя среда месяца — выходной"
+          ],
+          "text": "вт–ср, пт–вс 10:00–18:00; чт 13:00–21:00; последн. ср месяца выходной",
+          "source": "openstreetmap",
+          "url": "https://www.openstreetmap.org/way/27799141",
+          "checkedAt": "2025-04-20"
+        }
+      },
+      "level": 2,
+      "reason": "по вашему интересу и одно из главных мест рядом",
+      "see": "Для ценителей архитектуры: трёхэтажное кирпичное здание Дворянского собрания в стиле классицизма с оградой.",
+      "visitMinutes": 30,
+      "preselected": false
+    },
+    {
+      "place": {
+        "id": "osm:node/3673047612",
+        "name": "Воскресенская арка",
+        "kind": "building",
+        "lat": 58.521945,
+        "lon": 31.2736882,
+        "address": null,
+        "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/%D0%92%D0%BE%D1%81%D0%BA%D1%80%D0%B5%D1%81%D0%B5%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%B0%D1%80%D0%BA%D0%B0_%D0%BD%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%B4%D0%B5%D1%82%D0%B8%D0%BD%D1%86%D0%B0.jpg/330px-%D0%92%D0%BE%D1%81%D0%BA%D1%80%D0%B5%D1%81%D0%B5%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%B0%D1%80%D0%BA%D0%B0_%D0%BD%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%B4%D0%B5%D1%82%D0%B8%D0%BD%D1%86%D0%B0.jpg?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "website": null,
+        "hours": null
+      },
+      "level": 2,
+      "reason": "по вашему интересу",
+      "see": "Если вам интересна архитектура — здесь проездная арка начала XIX века, сооружённая в стене кремля на месте башни.",
+      "visitMinutes": 10,
+      "preselected": false
+    },
+    {
+      "place": {
+        "id": "osm:node/288511832",
+        "name": "Пречистенская арка",
+        "kind": "building",
+        "lat": 58.5209419,
+        "lon": 31.277371,
+        "address": null,
+        "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/VNovgorodDetinets_PrechistenskayaArch_4233.JPG/330px-VNovgorodDetinets_PrechistenskayaArch_4233.JPG?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "website": null,
+        "hours": null
+      },
+      "level": 2,
+      "reason": "по вашему интересу",
+      "see": "Для любителя архитектуры: проездная арка начала XIX века в стене кремля, ведущая на территорию со стороны Волхова.",
+      "visitMinutes": 10,
+      "preselected": false
+    },
+    {
+      "place": {
+        "id": "osm:way/28258177",
+        "name": "Пантелеймоновская церковь",
+        "kind": "temple",
+        "lat": 58.5286659,
+        "lon": 31.2777197,
+        "address": "Тихвинская улица",
+        "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Tihvinskaya_ul_VN_%283%29.JPG/330px-Tihvinskaya_ul_VN_%283%29.JPG?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "website": null,
+        "hours": null
+      },
+      "level": 1,
+      "reason": "по вашему интересу и одно из главных мест рядом",
+      "see": "Если вам интересна архитектура — здесь православный храм Святого Пантелеимона Целителя в Неревском конце.",
+      "visitMinutes": 10,
+      "preselected": false
+    },
+    {
+      "place": {
+        "id": "osm:way/88328011",
+        "name": "Церковь Димитрия Солунского",
+        "kind": "temple",
+        "lat": 58.5223903,
+        "lon": 31.2901611,
+        "address": "Большая Московская улица",
+        "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Dmitry_Solunsky_Church.jpg/330px-Dmitry_Solunsky_Church.jpg?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "website": null,
+        "hours": null
+      },
+      "level": 1,
+      "reason": "по вашему интересу и одно из главных мест рядом",
+      "see": "Для любителя архитектуры: приходской православный храм Димитрия Солунского близ перекрёстка улиц Фёдоровский ручей и Большой Московской.",
+      "visitMinutes": 10,
+      "preselected": false
+    },
+    {
+      "place": {
+        "id": "osm:way/70417730",
+        "name": "Важня",
+        "kind": "place",
+        "lat": 58.5208832,
+        "lon": 31.2694111,
+        "address": "Сенная площадь, 1",
+        "photo": null,
+        "website": null,
+        "hours": null
+      },
+      "level": 2,
+      "reason": "Одно из главных мест рядом.",
+      "see": "Дальше 3 мин пешком на юг — к «Важня».",
+      "visitMinutes": 10,
+      "preselected": false
+    },
+    {
+      "place": {
+        "id": "osm:way/89458027",
+        "name": "Церковь Власия",
+        "kind": "temple",
+        "lat": 58.5175985,
+        "lon": 31.2697215,
+        "address": "Большая Власьевская улица, 2",
+        "photo": null,
+        "website": null,
+        "hours": null
+      },
+      "level": 2,
+      "reason": "По вашему интересу (архитектура) и одно из главных мест рядом.",
+      "see": "Дальше 6 мин пешком на юг — к «Церковь Власия».",
+      "visitMinutes": 10,
+      "preselected": false
+    },
+    {
+      "place": {
+        "id": "osm:way/46869174",
+        "name": "Церковь Троицы Живоначальной в Ямской слободе",
+        "kind": "temple",
+        "lat": 58.5155838,
+        "lon": 31.2733705,
+        "address": "Троицкая улица, 9",
+        "photo": null,
+        "website": null,
+        "hours": null
+      },
+      "level": 3,
+      "reason": "По вашему интересу (архитектура) и одно из главных мест рядом.",
+      "see": "Дальше 5 мин пешком на юго-восток — к «Церковь Троицы Живоначальной в Ямской слободе».",
+      "visitMinutes": 15,
+      "preselected": false
+    },
+    {
+      "place": {
+        "id": "mock:legacy/2",
+        "name": "Софийский собор",
+        "kind": "temple",
+        "lat": 58.5225,
+        "lon": 31.2741,
+        "address": null,
+        "photo": null,
+        "website": null,
+        "hours": null
+      },
+      "level": 3,
+      "reason": "Главный храм Новгорода, по вашему интересу (архитектура).",
+      "see": "Древнейший сохранившийся храм России, построен в 1045–1050 годах.",
+      "visitMinutes": 15,
+      "preselected": false
+    },
+    {
+      "place": {
+        "id": "mock:legacy/4",
+        "name": "Ярославово дворище",
+        "kind": "building",
+        "lat": 58.5183,
+        "lon": 31.2848,
+        "address": null,
+        "photo": null,
+        "website": null,
+        "hours": null
+      },
+      "level": 3,
+      "reason": "Одно из главных мест рядом.",
+      "see": "Торговая сторона: вечевая площадь и семь храмов XII–XVII веков.",
+      "visitMinutes": 15,
+      "preselected": false
+    }
+  ],
+  "message": null,
+  "warnings": []
+}

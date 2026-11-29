@@ -1,0 +1,30 @@
+# Сборка и IDE
+bin/
+obj/
+.vs/
+*.user
+
+# Секреты — никогда в git
+secrets*.json
+!secrets.example.json
+**/Resources/Raw/secrets*.json
+*.env
+!*.env.example
+.env*
+!.env.example
+
+# Кэши
+cache/
+samples/*.card.json
+samples/.cache/
+samples/*.run.log
+
+# Веб-приложение (коммитит UI-сессия)
+node_modules/
+web/dist/
+
+# Тяжёлые и собранные артефакты (APK содержит ключ)
+*.apk
+*.aab
+*.mp4
+deliverables/*.zip

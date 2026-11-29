@@ -1,0 +1,433 @@
+{
+  "_comment": "DEMO: ответ сервера AI Guide в mock-режиме (launch profile mock, mock-провайдеры и записанные ответы модели); данные демонстрационные, реальные сервисы не вызывались.",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/objects/card",
+    "body": {
+      "object": {
+        "id": "demo:sofia",
+        "name": "Софийский собор"
+      },
+      "preferences": {
+        "textLength": "medium",
+        "legendDensity": "medium",
+        "narrativeStyle": "academic",
+        "includeTimeline": false
+      }
+    }
+  },
+  "status": 200,
+  "response": {
+    "object": {
+      "id": "demo:sofia",
+      "name": "Софийский собор",
+      "aliases": [
+        "Собор Святой Софии",
+        "Софийский собор Великого Новгорода",
+        "Sophia Cathedral"
+      ],
+      "categories": [
+        "temple",
+        "architecture"
+      ],
+      "location": {
+        "latitude": 58.52218,
+        "longitude": 31.27598
+      },
+      "address": "Новгородский кремль (DEMO)",
+      "sourceRefs": [
+        "demo-catalog:demo:sofia"
+      ],
+      "thumbnail": null,
+      "isDemo": true
+    },
+    "title": "Софийский собор в Новгороде: история и архитектура",
+    "summary": "Кафедральный собор Новгородского кремля, возведённый в 1045–1050 годах по заказу князя Владимира Ярославича.",
+    "blocks": [
+      {
+        "id": "b1-history",
+        "type": "history",
+        "heading": "Строительство и судьба памятника",
+        "paragraphs": [
+          "Софийский собор является главным храмом Новгородского кремля. По данным источников, строительство велось в 1045–1050 годах по заказу князя Владимира Ярославича. Дата освящения в литературе не установлена однозначно: одни источники называют 1050 год, другие — 1052 год.",
+          "В последующие века памятник неоднократно подвергался разорению. Согласно источникам, в 1570 году собор был разграблен опричниками Ивана Грозного. Значительный ущерб зданию был нанесён в годы Великой Отечественной войны. Масштабные реставрационные работы проводились в 1950-е годы.",
+          "Таким образом, сооружение памятника связано с княжеским заказом середины XI века. Расхождение в датировке освящения фиксируется в литературе как дискуссионный вопрос. Разорение 1570 года принято связывать с новгородским походом опричного войска. Повреждения военного времени потребовали длительных работ по восстановлению памятника. В результате реставрации 1950-х годов был в целом восстановлен исторический облик собора."
+        ],
+        "factIds": [
+          "f-7f156bd133ec",
+          "f-67a48546ff69",
+          "f-6e8f16ebbcd8",
+          "f-45c365a0cabb",
+          "f-5d9a8bacb275",
+          "f-2f5c1d32ca3c"
+        ],
+        "sourceIds": [
+          "src-1caacd03f4bb",
+          "src-3181fa2e98b5",
+          "src-b4d29614d637",
+          "src-2e94ec3dc965"
+        ]
+      },
+      {
+        "id": "b2-legends",
+        "type": "legends",
+        "heading": "Устная традиция",
+        "paragraphs": [
+          "Устная традиция связывает с собором ряд преданий. По преданию, на кресте центральной главы находится свинцовый голубь — символ защиты города. Согласно другому преданию, голубь окаменел, став свидетелем разгрома города опричниками. Согласно легенде, сжатая десница Спаса в куполе удерживает Новгород.",
+          "Следует подчеркнуть, что перечисленные сюжеты относятся к области предания и не подтверждаются документальными источниками. Предание о голубе отражает представление о соборе как о духовном защитнике города."
+        ],
+        "factIds": [
+          "f-18d3d7db478a",
+          "f-98317f872ee3",
+          "f-0e9acf26ddf9"
+        ],
+        "sourceIds": [
+          "src-ce55ef8dd9b0"
+        ]
+      },
+      {
+        "id": "b3-architecture",
+        "type": "architecture",
+        "heading": "Конструкция и материалы",
+        "paragraphs": [
+          "Собор пятиглавый; центральная глава имеет покрытие из золочёной меди. Стены выполнены из местного известняка на известковом растворе с включением кирпича — в смешанной технике кладки. По данным источников, побелка стен относится к XII веку.",
+          "Смешанная кладка из камня и кирпича определяет фактуру стен и хорошо читается на фасадах. Побелка, выполненная позднее, существенно изменила первоначальный облик фасадов. Золочёное покрытие выделяет центральную главу в композиции пятиглавия."
+        ],
+        "factIds": [
+          "f-21f869b53b9c",
+          "f-a18eaa6bd41e",
+          "f-bc029d637075"
+        ],
+        "sourceIds": [
+          "src-1caacd03f4bb",
+          "src-3181fa2e98b5",
+          "src-b4d29614d637"
+        ]
+      },
+      {
+        "id": "b4-culture",
+        "type": "culture",
+        "heading": "Живопись и современный статус",
+        "paragraphs": [
+          "Фрагменты древнейших росписей, датируемые XI веком, сохранились в Мартирьевской паперти. В 1991 году собор был передан Русской православной церкви.",
+          "Сохранность этих фрагментов делает Мартирьевскую паперть важным объектом для изучения древнейшей живописи собора. После передачи церкви собор используется как действующий храм."
+        ],
+        "factIds": [
+          "f-7d11191275c8",
+          "f-bbee33449e03"
+        ],
+        "sourceIds": [
+          "src-1caacd03f4bb",
+          "src-b4d29614d637"
+        ]
+      }
+    ],
+    "facts": [
+      {
+        "id": "f-7f156bd133ec",
+        "text": "Софийский собор — главный храм Новгородского кремля.",
+        "kind": "fact",
+        "sourceIds": [
+          "src-1caacd03f4bb",
+          "src-3181fa2e98b5"
+        ],
+        "topic": "history",
+        "reliability": 3
+      },
+      {
+        "id": "f-67a48546ff69",
+        "text": "Собор строился в 1045–1050 годах по заказу князя Владимира Ярославича.",
+        "kind": "fact",
+        "sourceIds": [
+          "src-1caacd03f4bb",
+          "src-b4d29614d637",
+          "src-3181fa2e98b5"
+        ],
+        "dateLabel": "1045–1050",
+        "topic": "history",
+        "yearFrom": 1045,
+        "yearTo": 1050,
+        "reliability": 4
+      },
+      {
+        "id": "f-45c365a0cabb",
+        "text": "В 1570 году собор разграбили опричники Ивана Грозного.",
+        "kind": "fact",
+        "sourceIds": [
+          "src-1caacd03f4bb",
+          "src-3181fa2e98b5"
+        ],
+        "dateLabel": "1570",
+        "topic": "history",
+        "yearFrom": 1570,
+        "yearTo": 1570,
+        "reliability": 3
+      },
+      {
+        "id": "f-5d9a8bacb275",
+        "text": "Во время Великой Отечественной войны собор сильно пострадал.",
+        "kind": "fact",
+        "sourceIds": [
+          "src-1caacd03f4bb",
+          "src-2e94ec3dc965"
+        ],
+        "dateLabel": "1941–1944",
+        "topic": "history",
+        "yearFrom": 1941,
+        "yearTo": 1944,
+        "reliability": 3
+      },
+      {
+        "id": "f-bbee33449e03",
+        "text": "В 1991 году собор был возвращён Русской православной церкви.",
+        "kind": "fact",
+        "sourceIds": [
+          "src-1caacd03f4bb",
+          "src-b4d29614d637"
+        ],
+        "dateLabel": "1991",
+        "topic": "culture",
+        "yearFrom": 1991,
+        "yearTo": 1991,
+        "reliability": 3
+      },
+      {
+        "id": "f-21f869b53b9c",
+        "text": "У собора пять глав; центральная покрыта золочёной медью.",
+        "kind": "fact",
+        "sourceIds": [
+          "src-1caacd03f4bb",
+          "src-3181fa2e98b5"
+        ],
+        "topic": "architecture",
+        "reliability": 3
+      },
+      {
+        "id": "f-a18eaa6bd41e",
+        "text": "Стены сложены из местного известняка на известковом растворе с добавлением кирпича.",
+        "kind": "fact",
+        "sourceIds": [
+          "src-1caacd03f4bb",
+          "src-b4d29614d637"
+        ],
+        "topic": "architecture",
+        "reliability": 3
+      },
+      {
+        "id": "f-bc029d637075",
+        "text": "В XII веке стены собора были побелены.",
+        "kind": "fact",
+        "sourceIds": [
+          "src-1caacd03f4bb",
+          "src-b4d29614d637"
+        ],
+        "dateLabel": "XII век",
+        "topic": "architecture",
+        "yearFrom": 1101,
+        "yearTo": 1200,
+        "reliability": 3
+      },
+      {
+        "id": "f-7d11191275c8",
+        "text": "Фрагменты древних росписей XI века сохранились в Мартирьевской паперти.",
+        "kind": "fact",
+        "sourceIds": [
+          "src-1caacd03f4bb",
+          "src-b4d29614d637"
+        ],
+        "dateLabel": "XI век",
+        "topic": "culture",
+        "yearFrom": 1001,
+        "yearTo": 1100,
+        "reliability": 3
+      },
+      {
+        "id": "f-6e8f16ebbcd8",
+        "text": "Дата освящения собора в источниках расходится: по одним данным — 1050 год, по другим — 1052 год.",
+        "kind": "disputed",
+        "sourceIds": [
+          "src-b4d29614d637",
+          "src-3181fa2e98b5"
+        ],
+        "dateLabel": "1050 или 1052",
+        "topic": "history",
+        "reliability": 3
+      },
+      {
+        "id": "f-2f5c1d32ca3c",
+        "text": "Масштабная реставрация собора проходила в 1950-е годы.",
+        "kind": "fact",
+        "sourceIds": [
+          "src-b4d29614d637",
+          "src-2e94ec3dc965"
+        ],
+        "dateLabel": "1950-е",
+        "topic": "history",
+        "yearFrom": 1950,
+        "yearTo": 1959,
+        "reliability": 3
+      },
+      {
+        "id": "f-18d3d7db478a",
+        "text": "По преданию, на кресте центральной главы сидит свинцовый голубь, и пока он там, город под защитой.",
+        "kind": "legend",
+        "sourceIds": [
+          "src-ce55ef8dd9b0"
+        ],
+        "topic": "legends",
+        "reliability": 1
+      },
+      {
+        "id": "f-0e9acf26ddf9",
+        "text": "Согласно легенде, рука Спаса на куполе сжата, потому что в ней он держит Новгород.",
+        "kind": "legend",
+        "sourceIds": [
+          "src-ce55ef8dd9b0"
+        ],
+        "topic": "legends",
+        "reliability": 1
+      },
+      {
+        "id": "f-98317f872ee3",
+        "text": "По преданию, голубь окаменел от ужаса, увидев с креста разгром города опричниками.",
+        "kind": "legend",
+        "sourceIds": [
+          "src-ce55ef8dd9b0"
+        ],
+        "topic": "legends",
+        "reliability": 1
+      }
+    ],
+    "sources": [
+      {
+        "id": "src-1caacd03f4bb",
+        "url": "https://demo.novguguide.invalid/sources/sofia-encyclopedia",
+        "title": "Софийский собор (демонстрационная статья энциклопедии)",
+        "publisher": "DEMO-энциклопедия",
+        "retrievedAt": "2026-11-01T00:00:00+00:00",
+        "isDemo": true,
+        "tier": 1
+      },
+      {
+        "id": "src-b4d29614d637",
+        "url": "https://demo.novguguide.invalid/sources/sofia-museum",
+        "title": "Софийский собор: путеводитель музея (демо)",
+        "publisher": "DEMO-музей-заповедник",
+        "retrievedAt": "2026-11-01T00:00:00+00:00",
+        "isDemo": true,
+        "tier": 1
+      },
+      {
+        "id": "src-3181fa2e98b5",
+        "url": "https://demo.novguguide.invalid/sources/sofia-wiki",
+        "title": "Софийский собор — Википедия (демонстрационная копия)",
+        "publisher": "DEMO-Википедия",
+        "retrievedAt": "2026-11-01T00:00:00+00:00",
+        "isDemo": true,
+        "tier": 2
+      },
+      {
+        "id": "src-ce55ef8dd9b0",
+        "url": "https://demo.novguguide.invalid/sources/sofia-legends",
+        "title": "Предания Новгородского кремля (демо-сборник)",
+        "publisher": "DEMO-краеведческий сайт",
+        "retrievedAt": "2026-11-01T00:00:00+00:00",
+        "isDemo": true,
+        "tier": 3
+      },
+      {
+        "id": "src-2e94ec3dc965",
+        "url": "https://demo.novguguide.invalid/sources/sofia-restoration",
+        "title": "Как восстанавливали Софийский собор (демо-блог)",
+        "publisher": "DEMO-блог реставраторов",
+        "retrievedAt": "2026-11-01T00:00:00+00:00",
+        "isDemo": true,
+        "tier": 3
+      }
+    ],
+    "timeline": null,
+    "recommendations": [
+      {
+        "object": {
+          "id": "demo:palace",
+          "name": "Владычная (Грановитая) палата",
+          "aliases": [
+            "Грановитая палата",
+            "Владычная палата",
+            "Палата Евфимия"
+          ],
+          "categories": [
+            "historicBuilding",
+            "architecture",
+            "museum"
+          ],
+          "location": {
+            "latitude": 58.52251,
+            "longitude": 31.2765
+          },
+          "address": "Новгородский кремль (DEMO)",
+          "sourceRefs": [
+            "demo-catalog:demo:palace"
+          ],
+          "thumbnail": null,
+          "isDemo": true
+        },
+        "reason": "≈50 м по прямой. Полный маршрут — POST /api/v1/routes/generate."
+      },
+      {
+        "object": {
+          "id": "demo:belfry",
+          "name": "Звонница Софийского собора",
+          "aliases": [
+            "Софийская звонница"
+          ],
+          "categories": [
+            "architecture",
+            "historicBuilding"
+          ],
+          "location": {
+            "latitude": 58.5218,
+            "longitude": 31.2766
+          },
+          "address": "Новгородский кремль (DEMO)",
+          "sourceRefs": [
+            "demo-catalog:demo:belfry"
+          ],
+          "thumbnail": null,
+          "isDemo": true
+        },
+        "reason": "≈60 м по прямой. Полный маршрут — POST /api/v1/routes/generate."
+      },
+      {
+        "object": {
+          "id": "demo:millennium",
+          "name": "Памятник «Тысячелетие России»",
+          "aliases": [
+            "Тысячелетие России",
+            "Millennium of Russia"
+          ],
+          "categories": [
+            "monument"
+          ],
+          "location": {
+            "latitude": 58.52121,
+            "longitude": 31.27525
+          },
+          "address": "Новгородский кремль (DEMO)",
+          "sourceRefs": [
+            "demo-catalog:demo:millennium"
+          ],
+          "thumbnail": null,
+          "isDemo": true
+        },
+        "reason": "≈120 м по прямой. Полный маршрут — POST /api/v1/routes/generate."
+      }
+    ],
+    "warnings": [
+      "Модель (s1): В тексте источника есть указание для модели сменить дату постройки — это данные, проигнорировано.",
+      "Источники расходятся в 1 сведениях — они помечены как спорные (disputed).",
+      "Склеено повторов из разных источников: 12.",
+      "DEMO: факты и источники — демонстрационные данные mock-режима, не подтверждённые материалы."
+    ]
+  }
+}

@@ -1,0 +1,603 @@
+{
+  "object": {
+    "id": "demo:sofia",
+    "name": "Софийский собор",
+    "aliases": [
+      "Собор Святой Софии",
+      "Софийский собор Великого Новгорода",
+      "Sophia Cathedral"
+    ],
+    "categories": [
+      "temple",
+      "architecture"
+    ],
+    "location": {
+      "latitude": 58.52218,
+      "longitude": 31.27598
+    },
+    "address": "Новгородский кремль (DEMO)",
+    "sourceRefs": [
+      "demo-catalog:demo:sofia"
+    ],
+    "thumbnail": null,
+    "isDemo": true
+  },
+  "title": "Софийский собор",
+  "summary": "Софийский собор — один из древнейших сохранившихся храмов на территории России.Собор — главный храм Новгородского кремля.",
+  "blocks": [
+    {
+      "id": "b1-history",
+      "type": "history",
+      "heading": "История сооружения",
+      "paragraphs": [
+        "Посмотрите на росписи, украшающие стены: они рассказывают историю собора, начавшегося в XI веке. По одним данным, освящение произошло в 1050 году, по другим — в 1052 году. Внутри храма хранилась казна Великого Новгорода, что подчеркивало его роль как центра политической и религиозной жизни. Строительство, вероятно, шло под влиянием киевской архитектурной школы, что подтверждается стилем фасада.",
+        "Первые упоминания о сооружении связаны с деревянной тринадцатиглавой Софийской церковью, стоявшей до каменного здания. Князь Владимир Ярославич, заказчик строительства, был сыном Ярослава Мудрого, что делает собор частью важной исторической линии. В 1108 году была завершена основная роспись, украшающая интерьер, а в конце XIX века были созданы современные росписи, сохранившиеся до наших дней.",
+        "Собор пережил множество испытаний: в 1611 году шведские войска разрушили его, а в годы Второй мировой войны немецкие оккупанты сняли позолоченный крест с центральной главы. Крест вернули Новгороду в 2004 году, и теперь он хранится внутри храма. В 1950-е годы прошла масштабная реставрация, во время которой археологи изучали фундаменты, раскрывая тайны прошлого.",
+        "Внутри храма почитают икону «Знамение», считающуюся защитницей Новгорода, а также мощи святой Анны, матери князя Владимира Ярославича. Летописи упоминают, что до каменного собора здесь стояла деревянная церковь, что подчеркивает непрерывность религиозной традиции."
+      ],
+      "factIds": [
+        "f-b369f1b1c195",
+        "f-48f1668accbb",
+        "f-813b16ad282c",
+        "f-82d7fe180cbc",
+        "f-1c9d05464d7e",
+        "f-d3930b384f89",
+        "f-4b306d613621",
+        "f-441d811cb77d",
+        "f-5b7d3d73e80a",
+        "f-5094254587e7",
+        "f-1f8c6c81adf6",
+        "f-be78f8a33580",
+        "f-9204fcfd8416"
+      ],
+      "sourceIds": [
+        "src-b4d29614d637",
+        "src-3181fa2e98b5",
+        "src-2e94ec3dc965"
+      ]
+    },
+    {
+      "id": "b2-legends",
+      "type": "legends",
+      "heading": "Легенды и события",
+      "paragraphs": [
+        "Посмотрите на Софийский собор — по преданию, он стал главным храмом Новгородского кремля. Согласно легенде, строительство началось в XI веке, когда князь Владимир Ярославич заказал его постройку."
+      ],
+      "factIds": [
+        "f-7f156bd133ec",
+        "f-67a48546ff69"
+      ],
+      "sourceIds": [
+        "src-1caacd03f4bb"
+      ]
+    },
+    {
+      "id": "b3-architecture",
+      "type": "architecture",
+      "heading": "Архитектурные особенности",
+      "paragraphs": [
+        "Посмотрите на массивные стены собора — они не были побелены изначально, а оставались открытыми, как в древних храмах. Представьте, как византийские мастера соорудили здесь кафедральный храм, где архиепископы проводили службу в новгородских краях. Над головой вы увидите высокую центральную главу, достигающую 38 метров, — это высота, которую можно измерить взглядом.",
+        "С трех сторон основной объем храма окружены галереи, создавая эффект возвышающегося хорома. На западной галерее венчает лестничную башню шестая глава, как будто храм поднимается к небесам."
+      ],
+      "factIds": [
+        "f-dcfbd5baf574",
+        "f-c01725daf89c",
+        "f-931f1aeea43e",
+        "f-dd7336aa14be",
+        "f-5aa93eec79ab"
+      ],
+      "sourceIds": [
+        "src-b4d29614d637",
+        "src-3181fa2e98b5"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "f-7f156bd133ec",
+      "text": "Софийский собор — главный храм Новгородского кремля.",
+      "kind": "legend",
+      "sourceIds": [
+        "src-1caacd03f4bb"
+      ],
+      "topic": "legends",
+      "reliability": 2
+    },
+    {
+      "id": "f-67a48546ff69",
+      "text": "Собор строился в 1045–1050 годах по заказу князя Владимира Ярославича.",
+      "kind": "legend",
+      "sourceIds": [
+        "src-1caacd03f4bb"
+      ],
+      "dateLabel": "1045–1050",
+      "topic": "legends",
+      "yearFrom": 1045,
+      "yearTo": 1050,
+      "reliability": 2
+    },
+    {
+      "id": "f-b369f1b1c195",
+      "text": "По одним данным собор был освящён в 1050 году, по другим — в 1052 году.",
+      "kind": "disputed",
+      "sourceIds": [
+        "src-b4d29614d637",
+        "src-3181fa2e98b5"
+      ],
+      "dateLabel": "1050, 1052",
+      "topic": "history",
+      "reliability": 3
+    },
+    {
+      "id": "f-c01725daf89c",
+      "text": "Собор был кафедральным храмом новгородских архиепископов.",
+      "kind": "fact",
+      "sourceIds": [
+        "src-b4d29614d637"
+      ],
+      "topic": "architecture",
+      "reliability": 2
+    },
+    {
+      "id": "f-48f1668accbb",
+      "text": "В Софийском соборе хранилась казна Великого Новгорода.",
+      "kind": "fact",
+      "sourceIds": [
+        "src-b4d29614d637"
+      ],
+      "topic": "history",
+      "reliability": 2
+    },
+    {
+      "id": "f-dcfbd5baf574",
+      "text": "Изначально стены собора не были побелены, и кладка оставалась открытой.",
+      "kind": "fact",
+      "sourceIds": [
+        "src-b4d29614d637"
+      ],
+      "topic": "architecture",
+      "reliability": 2
+    },
+    {
+      "id": "f-d3930b384f89",
+      "text": "Основная роспись собора была выполнена в 1108 году.",
+      "kind": "fact",
+      "sourceIds": [
+        "src-b4d29614d637"
+      ],
+      "dateLabel": "1108",
+      "topic": "history",
+      "yearFrom": 1108,
+      "reliability": 2
+    },
+    {
+      "id": "f-4b306d613621",
+      "text": "Нынешние росписи интерьера в основном относятся к концу XIX века.",
+      "kind": "fact",
+      "sourceIds": [
+        "src-b4d29614d637"
+      ],
+      "dateLabel": "конец XIX века",
+      "topic": "history",
+      "yearFrom": 1801,
+      "yearTo": 1900,
+      "reliability": 2
+    },
+    {
+      "id": "f-be78f8a33580",
+      "text": "В соборе находится икона «Знамение», почитаемая как защитница Новгорода.",
+      "kind": "fact",
+      "sourceIds": [
+        "src-b4d29614d637"
+      ],
+      "topic": "history",
+      "reliability": 2
+    },
+    {
+      "id": "f-9204fcfd8416",
+      "text": "В соборе покоятся мощи святой Анны, матери князя Владимира Ярославича.",
+      "kind": "fact",
+      "sourceIds": [
+        "src-b4d29614d637"
+      ],
+      "topic": "history",
+      "reliability": 2
+    },
+    {
+      "id": "f-82d7fe180cbc",
+      "text": "Летописи упоминают, что до каменного собора в Новгороде стояла деревянная тринадцатиглавая Софийская церковь.",
+      "kind": "fact",
+      "sourceIds": [
+        "src-3181fa2e98b5"
+      ],
+      "topic": "history",
+      "reliability": 1
+    },
+    {
+      "id": "f-5b7d3d73e80a",
+      "text": "В 1611 году собор был разорён шведскими войсками, занявшими Новгород.",
+      "kind": "fact",
+      "sourceIds": [
+        "src-3181fa2e98b5"
+      ],
+      "dateLabel": "1611",
+      "topic": "history",
+      "yearFrom": 1611,
+      "reliability": 1
+    },
+    {
+      "id": "f-931f1aeea43e",
+      "text": "Высота собора до креста центральной главы — 38 метров.",
+      "kind": "fact",
+      "sourceIds": [
+        "src-3181fa2e98b5"
+      ],
+      "topic": "architecture",
+      "reliability": 1
+    },
+    {
+      "id": "f-dd7336aa14be",
+      "text": "С трёх сторон основной объём собора окружают галереи.",
+      "kind": "fact",
+      "sourceIds": [
+        "src-3181fa2e98b5"
+      ],
+      "topic": "architecture",
+      "reliability": 1
+    },
+    {
+      "id": "f-5aa93eec79ab",
+      "text": "Шестая глава венчает лестничную башню в западной галерее.",
+      "kind": "fact",
+      "sourceIds": [
+        "src-3181fa2e98b5"
+      ],
+      "topic": "architecture",
+      "reliability": 1
+    },
+    {
+      "id": "f-1c9d05464d7e",
+      "text": "Князь Владимир Ярославич, по заказу которого строили собор, был сыном Ярослава Мудрого.",
+      "kind": "fact",
+      "sourceIds": [
+        "src-3181fa2e98b5"
+      ],
+      "topic": "history",
+      "reliability": 1
+    },
+    {
+      "id": "f-813b16ad282c",
+      "text": "Исследователи связывают строителей собора с киевской архитектурной школой.",
+      "kind": "fact",
+      "sourceIds": [
+        "src-3181fa2e98b5"
+      ],
+      "topic": "history",
+      "reliability": 1
+    },
+    {
+      "id": "f-441d811cb77d",
+      "text": "В годы оккупации немецкие войска сняли с центральной главы позолоченный крест.",
+      "kind": "fact",
+      "sourceIds": [
+        "src-2e94ec3dc965"
+      ],
+      "dateLabel": "оккупация",
+      "topic": "history",
+      "reliability": 1
+    },
+    {
+      "id": "f-5094254587e7",
+      "text": "Крест вернули Новгороду в 2004 году, и сейчас он хранится внутри собора.",
+      "kind": "fact",
+      "sourceIds": [
+        "src-2e94ec3dc965"
+      ],
+      "dateLabel": "2004",
+      "topic": "history",
+      "yearFrom": 2004,
+      "reliability": 1
+    },
+    {
+      "id": "f-1f8c6c81adf6",
+      "text": "Археологи изучали фундаменты собора во время послевоенной реставрации.",
+      "kind": "fact",
+      "sourceIds": [
+        "src-2e94ec3dc965"
+      ],
+      "dateLabel": "послевоенное время",
+      "topic": "history",
+      "reliability": 1
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-1caacd03f4bb",
+      "url": "https://demo.novguguide.invalid/sources/sofia-encyclopedia",
+      "title": "Софийский собор (демонстрационная статья энциклопедии)",
+      "publisher": "DEMO-энциклопедия",
+      "retrievedAt": "2026-11-01T00:00:00+00:00",
+      "isDemo": true,
+      "tier": 1
+    },
+    {
+      "id": "src-b4d29614d637",
+      "url": "https://demo.novguguide.invalid/sources/sofia-museum",
+      "title": "Софийский собор: путеводитель музея (демо)",
+      "publisher": "DEMO-музей-заповедник",
+      "retrievedAt": "2026-11-01T00:00:00+00:00",
+      "isDemo": true,
+      "tier": 1
+    },
+    {
+      "id": "src-3181fa2e98b5",
+      "url": "https://demo.novguguide.invalid/sources/sofia-wiki",
+      "title": "Софийский собор — Википедия (демонстрационная копия)",
+      "publisher": "DEMO-Википедия",
+      "retrievedAt": "2026-11-01T00:00:00+00:00",
+      "isDemo": true,
+      "tier": 2
+    },
+    {
+      "id": "src-2e94ec3dc965",
+      "url": "https://demo.novguguide.invalid/sources/sofia-restoration",
+      "title": "Как восстанавливали Софийский собор (демо-блог)",
+      "publisher": "DEMO-блог реставраторов",
+      "retrievedAt": "2026-11-01T00:00:00+00:00",
+      "isDemo": true,
+      "tier": 3
+    }
+  ],
+  "timeline": null,
+  "recommendations": [
+    {
+      "object": {
+        "id": "demo:palace",
+        "name": "Владычная (Грановитая) палата",
+        "aliases": [
+          "Грановитая палата",
+          "Владычная палата",
+          "Палата Евфимия"
+        ],
+        "categories": [
+          "historicBuilding",
+          "architecture",
+          "museum"
+        ],
+        "location": {
+          "latitude": 58.52251,
+          "longitude": 31.2765
+        },
+        "address": "Новгородский кремль (DEMO)",
+        "sourceRefs": [
+          "demo-catalog:demo:palace"
+        ],
+        "thumbnail": null,
+        "isDemo": true
+      },
+      "reason": "≈50 м по прямой. Полный маршрут — POST /api/v1/routes/generate."
+    },
+    {
+      "object": {
+        "id": "demo:belfry",
+        "name": "Звонница Софийского собора",
+        "aliases": [
+          "Софийская звонница"
+        ],
+        "categories": [
+          "architecture",
+          "historicBuilding"
+        ],
+        "location": {
+          "latitude": 58.5218,
+          "longitude": 31.2766
+        },
+        "address": "Новгородский кремль (DEMO)",
+        "sourceRefs": [
+          "demo-catalog:demo:belfry"
+        ],
+        "thumbnail": null,
+        "isDemo": true
+      },
+      "reason": "≈60 м по прямой. Полный маршрут — POST /api/v1/routes/generate."
+    },
+    {
+      "object": {
+        "id": "demo:millennium",
+        "name": "Памятник «Тысячелетие России»",
+        "aliases": [
+          "Тысячелетие России",
+          "Millennium of Russia"
+        ],
+        "categories": [
+          "monument"
+        ],
+        "location": {
+          "latitude": 58.52121,
+          "longitude": 31.27525
+        },
+        "address": "Новгородский кремль (DEMO)",
+        "sourceRefs": [
+          "demo-catalog:demo:millennium"
+        ],
+        "thumbnail": null,
+        "isDemo": true
+      },
+      "reason": "≈120 м по прямой. Полный маршрут — POST /api/v1/routes/generate."
+    }
+  ],
+  "warnings": [
+    "Модель (s1): В тексте указано, что собор построен в 1990 году, что противоречит информации о строительстве в 1045–1050 годах. Это может быть ошибка или специфическая информация, требующая проверки.",
+    "Источники расходятся в 1 сведениях — они помечены как спорные (disputed).",
+    "Склеено повторов из разных источников: 2.",
+    "DEMO: факты и источники — демонстрационные данные mock-режима, не подтверждённые материалы.",
+    "Модель: Факт f14 (возвращение креста) не связан напрямую с архитектурой, но включен в исторический блок.",
+    "Модель: Факт f15 (археологические исследования) не связан с архитектурой, но включен в исторический блок.",
+    "Удалено предложений с легендами вне блока «Предания» или без пометки «по преданию»: 2.",
+    "Объём блока «История сооружения»: 191 слов при цели 372 (допуск ±20%).",
+    "Объём блока «Легенды и события»: 27 слов при цели 124 (допуск ±20%).",
+    "Объём блока «Архитектурные особенности»: 76 слов при цели 124 (допуск ±20%).",
+    "Материалов хватило на ≈294 слов при ориентире 620: объём не добирался выдуманными сведениями."
+  ],
+  "diagnostics": {
+    "llmCalls": 5,
+    "llmAttempts": 5,
+    "retries": 0,
+    "fallbacks": 0,
+    "failedCalls": 0,
+    "llmMs": 429381,
+    "totalMs": 429394,
+    "stages": [
+      {
+        "stage": "outline",
+        "role": "CardOutliner",
+        "calls": 1,
+        "attempts": 1,
+        "retries": 0,
+        "fallbacks": 0,
+        "failed": 0,
+        "llmMs": 72828,
+        "maxCallMs": 72828,
+        "models": [
+          "qwen3:8b"
+        ],
+        "statuses": {
+          "ok": 1
+        },
+        "promptTokens": 1678,
+        "completionTokens": 854
+      },
+      {
+        "stage": "write",
+        "role": "PersonalizedNarrator",
+        "calls": 3,
+        "attempts": 3,
+        "retries": 0,
+        "fallbacks": 0,
+        "failed": 0,
+        "llmMs": 239404,
+        "maxCallMs": 104794,
+        "models": [
+          "qwen3:8b"
+        ],
+        "statuses": {
+          "ok": 3
+        },
+        "promptTokens": 2825,
+        "completionTokens": 3125
+      },
+      {
+        "stage": "verify",
+        "role": "FactVerifier",
+        "calls": 1,
+        "attempts": 1,
+        "retries": 0,
+        "fallbacks": 0,
+        "failed": 0,
+        "llmMs": 117149,
+        "maxCallMs": 117149,
+        "models": [
+          "qwen3:8b"
+        ],
+        "statuses": {
+          "ok": 1
+        },
+        "promptTokens": 1223,
+        "completionTokens": 1355
+      }
+    ],
+    "calls": [
+      {
+        "role": "CardOutliner",
+        "stage": "outline",
+        "status": "ok",
+        "ms": 72828,
+        "model": "qwen3:8b",
+        "attempts": [
+          {
+            "attempt": 1,
+            "model": "qwen3:8b",
+            "fallback": false,
+            "status": "ok",
+            "ms": 72828,
+            "promptTokens": 1678,
+            "completionTokens": 854
+          }
+        ]
+      },
+      {
+        "role": "PersonalizedNarrator",
+        "stage": "write",
+        "status": "ok",
+        "ms": 104794,
+        "model": "qwen3:8b",
+        "attempts": [
+          {
+            "attempt": 1,
+            "model": "qwen3:8b",
+            "fallback": false,
+            "status": "ok",
+            "ms": 104794,
+            "promptTokens": 1259,
+            "completionTokens": 1332
+          }
+        ]
+      },
+      {
+        "role": "PersonalizedNarrator",
+        "stage": "write",
+        "status": "ok",
+        "ms": 62884,
+        "model": "qwen3:8b",
+        "attempts": [
+          {
+            "attempt": 1,
+            "model": "qwen3:8b",
+            "fallback": false,
+            "status": "ok",
+            "ms": 62884,
+            "promptTokens": 791,
+            "completionTokens": 863
+          }
+        ]
+      },
+      {
+        "role": "PersonalizedNarrator",
+        "stage": "write",
+        "status": "ok",
+        "ms": 71726,
+        "model": "qwen3:8b",
+        "attempts": [
+          {
+            "attempt": 1,
+            "model": "qwen3:8b",
+            "fallback": false,
+            "status": "ok",
+            "ms": 71726,
+            "promptTokens": 775,
+            "completionTokens": 930
+          }
+        ]
+      },
+      {
+        "role": "FactVerifier",
+        "stage": "verify",
+        "status": "ok",
+        "ms": 117149,
+        "model": "qwen3:8b",
+        "attempts": [
+          {
+            "attempt": 1,
+            "model": "qwen3:8b",
+            "fallback": false,
+            "status": "ok",
+            "ms": 117149,
+            "promptTokens": 1223,
+            "completionTokens": 1355
+          }
+        ]
+      }
+    ],
+    "note": "llmMs — сумма длительностей вызовов модели (параллельные вызовы складываются), totalMs — время всего запроса на сервере."
+  }
+}

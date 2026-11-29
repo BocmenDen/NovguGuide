@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4ebe0">
+<title>Оттиск — история оставляет след</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Lora:wght@400;500&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{
+  --paper:#f4ebe0; --paper-2:#efe3d4; --card:#f8f1e8; --line:#dccbb8;
+  --ink:#3a2a20; --ink-2:#6b574a; --muted:#9a8574;
+  --accent:#b8643f; --accent-d:#9a4f2f; --accent-soft:#ecd3c2;
+  --r:16px; --shadow:0 2px 0 rgba(90,60,40,.05), 0 10px 24px -14px rgba(90,60,40,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{
+  font-family:"PT Sans",system-ui,sans-serif;color:var(--ink);background:#e9dfd2;
+}
+button,input{font:inherit;color:inherit;background:none;border:0}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+
+/* phone column: on desktop just centered, on mobile full width */
+.page{
+  max-width:440px;min-height:100vh;min-height:100dvh;margin:0 auto;padding:12px 18px calc(28px + env(safe-area-inset-bottom));
+  background:var(--paper);
+  background-image:radial-gradient(rgba(120,90,60,.07) 1px,transparent 1px),radial-gradient(rgba(120,90,60,.045) 1px,transparent 1px);
+  background-size:7px 7px,13px 13px;background-position:0 0,3px 5px;
+  display:flex;flex-direction:column;gap:18px;
+}
+
+/* ---------- header ---------- */
+.head{display:flex;align-items:center;justify-content:space-between;padding-top:4px}
+.logo{display:flex;flex-direction:column}
+.logo b{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:28px;letter-spacing:.14em;line-height:1;position:relative;padding:3px 7px}
+.logo b::before,.logo b::after{content:"";position:absolute;width:9px;height:9px;border:2px solid var(--ink)}
+.logo b::before{left:0;top:0;border-right:0;border-bottom:0}
+.logo b::after{right:0;bottom:0;border-left:0;border-top:0}
+.logo small{font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-2);margin-top:3px;padding-left:7px}
+.ava{width:42px;height:42px;border-radius:50%;border:1.6px solid var(--ink-2);display:grid;place-items:center;color:var(--ink-2);background:var(--card)}
+.ava svg{width:22px;height:22px}
+
+/* ---------- mascot ---------- */
+.hello{position:relative;height:150px;margin-top:2px}
+.ottis{position:absolute;left:14px;bottom:8px;width:112px;display:flex;align-items:flex-end}
+.ottis img{width:100%;height:auto;display:block;user-select:none;-webkit-user-drag:none}
+.ottis .shadow{position:absolute;left:8%;right:8%;bottom:2px;height:8px;border-radius:50%;background:rgba(58,42,32,.12)}
+.ott-img{position:relative;transform-origin:50% 100%;animation:stampIn .6s cubic-bezier(.3,1.6,.5,1) .15s both, bob 2.8s ease-in-out 1s infinite}
+@keyframes stampIn{0%{opacity:0;transform:translateY(-26px) scale(1.25)}60%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:none}25%{transform:translateY(-7px) rotate(-3deg)}50%{transform:none}75%{transform:translateY(-7px) rotate(3deg)}}
+.shadow{animation:sh 2.8s ease-in-out 1s infinite}
+@keyframes sh{25%,75%{transform:scaleX(.85);opacity:.5}}
+
+.bubble{
+  position:absolute;right:0;top:0;width:200px;min-height:104px;padding:18px 20px;
+  background:#fffaf3;border:1.6px solid var(--ink);border-radius:50% / 46%;
+  font-family:"Lora",serif;font-size:14.5px;line-height:1.35;text-align:center;display:grid;place-items:center;
+  animation:pop .45s cubic-bezier(.3,1.5,.5,1) .9s both;transform-origin:10% 90%;
+}
+.bubble::after{content:"";position:absolute;left:14px;bottom:8px;width:18px;height:18px;background:#fffaf3;border:1.6px solid var(--ink);border-top:0;border-right:0;transform:rotate(18deg) skewX(25deg)}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.bubble span{transition:opacity .3s}
+.caret{display:inline-block;width:1px;height:1em;background:var(--ink);vertical-align:-2px;margin-left:1px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* ---------- search field ---------- */
+.search{display:flex;align-items:center;gap:12px;height:58px;padding:0 18px;border:1.5px solid var(--line);border-radius:14px;background:var(--card)}
+.search:focus-within{border-color:var(--ink-2)}
+.search svg{width:23px;height:23px;color:var(--muted);flex-shrink:0}
+.search input{flex:1;min-width:0;outline:0;font-size:17px}
+.search input::placeholder{color:var(--muted)}
+.sugg{display:none;margin-top:-8px;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden;box-shadow:var(--shadow)}
+.sugg.on{display:block}
+.sugg a{display:block;width:100%;text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);font-size:15px}
+.sugg a:last-child{border-bottom:0}
+.sugg small{color:var(--muted);margin-left:6px}
+
+/* ---------- photo button ---------- */
+.photo{
+  display:flex;align-items:center;gap:18px;padding:28px 22px;border-radius:16px;
+  background:var(--accent);color:#fff8f1;box-shadow:0 3px 0 var(--accent-d), var(--shadow);
+  font-family:"Lora",serif;font-size:23px;transition:transform .1s
+}
+.photo:active{transform:translateY(2px);box-shadow:0 1px 0 var(--accent-d)}
+.photo svg{width:42px;height:42px;flex-shrink:0}
+.photo .ar{width:24px;height:24px;margin-left:auto}
+
+
+
+/* ---------- map ---------- */
+.mapcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.mapcard header{display:flex;align-items:flex-end;justify-content:space-between;padding:14px 16px 10px}
+.mapcard h2{font-family:"Lora",serif;font-weight:500;font-size:21px}
+.mapcard header p{font-size:13px;color:var(--ink-2);margin-top:2px}
+.loc{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1.4px solid var(--line);color:var(--accent);background:#fffaf3}
+.loc svg{width:18px;height:18px}
+a.mapcard{display:flex;flex-direction:column;flex:1}
+a.mapcard:active{transform:scale(.99)}
+#map{flex:1;min-height:250px;background:var(--paper-2);pointer-events:none}
+.leaflet-tile-pane{filter:sepia(.45) saturate(.75) hue-rotate(-8deg) brightness(1.02)}
+.leaflet-container{font-family:"PT Sans",sans-serif}
+.leaflet-control-attribution{font-size:9px;background:rgba(248,241,232,.8)!important}
+.leaflet-control-zoom{display:none}
+.mk{width:34px;height:42px;position:relative}
+.mk svg{width:100%;height:100%}
+.mk i{position:absolute;left:9px;top:7px;width:16px;height:16px;color:var(--ink)}
+.mk i svg{width:16px;height:16px}
+.me{width:18px;height:18px;border-radius:50%;background:var(--accent);border:3px solid #fff;box-shadow:0 0 0 0 rgba(184,100,63,.45);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 16px rgba(184,100,63,0)}100%{box-shadow:0 0 0 0 rgba(184,100,63,0)}}
+.leaflet-popup-content-wrapper{background:var(--card);border-radius:12px;color:var(--ink);box-shadow:var(--shadow)}
+.leaflet-popup-tip{background:var(--card)}
+.leaflet-popup-content{margin:10px 14px;font-size:13px}
+.leaflet-popup-content b{font-family:"Lora",serif;font-weight:500;font-size:15px;display:block;margin-bottom:2px}
+
+.near{list-style:none}
+.near li{display:flex;align-items:center;gap:12px;padding:11px 16px;border-top:1px solid var(--line);cursor:pointer}
+.near li:active{background:var(--paper-2)}
+.near .ic{width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent-d);display:grid;place-items:center;flex-shrink:0}
+.near .ic svg{width:18px;height:18px}
+.near b{font-family:"Lora",serif;font-weight:500;font-size:15px;display:block}
+.near small{color:var(--ink-2);font-size:12.5px}
+.near .d{margin-left:auto;font-size:13px;color:var(--ink-2);white-space:nowrap}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></g></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></g></symbol>
+    <symbol id="i-cam" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><circle cx="12" cy="12" r="4"/></g></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="5" cy="18" r="2"/><path d="M7 18c4 0 3-6 7-6s3-4 4-5" stroke-dasharray="2 2.5"/><path d="M18 2.5a3 3 0 0 1 3 3c0 2.2-3 5-3 5s-3-2.8-3-5a3 3 0 0 1 3-3z"/></g></symbol>
+    <symbol id="i-loc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></g></symbol>
+    <symbol id="i-church" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 2v3M10.5 3.5h3M8.5 10c0-3 1.5-4.5 3.5-5 2 .5 3.5 2 3.5 5zM8 10h8v4H8zM5 21v-7h14v7zM10.5 21v-3a1.5 1.5 0 0 1 3 0v3"/></g></symbol>
+    <symbol id="i-fort" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 21V11h2V9h2v2h2V7l3-3 3 3v4h2V9h2v2h2v10zM10.5 21v-4a1.5 1.5 0 0 1 3 0v4"/></g></symbol>
+    <symbol id="i-museum" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 9l9-5 9 5zM5 9v9M9.5 9v9M14.5 9v9M19 9v9M3 20h18"/></g></symbol>
+    <symbol id="i-cards" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="5" width="11" height="15" rx="1.5" transform="rotate(-10 9 12)"/><rect x="9" y="4" width="11" height="15" rx="1.5" transform="rotate(8 15 11)"/></g></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5c-3-.5-6 0-8 1.5zm0 0v14.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="page">
+
+  <!-- 1. header -->
+  <header class="head">
+    <a class="logo" href="#"><b>ОТТИСК</b><small>история оставляет след</small></a>
+    <a class="ava" href="#profile" aria-label="Профиль"><svg><use href="#i-user"/></svg></a>
+  </header>
+
+  <!-- 2. animated Ottis + phrase -->
+  <section class="hello">
+    <div class="ottis" aria-hidden="true">
+      <span class="shadow"></span>
+      <img class="ott-img" src="assets/ottis.png" alt="Оттис">
+    </div>
+    <div class="bubble"><p><span id="phrase"></span><i class="caret"></i></p></div>
+  </section>
+
+  <!-- 3. search by name -->
+  <label class="search">
+    <svg><use href="#i-search"/></svg>
+    <input id="q" type="search" placeholder="Название объекта" autocomplete="off">
+  </label>
+  <div class="sugg" id="sugg"></div>
+
+  <!-- 4. search by photo -->
+  <a class="photo" href="#scan">
+    <svg><use href="#i-cam"/></svg>
+    Поиск по фото
+    <svg class="ar"><use href="#i-arrow"/></svg>
+  </a>
+
+  <!-- 7. real map -->
+  <a class="mapcard" href="map.html">
+    <header>
+      <div><h2>Рядом с тобой</h2><p id="locText">Определяю местоположение…</p></div>
+      <span class="loc" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+    </header>
+    <div id="map"></div>
+  </a>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="places.js"></script>
+<script>
+/* ---------- phrases (typewriter) ---------- */
+const phrases=[
+  "Привет! Я Оттис. Помогу узнать историю места вокруг тебя.",
+  "Сфотографируй здание — я расскажу, кто его построил.",
+  "Рядом есть кое-что интересное. Загляни на карту!"
+];
+const ph=document.getElementById('phrase');
+let pi=0;
+async function typeLoop(){
+  await wait(1100);
+  while(true){
+    const t=phrases[pi];
+    for(let i=1;i<=t.length;i++){ph.textContent=t.slice(0,i);await wait(32)}
+    await wait(4200);
+    for(let i=t.length;i>=0;i-=3){ph.textContent=t.slice(0,i);await wait(12)}
+    pi=(pi+1)%phrases.length;await wait(250);
+  }
+}
+function wait(ms){return new Promise(r=>setTimeout(r,ms))}
+typeLoop();
+
+/* ---------- map preview (статичная, клик ведёт на map.html) ---------- */
+const ott=createOttiskMap('map',{interactive:false,onLocate:real=>{
+  document.getElementById('locText').textContent=real?'Достопримечательности вокруг тебя':'Центр Великого Новгорода';
+}});
+
+/* ---------- search by name ---------- */
+const q=document.getElementById('q'),sugg=document.getElementById('sugg');
+q.addEventListener('input',()=>{
+  const v=q.value.trim().toLowerCase();
+  const res=v?ott.places.filter(p=>p.n.toLowerCase().includes(v)).slice(0,5):[];
+  sugg.innerHTML=res.map(p=>`<a href="map.html?p=${PLACES.findIndex(x=>x.n===p.n)}">${p.n}${p.d!=null?`<small>${fmtDist(p.d)}</small>`:''}</a>`).join('')||(v?'<a>Ничего не нашлось</a>':'');
+  sugg.classList.toggle('on',!!v);
+});
+</script>
+</body>
+</html>

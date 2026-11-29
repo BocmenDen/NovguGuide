@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Рендер карточки API</title>
+<style>
+:root{--bg:#f4f1ea;--card:#fffdf8;--ink:#22201c;--muted:#6f6a60;--line:#e2dccf;--accent:#8a3b26;--accent-soft:#f3e3da;--gold:#a67c2e;--blue:#2f5d8a;--chip:#efe9dd;--warn:#9a5b00}
+@media (prefers-color-scheme:dark){:root{--bg:#141311;--card:#1d1b18;--ink:#ebe6dc;--muted:#a39d91;--line:#35312b;--accent:#e08b6c;--accent-soft:#3a2720;--gold:#d8b36a;--blue:#8db8e6;--chip:#2a2722;--warn:#e0b35c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Georgia,"Times New Roman",serif}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 60px}
+.ui,.bar,.meta,.src,.foot{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;font-size:13px}
+.bar button,.bar label{font:600 13px/1 system-ui,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px;border-radius:999px;cursor:pointer}
+.bar button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.bar input[type=file]{display:none}
+details.req{font:12.5px/1.45 system-ui,sans-serif;color:var(--muted);margin:0 0 12px}
+details.req pre{white-space:pre-wrap;background:var(--chip);border-radius:8px;padding:8px;margin:6px 0 0;font-size:12px}
+textarea{width:100%;min-height:90px;font:12px ui-monospace,Consolas,monospace;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:8px;margin-top:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.hero{position:relative;aspect-ratio:16/9;background:#444 center/cover no-repeat}
+.hero .cap{position:absolute;left:0;right:0;bottom:0;padding:24px 16px 10px;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;font:12px system-ui,sans-serif}
+.hero .cap a{color:#fff}
+.body{padding:18px 20px 22px}
+h1{font-size:28px;line-height:1.2;margin:0 0 4px}
+.summary{color:var(--muted);font-size:15px;margin:6px 0 0}
+.hook{font-size:20px;line-height:1.45;margin:18px 0 6px;padding-left:14px;border-left:4px solid var(--accent)}
+.blk{margin:22px 0 0}
+.blk h2{font:700 13px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.blk p{margin:0 0 10px}
+.src{font-size:11.5px;color:var(--muted)}
+.src a{color:var(--blue);text-decoration:none;margin-right:6px}
+.legend{background:var(--accent-soft);border-radius:12px;padding:14px 16px;font-style:italic}
+.legend h2,.legend .src{font-style:normal}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;list-style:none;padding:0;margin:0 0 6px}
+.facts li{background:var(--chip);border-radius:10px;padding:10px 12px;font-size:14.5px;line-height:1.45}
+.look{list-style:none;padding:0;margin:0 0 6px}
+.look li{padding:8px 0 8px 30px;position:relative;border-top:1px dashed var(--line);font-size:15px}
+.look li:first-child{border-top:0}
+.look li::before{content:"👁";position:absolute;left:2px;top:7px}
+.question{background:var(--chip);border-radius:12px;padding:14px 16px;font-size:17px;margin-bottom:6px}
+.question::before{content:"? ";font:700 22px system-ui,sans-serif;color:var(--accent)}
+.tl{position:relative;padding-left:22px}
+.tl::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.ev{position:relative;margin:0 0 14px}
+.ev::before{content:"";position:absolute;left:-21px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--card)}
+.ev .d{font:700 13px system-ui,sans-serif;color:var(--accent)}
+.ev.ph::before{background:var(--gold)}.ev.ph .d{color:var(--gold)}
+figure{margin:6px 0 0;max-width:440px}
+figure img{width:100%;border-radius:10px;display:block;background:var(--chip);aspect-ratio:4/3;object-fit:cover}
+figcaption{font:12px/1.45 system-ui,sans-serif;color:var(--muted);margin-top:4px}
+figcaption a{color:var(--muted)}
+.badge{display:inline-block;font:600 11px system-ui,sans-serif;padding:2px 7px;border-radius:999px;background:var(--gold);color:#fff;margin-left:6px;vertical-align:1px}
+.warn{font:13px system-ui,sans-serif;color:var(--warn);background:var(--chip);border-radius:8px;padding:8px 10px;margin-top:14px}
+.sources{font:13px/1.5 system-ui,sans-serif;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+.sources ol{margin:4px 0 0;padding-left:22px}.sources a{color:var(--blue)}
+.foot{font-size:12px;color:var(--muted);margin-top:10px}
+.err{font:14px system-ui,sans-serif;color:var(--warn);padding:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;font:600 12px system-ui,sans-serif}
+.chips span{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:3px 10px}
+.chips span.cov{background:var(--chip);color:var(--muted);font-weight:500}
+.blk.focus{border-left:4px solid var(--accent);padding-left:14px;margin-left:-18px}
+.blk.focus h2{font-size:15px}
+.blk.focus h2::after{content:"в фокусе";font:600 10.5px system-ui,sans-serif;letter-spacing:.03em;text-transform:none;background:var(--accent);color:#fff;border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:2px}
+.blk.topic h2{color:var(--muted)}
+.blk.topic p{font-size:15px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:4px 0 8px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.45}
+.legend .it{font-style:normal}
+.it b{display:block;font:700 15px Georgia,serif;margin-bottom:2px}
+.it .m{font:12px system-ui,sans-serif;color:var(--muted);margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar" id="bar"><label>Открыть JSON ответа<input type="file" id="file" accept=".json,application/json"></label></div>
+  <details class="req" id="reqBox"><summary>Запрос и вставка своего ответа</summary><pre id="req"></pre>
+    <textarea id="paste" placeholder="Вставьте сюда JSON ответа POST /api/v1/objects/card/fast — карточка перерисуется"></textarea></details>
+  <article class="card" id="card"><div class="err">Загрузка примеров…</div></article>
+  <p class="foot">Страница ничего не сочиняет: всё, что на ней, — поля ответа API (<code>card</code>). Блоки рисуются по <code>id</code>/<code>type</code>, хронология — из <code>card.timeline</code>, снимки — из <code>card.gallery</code>. Неизвестный блок рисуется как обычный текст.</p>
+</div>
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const dirTo = {n:"на север",ne:"на северо-восток",e:"на восток",se:"на юго-восток",s:"на юг",sw:"на юго-запад",w:"на запад",nw:"на северо-запад"};
+
+function srcLinks(ids, card){
+  const list = (ids || []).map(id => { const i = card.sources.findIndex(s => s.id === id); return i < 0 ? "" : `<a href="#src-${esc(id)}" title="${esc(card.sources[i].publisher)}">[${i + 1}]</a>`; }).join("");
+  return list ? `<div class="src">Источники: ${list}</div>` : "";
+}
+
+/* Элементы фокус-блока (card.blocks[].items): название, где, дата, текст. */
+function itemsHtml(items){
+  if (!items?.length) return "";
+  return `<div class="items">${items.map(i => `<div class="it">${i.title ? `<b>${esc(i.title)}</b>` : ""}${i.where || i.date ? `<div class="m">${[i.where, i.date].filter(Boolean).map(esc).join(" · ")}</div>` : ""}${esc(i.text)}</div>`).join("")}</div>`;
+}
+
+/* Вид блока определяется только полями ответа: id, type и role (focus — акцент, topic — остальные темы). */
+function blockHtml(b, card){
+  const id = b.id || "", type = b.type || "", ps = b.paragraphs || [], head = b.heading ? `<h2>${esc(b.heading)}</h2>` : "";
+  const src = srcLinks(b.sourceIds, card), role = b.role && b.role !== "main" && b.role !== "support" ? " " + b.role : "", its = itemsHtml(b.items);
+  if (id === "hook") return `<div class="hook">${ps.map(esc).join(" ")}</div>`;
+  if (type === "legends" || id === "legends") return `<section class="blk legend${role}">${head}${ps.map(p => `<p>${esc(p)}</p>`).join("")}${its}${src}</section>`;
+  if (type === "facts" || id === "facts") return `<section class="blk">${head}<ul class="facts">${ps.map(p => `<li>${esc(p)}</li>`).join("")}</ul>${src}</section>`;
+  if (id === "look") return `<section class="blk">${head}<ul class="look">${ps.map(p => `<li>${esc(p)}</li>`).join("")}</ul>${src}</section>`;
+  if (id === "question") return `<section class="blk">${head}<div class="question">${ps.map(esc).join(" ")}</div>${src}</section>`;
+  return `<section class="blk${role}">${head}${ps.map(p => `<p>${esc(p)}</p>`).join("")}${its}${src}</section>`;
+}
+
+function photoHtml(g){
+  const meta = [g.attribution ? (g.pageUrl ? `<a href="${esc(g.pageUrl)}" target="_blank" rel="noopener">${esc(g.attribution)}</a>` : esc(g.attribution)) : "",
+                g.shotDirection && dirTo[g.shotDirection] ? `камера смотрит ${dirTo[g.shotDirection]}` : "", g.license ? esc(g.license) : ""].filter(Boolean).join(" · ");
+  return `<figure><img loading="lazy" src="${esc(g.url)}" alt="${esc(g.caption)}"><figcaption>${esc(g.caption)}${g.standHint ? `<br>${esc(g.standHint)}` : ""}${meta ? `<br>${meta}` : ""}</figcaption></figure>`;
+}
+
+function timelineHtml(card){
+  const events = (card.timeline?.events || []).map(e => ({y: e.yearFrom ?? e.yearTo, html:
+    `<div class="ev"><div class="d">${esc(e.dateLabel)}</div>${esc(e.title)}${e.description ? ` — ${esc(e.description)}` : ""}${e.image?.url ? photoHtml(e.image) : ""}</div>`}));
+  const gallery = (card.gallery || []).filter(g => g.status === "available" && g.url).map(g => ({y: g.yearFrom ?? g.yearTo, html:
+    `<div class="ev ph"><div class="d">${esc(g.yearFrom === g.yearTo || !g.yearTo ? g.yearFrom ?? "" : `${g.yearFrom}–${g.yearTo}`)}<span class="badge">${g.kind === "archival" ? "так выглядел" : esc(g.kind)}</span></div>${photoHtml(g)}</div>`}));
+  if (!events.length && !gallery.length) return "";
+  const all = [...events, ...gallery].sort((a, b) => (a.y ?? 1e9) - (b.y ?? 1e9));
+  return `<section class="blk"><h2>${events.length ? "Хронология" : "Как выглядел"}${events.length && gallery.length ? " и как выглядел" : ""}</h2><div class="tl">${all.map(x => x.html).join("")}</div></section>`;
+}
+
+function render(resp){
+  const card = resp?.card;
+  if (!card || !Array.isArray(card.blocks)) { document.getElementById("card").innerHTML = `<div class="err">В JSON нет поля card с blocks — это не ответ /objects/card/fast.</div>`; return; }
+  card.sources ||= [];
+  const hero = (card.gallery || []).find(g => g.status === "available" && g.url) || (card.object?.thumbnail ? {url: card.object.thumbnail, caption: card.title} : null);
+  let h = hero ? `<div class="hero" style="background-image:url('${esc(hero.url)}')"><div class="cap">${esc(hero.caption)}${hero.pageUrl ? ` · <a href="${esc(hero.pageUrl)}" target="_blank" rel="noopener">${esc(hero.attribution || "источник")}</a>` : ""}</div></div>` : "";
+  h += `<div class="body"><h1>${esc(card.title || card.object?.name)}</h1>${card.summary ? `<p class="summary">${esc(card.summary.replace(/́/g, ""))}</p>` : ""}`;
+  const names = {history:"История и люди", architecture:"Архитектура", icons:"Иконы и фрески", legends:"Предания", views:"Что посмотреть"};
+  if (card.focus?.topics?.length) h += `<div class="chips">${card.focus.topics.map(t => `<span>Фокус: ${esc(names[t] || t)}</span>`).join("")}</div>`;
+  h += card.blocks.map(b => blockHtml(b, card)).join("");
+  h += timelineHtml(card);
+  for (const w of card.warnings || []) h += `<div class="warn">${esc(w)}</div>`;
+  if (card.sources.length) h += `<div class="sources"><b>Источники</b><ol>${card.sources.map(s => `<li id="src-${esc(s.id)}"><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a> — ${esc(s.publisher)}</li>`).join("")}</ol></div>`;
+  const f = resp.fast;
+  if (f) h += `<div class="foot">Ответ: ${esc(f.model || "")}${f.timings?.done ? ` · ${f.timings.done} с` : ""}${f.removed ? ` · вырезано проверкой: ${f.removed.length}` : ""}${f.fromCache ? " · из кэша" : ""}</div>`;
+  document.getElementById("card").innerHTML = h + "</div>";
+}
+
+/* Примеры ответов: api-examples/index.json (нужен локальный сервер), иначе — открыть файл или вставить JSON. */
+const bar = document.getElementById("bar");
+async function loadExamples(){
+  try {
+    const idx = await (await fetch("api-examples/index.json")).json();
+    for (const ex of idx) {
+      const b = document.createElement("button"); b.textContent = ex.label; b.dataset.file = ex.file;
+      b.onclick = async () => {
+        bar.querySelectorAll("button").forEach(x => x.setAttribute("aria-selected", x === b));
+        document.getElementById("req").textContent = "POST /api/v1/objects/card/fast\n" + JSON.stringify(ex.request, null, 1);
+        render(await (await fetch("api-examples/" + ex.file)).json());
+        try { localStorage.setItem("render-ex", ex.file); } catch (e) {}
+      };
+      bar.insertBefore(b, bar.lastElementChild);
+    }
+    let start = idx[1]?.file; try { start = localStorage.getItem("render-ex") || start; } catch (e) {}
+    (bar.querySelector(`button[data-file="${start}"]`) || bar.querySelector("button"))?.click();
+  } catch (e) {
+    document.getElementById("card").innerHTML = `<div class="err">Примеры не загрузились (страница открыта как файл). Откройте JSON ответа кнопкой выше или вставьте его в поле «Запрос и вставка».</div>`;
+  }
+}
+document.getElementById("file").onchange = async e => { const f = e.target.files[0]; if (f) { bar.querySelectorAll("button").forEach(x => x.setAttribute("aria-selected", false)); render(JSON.parse(await f.text())); } };
+document.getElementById("paste").oninput = e => { try { render(JSON.parse(e.target.value)); } catch (err) {} };
+loadExamples();
+</script>
+</body>
+</html>

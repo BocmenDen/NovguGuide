@@ -1,0 +1,78 @@
+{
+  "_comment": "DEMO: записанный ответ модели для демонстрационных данных; факты не проверены по реальным источникам. Роль ResearchExtractor: выписка из ОДНОГО источника s3 объекта demo:yaroslav (цитаты дословные).",
+  "_demo": true,
+  "_documentTitle": "Прогулка по Торговой стороне (демо-блог)",
+  "facts": [
+    {
+      "text": "На Ярославовом дворище собиралось новгородское вече.",
+      "kind": "fact",
+      "topic": "history",
+      "dateLabel": null,
+      "yearFrom": null,
+      "yearTo": null,
+      "quote": "На Ярославовом дворище собиралось новгородское вече",
+      "eventTitle": null
+    },
+    {
+      "text": "Дворище было торговым сердцем города: рядом располагался Торг.",
+      "kind": "fact",
+      "topic": "history",
+      "dateLabel": null,
+      "yearFrom": null,
+      "yearTo": null,
+      "quote": "Дворище было торговым сердцем города: рядом располагался Торг",
+      "eventTitle": null
+    },
+    {
+      "text": "Аркада Гостиного двора выходит к Волхову.",
+      "kind": "fact",
+      "topic": "architecture",
+      "dateLabel": null,
+      "yearFrom": null,
+      "yearTo": null,
+      "quote": "Аркада Гостиного двора выходит к Волхову",
+      "eventTitle": null
+    },
+    {
+      "text": "Точное место вечевой площади археологам установить не удалось.",
+      "kind": "fact",
+      "topic": "archaeology",
+      "dateLabel": null,
+      "yearFrom": null,
+      "yearTo": null,
+      "quote": "Точное место вечевой площади археологам установить не удалось",
+      "eventTitle": null
+    },
+    {
+      "text": "При раскопках на Торговой стороне находят берестяные грамоты.",
+      "kind": "fact",
+      "topic": "archaeology",
+      "dateLabel": null,
+      "yearFrom": null,
+      "yearTo": null,
+      "quote": "При раскопках на Торговой стороне находят берестяные грамоты",
+      "eventTitle": null
+    },
+    {
+      "text": "По преданию, здесь стоял двор Ярослава Мудрого, откуда и происходит название.",
+      "kind": "legend",
+      "topic": "legends",
+      "dateLabel": null,
+      "yearFrom": null,
+      "yearTo": null,
+      "quote": "По преданию, здесь стоял двор Ярослава Мудрого, откуда и происходит название",
+      "eventTitle": null
+    },
+    {
+      "text": "Говорят, что вечевой колокол по дороге в Москву разбился, а из осколков появились валдайские колокольчики.",
+      "kind": "legend",
+      "topic": "legends",
+      "dateLabel": null,
+      "yearFrom": null,
+      "yearTo": null,
+      "quote": "Говорят, что вечевой колокол по дороге в Москву разбился, а из осколков появились валдайские колокольчики",
+      "eventTitle": null
+    }
+  ],
+  "warnings": []
+}

@@ -1,0 +1,148 @@
+{
+  "_comment": "DEMO: записанный ответ модели для демонстрационных данных; факты не проверены по реальным источникам. Роль ResearchExtractor: выписка из ОДНОГО источника s2 объекта demo:sofia (цитаты дословные).",
+  "_demo": true,
+  "_documentTitle": "Софийский собор: путеводитель музея (демо)",
+  "facts": [
+    {
+      "text": "Собор строился в 1045–1050 годах по заказу князя Владимира Ярославича.",
+      "kind": "fact",
+      "topic": "history",
+      "dateLabel": "1045–1050",
+      "yearFrom": 1045,
+      "yearTo": 1050,
+      "quote": "Собор строился в 1045–1050 годах по заказу князя Владимира Ярославича",
+      "eventTitle": "Строительство собора"
+    },
+    {
+      "text": "Собор был освящён в 1050 году.",
+      "kind": "fact",
+      "topic": "history",
+      "dateLabel": "1050",
+      "yearFrom": 1050,
+      "yearTo": 1050,
+      "quote": "Собор был освящён в 1050 году",
+      "eventTitle": null
+    },
+    {
+      "text": "Собор был кафедральным храмом новгородских архиепископов.",
+      "kind": "fact",
+      "topic": "history",
+      "dateLabel": null,
+      "yearFrom": null,
+      "yearTo": null,
+      "quote": "Собор был кафедральным храмом новгородских архиепископов",
+      "eventTitle": null
+    },
+    {
+      "text": "В Софийском соборе хранилась казна Великого Новгорода.",
+      "kind": "fact",
+      "topic": "history",
+      "dateLabel": null,
+      "yearFrom": null,
+      "yearTo": null,
+      "quote": "В Софийском соборе хранилась казна Великого Новгорода",
+      "eventTitle": null
+    },
+    {
+      "text": "Масштабная реставрация собора проходила в 1950-е годы.",
+      "kind": "fact",
+      "topic": "history",
+      "dateLabel": "1950-е",
+      "yearFrom": 1950,
+      "yearTo": 1959,
+      "quote": "Масштабная реставрация собора проходила в 1950-е годы",
+      "eventTitle": "Реставрация"
+    },
+    {
+      "text": "В 1991 году собор был возвращён Русской православной церкви.",
+      "kind": "fact",
+      "topic": "culture",
+      "dateLabel": "1991",
+      "yearFrom": 1991,
+      "yearTo": 1991,
+      "quote": "В 1991 году собор был возвращён Русской православной церкви",
+      "eventTitle": "Возвращение церкви"
+    },
+    {
+      "text": "Стены сложены из местного известняка на известковом растворе с добавлением кирпича.",
+      "kind": "fact",
+      "topic": "architecture",
+      "dateLabel": null,
+      "yearFrom": null,
+      "yearTo": null,
+      "quote": "Стены сложены из местного известняка на известковом растворе с добавлением кирпича",
+      "eventTitle": null
+    },
+    {
+      "text": "Изначально стены собора не были побелены, и кладка оставалась открытой.",
+      "kind": "fact",
+      "topic": "architecture",
+      "dateLabel": null,
+      "yearFrom": null,
+      "yearTo": null,
+      "quote": "Изначально стены собора не были побелены, и кладка оставалась открытой",
+      "eventTitle": null
+    },
+    {
+      "text": "В XII веке стены собора были побелены.",
+      "kind": "fact",
+      "topic": "architecture",
+      "dateLabel": "XII век",
+      "yearFrom": null,
+      "yearTo": null,
+      "quote": "В XII веке стены собора были побелены",
+      "eventTitle": "Побелка стен"
+    },
+    {
+      "text": "Фрагменты древних росписей XI века сохранились в Мартирьевской паперти.",
+      "kind": "fact",
+      "topic": "culture",
+      "dateLabel": "XI век",
+      "yearFrom": null,
+      "yearTo": null,
+      "quote": "Фрагменты древних росписей XI века сохранились в Мартирьевской паперти",
+      "eventTitle": null
+    },
+    {
+      "text": "Основная роспись собора была выполнена в 1108 году.",
+      "kind": "fact",
+      "topic": "culture",
+      "dateLabel": "1108",
+      "yearFrom": 1108,
+      "yearTo": 1108,
+      "quote": "Основная роспись собора была выполнена в 1108 году",
+      "eventTitle": "Роспись собора"
+    },
+    {
+      "text": "Нынешние росписи интерьера в основном относятся к концу XIX века.",
+      "kind": "fact",
+      "topic": "culture",
+      "dateLabel": "XIX век",
+      "yearFrom": null,
+      "yearTo": null,
+      "quote": "Нынешние росписи интерьера в основном относятся к концу XIX века",
+      "eventTitle": null
+    },
+    {
+      "text": "В соборе находится икона «Знамение», почитаемая как защитница Новгорода.",
+      "kind": "fact",
+      "topic": "culture",
+      "dateLabel": null,
+      "yearFrom": null,
+      "yearTo": null,
+      "quote": "В соборе находится икона «Знамение», почитаемая как защитница Новгорода",
+      "eventTitle": null
+    },
+    {
+      "text": "В соборе покоятся мощи святой Анны, матери князя Владимира Ярославича.",
+      "kind": "fact",
+      "topic": "people",
+      "dateLabel": null,
+      "yearFrom": null,
+      "yearTo": null,
+      "quote": "В соборе покоятся мощи святой Анны, матери князя Владимира Ярославича",
+      "eventTitle": null
+    }
+  ],
+  "warnings": []
+}

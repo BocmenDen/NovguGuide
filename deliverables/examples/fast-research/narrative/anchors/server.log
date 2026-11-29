@@ -1,0 +1,14 @@
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://127.0.0.1:5094
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Acceptance
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: D:\GitHub\NovguGuide\src\NovguGuide.Server\bin\Test2\net10.0
+info: NovguGuide.Guide.Services.Fast.FastCardService[0]
+      fast-card: 9 блоков, вырезано 2, 7.39 с, Tavily 0 кр.
+info: NovguGuide.Guide.Services.Fast.FastCardService[0]
+      fast-card: 10 блоков, вырезано 2, 5.95 с, Tavily 0 кр.
+info: NovguGuide.Guide.Services.Fast.FastCardService[0]
+      fast-card: 9 блоков, вырезано 1, 5.78 с, Tavily 0 кр.

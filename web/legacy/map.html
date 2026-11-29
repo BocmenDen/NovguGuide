@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4ebe0">
+<title>Карта — Оттиск</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--paper:#f4ebe0;--paper-2:#efe3d4;--card:#f8f1e8;--line:#dccbb8;--ink:#3a2a20;--ink-2:#6b574a;--muted:#9a8574;
+  --accent:#b8643f;--accent-d:#9a4f2f;--accent-soft:#ecd3c2;
+  --shadow:0 2px 0 rgba(90,60,40,.05),0 10px 24px -14px rgba(90,60,40,.45)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:"PT Sans",system-ui,sans-serif;color:var(--ink);background:#e9dfd2}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+.page{
+  position:relative;max-width:440px;height:100vh;height:100dvh;margin:0 auto;display:flex;flex-direction:column;overflow:hidden;
+  background:var(--paper);
+  background-image:radial-gradient(rgba(120,90,60,.07) 1px,transparent 1px),radial-gradient(rgba(120,90,60,.045) 1px,transparent 1px);
+  background-size:7px 7px,13px 13px;background-position:0 0,3px 5px;
+}
+
+/* ---------- top bar ---------- */
+.bar{display:flex;align-items:center;padding:12px 10px 10px;flex-shrink:0}
+.bar h1{flex:1;text-align:center;font-family:"Lora",serif;font-weight:500;font-size:22px}
+.ib{width:44px;height:44px;display:grid;place-items:center;color:var(--ink);border-radius:50%}
+.ib:active{background:var(--paper-2)}
+.ib svg{width:26px;height:26px}
+
+/* ---------- map ---------- */
+.mapwrap{position:relative;flex:1;min-height:0}
+#map{position:absolute;inset:0;background:var(--paper-2)}
+.leaflet-tile-pane{filter:sepia(.5) saturate(.6) hue-rotate(-8deg) brightness(1.03) contrast(.95);transition:filter .3s}
+.plain .leaflet-tile-pane{filter:none}
+.leaflet-container{font-family:"PT Sans",sans-serif;background:var(--paper-2)}
+.leaflet-control-attribution{font-size:9px;background:rgba(248,241,232,.8)!important}
+.mk{width:42px;height:52px;position:relative;transition:transform .15s;transform-origin:50% 100%}
+.mk svg{width:100%;height:100%}
+.mk i{position:absolute;left:11px;top:9px;width:20px;height:20px;color:var(--ink)}
+.mk i svg{width:20px;height:20px}
+.mk.sel{transform:scale(1.18)}
+.mk.sel>svg path{fill:var(--accent-soft)}
+.me{width:52px;height:52px;margin:-17px 0 0 -17px;border-radius:50%;border:1.6px dashed var(--accent);display:grid;place-items:center;background:rgba(184,100,63,.08);animation:spin 14s linear infinite}
+.me::after{content:"";width:18px;height:18px;border-radius:50%;background:var(--accent);border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Ottis + bubble over the map */
+.ottis{position:absolute;right:14px;bottom:30px;z-index:500;display:flex;align-items:flex-end;gap:2px;pointer-events:none}
+.ottis img{width:74px;height:auto;display:block;transform-origin:50% 100%;animation:bob 2.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:none}25%{transform:translateY(-5px) rotate(-3deg)}50%{transform:none}75%{transform:translateY(-5px) rotate(3deg)}}
+.bubble{
+  position:relative;margin-bottom:46px;width:150px;padding:14px 14px;
+  background:#fffaf3;border:1.6px solid var(--ink);border-radius:50% / 46%;
+  font-family:"Lora",serif;font-size:13.5px;line-height:1.3;text-align:center;
+  animation:pop .45s cubic-bezier(.3,1.5,.5,1) .5s both;transform-origin:90% 90%
+}
+.bubble::after{content:"";position:absolute;right:10px;bottom:4px;width:16px;height:16px;background:#fffaf3;border:1.6px solid var(--ink);border-top:0;border-left:0;transform:rotate(-12deg) skewX(-25deg)}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+
+/* ---------- bottom sheet ---------- */
+.sheet{
+  position:relative;z-index:600;flex-shrink:0;margin-top:-18px;padding:18px 16px calc(18px + env(safe-area-inset-bottom));
+  background:var(--paper);border-radius:22px 22px 0 0;box-shadow:0 -8px 24px -14px rgba(90,60,40,.45);
+}
+.sheet h2{font-family:"Lora",serif;font-weight:500;font-size:19px;margin-bottom:12px}
+.near{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 4px;scrollbar-width:none}
+.near::-webkit-scrollbar{display:none}
+.place{
+  flex:0 0 100%;scroll-snap-align:center;display:flex;align-items:center;gap:14px;padding:10px;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);text-align:left
+}
+.place.sel{border-color:var(--accent)}
+.thumb{width:86px;height:62px;border-radius:9px;flex-shrink:0;display:grid;place-items:center;color:#fbf6ee;
+  background:linear-gradient(160deg,#c9b392,#9c7f5c)}
+.thumb svg{width:30px;height:30px;opacity:.95}
+.place b{font-family:"Lora",serif;font-weight:500;font-size:16px;display:block}
+.place small{display:flex;align-items:center;gap:4px;color:var(--ink-2);font-size:13px;margin-top:4px}
+.place .chev{margin-left:auto;width:22px;height:22px;color:var(--ink-2);flex-shrink:0}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--line);transition:.2s}
+.dots i.on{background:var(--accent);width:16px;border-radius:3px}
+.btn{
+  margin-top:14px;display:flex;align-items:center;justify-content:space-between;width:100%;padding:17px 22px;border-radius:14px;
+  background:var(--accent);color:#fff8f1;font-family:"Lora",serif;font-size:19px;box-shadow:0 3px 0 var(--accent-d)
+}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--accent-d)}
+.btn span{flex:1;text-align:center}
+.btn svg{width:24px;height:24px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 16.5l9 5 9-5"/></g></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-church" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2v3M10.5 3.5h3M8.5 10c0-3 1.5-4.5 3.5-5 2 .5 3.5 2 3.5 5zM8 10h8v4H8zM5 21v-7h14v7zM10.5 21v-3a1.5 1.5 0 0 1 3 0v3"/></g></symbol>
+  <symbol id="i-fort" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 21V11h2V9h2v2h2V7l3-3 3 3v4h2V9h2v2h2v10zM10.5 21v-4a1.5 1.5 0 0 1 3 0v4"/></g></symbol>
+  <symbol id="i-museum" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 9l9-5 9 5zM5 9v9M9.5 9v9M14.5 9v9M19 9v9M3 20h18"/></g></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<div class="page">
+  <header class="bar">
+    <a class="ib" href="index.html" aria-label="Назад"><svg><use href="#i-back"/></svg></a>
+    <h1>Карта</h1>
+    <button class="ib" id="layers" aria-label="Стиль карты"><svg><use href="#i-layers"/></svg></button>
+  </header>
+
+  <div class="mapwrap">
+    <div id="map"></div>
+    <div class="ottis" aria-hidden="true">
+      <div class="bubble">Вот что рядом! Хочешь построить маршрут?</div>
+      <img src="assets/ottis.png" alt="">
+    </div>
+  </div>
+
+  <section class="sheet">
+    <h2>Ближайшие места</h2>
+    <div class="near" id="near"></div>
+    <div class="dots" id="dots"></div>
+    <a class="btn" href="#builder"><span>Построить маршрут</span><svg><use href="#i-arrow"/></svg></a>
+  </section>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="places.js"></script>
+<script>
+const nearEl=document.getElementById('near'),dotsEl=document.getElementById('dots');
+let shown=[];
+
+function minutes(d){return Math.max(1,Math.round(d/80))}
+function render(places){
+  shown=[...places].sort((a,b)=>a.d-b.d).slice(0,5);
+  nearEl.innerHTML=shown.map((p,k)=>`
+    <button class="place" data-k="${k}">
+      <span class="thumb"><svg><use href="#i-${p.i}"/></svg></span>
+      <span><b>${p.n}</b><small>≈ ${fmtDist(p.d)} · ${minutes(p.d)} мин</small></span>
+      <svg class="chev"><use href="#i-chev"/></svg>
+    </button>`).join('');
+  dotsEl.innerHTML=shown.map(()=>'<i></i>').join('');
+  highlight(0,false);
+}
+function highlight(k,fly){
+  const p=shown[k];if(!p)return;
+  nearEl.querySelectorAll('.place').forEach((el,i)=>el.classList.toggle('sel',i===k));
+  dotsEl.querySelectorAll('i').forEach((el,i)=>el.classList.toggle('on',i===k));
+  ott.places.forEach(x=>x.m.getElement()?.querySelector('.mk')?.classList.toggle('sel',x===p));
+  if(fly)ott.map.flyTo(p.ll,Math.max(ott.map.getZoom(),15),{duration:.5});
+}
+
+const ott=createOttiskMap('map',{
+  interactive:true,
+  fitNearest:6,fitOptions:{maxZoom:15,paddingTopLeft:[30,30],paddingBottomRight:[120,200]},
+  onLocate:(real,places)=>{
+    render(places);
+    const pick=new URLSearchParams(location.search).get('p');
+    if(pick!=null){const k=shown.findIndex(p=>p.n===PLACES[pick]?.n);if(k>=0)scrollToCard(k);}
+  },
+  onSelect:p=>{
+    let k=shown.indexOf(p);
+    if(k<0){shown.unshift(p);shown.pop();render(shown);k=0}
+    scrollToCard(k);
+  }
+});
+// pin size to match the reference
+ott.places.forEach(p=>p.m.setIcon(L.divIcon({className:'',html:`<div class="mk">${PIN_SVG}<i><svg><use href="#i-${p.i}"/></svg></i></div>`,iconSize:[42,52],iconAnchor:[21,50]})));
+
+function scrollToCard(k){
+  const el=nearEl.children[k];if(!el)return;
+  nearEl.scrollTo({left:el.offsetLeft-16,behavior:'smooth'});
+  highlight(k,true);
+}
+let t;nearEl.addEventListener('scroll',()=>{
+  clearTimeout(t);t=setTimeout(()=>{
+    const k=Math.round(nearEl.scrollLeft/(nearEl.firstElementChild?.offsetWidth+10||1));
+    highlight(k,true);
+  },120);
+});
+document.getElementById('layers').onclick=()=>document.getElementById('map').classList.toggle('plain');
+</script>
+</body>
+</html>

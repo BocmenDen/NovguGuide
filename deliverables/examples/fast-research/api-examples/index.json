@@ -1,0 +1,188 @@
+[
+ {
+  "file": "sofia-kids.json",
+  "label": "Для детей",
+  "request": {
+   "object": "Софийский собор",
+   "preferences": {
+    "withKids": true,
+    "interests": [
+     "legends",
+     "viewsPhoto"
+    ],
+    "textLength": "medium"
+   }
+  }
+ },
+ {
+  "file": "sofia-story-timeline.json",
+  "label": "Рассказ + хронология",
+  "request": {
+   "object": "Софийский собор",
+   "preferences": {
+    "narrativeStyle": "story",
+    "textLength": "medium",
+    "interests": [
+     "historyPeople"
+    ],
+    "includeTimeline": true,
+    "legendDensity": "medium"
+   }
+  }
+ },
+ {
+  "file": "sofia-detailed-icons.json",
+  "label": "Подробно",
+  "request": {
+   "object": "Софийский собор",
+   "preferences": {
+    "narrativeStyle": "story",
+    "textLength": "detailed",
+    "interests": [
+     "iconsFrescoes",
+     "historyPeople"
+    ],
+    "legendDensity": "low"
+   }
+  }
+ },
+ {
+  "file": "sofia-academic-views.json",
+  "label": "Академично",
+  "request": {
+   "object": "Софийский собор",
+   "preferences": {
+    "narrativeStyle": "academic",
+    "textLength": "detailed",
+    "interests": [
+     "architecture",
+     "viewsPhoto"
+    ],
+    "legendDensity": "none"
+   }
+  }
+ },
+ {
+  "file": "sofia-brief-nolegends.json",
+  "label": "Кратко без легенд",
+  "request": {
+   "object": "Софийский собор",
+   "preferences": {
+    "narrativeStyle": "facts",
+    "textLength": "short",
+    "interests": [
+     "architecture"
+    ],
+    "legendDensity": "none"
+   }
+  }
+ },
+ {
+  "file": "focus-none.json",
+  "label": "Без фокуса",
+  "request": {
+   "object": "Софийский собор",
+   "preferences": {
+    "narrativeStyle": "story",
+    "textLength": "medium",
+    "legendDensity": "medium",
+    "interests": [
+     "historyPeople"
+    ]
+   },
+   "focus": []
+  }
+ },
+ {
+  "file": "focus-icons.json",
+  "label": "Фокус: иконы",
+  "request": {
+   "object": "Софийский собор",
+   "preferences": {
+    "narrativeStyle": "story",
+    "textLength": "medium",
+    "legendDensity": "medium",
+    "interests": [
+     "historyPeople"
+    ]
+   },
+   "focus": [
+    "icons"
+   ]
+  }
+ },
+ {
+  "file": "focus-architecture.json",
+  "label": "Фокус: архитектура",
+  "request": {
+   "object": "Софийский собор",
+   "preferences": {
+    "narrativeStyle": "story",
+    "textLength": "medium",
+    "legendDensity": "medium",
+    "interests": [
+     "historyPeople"
+    ]
+   },
+   "focus": [
+    "architecture"
+   ]
+  }
+ },
+ {
+  "file": "focus-icons-architecture.json",
+  "label": "Фокус: иконы + архитектура",
+  "request": {
+   "object": "Софийский собор",
+   "preferences": {
+    "narrativeStyle": "story",
+    "textLength": "medium",
+    "legendDensity": "medium",
+    "interests": [
+     "historyPeople"
+    ]
+   },
+   "focus": [
+    "icons",
+    "architecture"
+   ]
+  }
+ },
+ {
+  "file": "focus-legends.json",
+  "label": "Фокус: предания",
+  "request": {
+   "object": "Софийский собор",
+   "preferences": {
+    "narrativeStyle": "story",
+    "textLength": "medium",
+    "legendDensity": "medium",
+    "interests": [
+     "historyPeople"
+    ]
+   },
+   "focus": [
+    "legends"
+   ]
+  }
+ },
+ {
+  "file": "focus-icons-llmq.json",
+  "label": "Фокус: иконы (запросы от LLM)",
+  "request": {
+   "object": "Софийский собор",
+   "preferences": {
+    "narrativeStyle": "story",
+    "textLength": "medium",
+    "legendDensity": "medium",
+    "interests": [
+     "historyPeople"
+    ]
+   },
+   "focus": [
+    "icons"
+   ],
+   "_server": "Guide:Fast:LlmQueries=true"
+  }
+ }
+]

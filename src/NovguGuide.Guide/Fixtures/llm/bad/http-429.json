@@ -1,0 +1,10 @@
+{
+  "_comment": "DEMO / НЕГАТИВНЫЙ ТЕСТ: заведомо плохой ответ модели или шлюза; данные демонстрационные. Шлюз отвечает 429.",
+  "status": 429,
+  "body": {
+    "error": {
+      "message": "Rate limit reached for requests",
+      "type": "rate_limit_error"
+    }
+  }
+}

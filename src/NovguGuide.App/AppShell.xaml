@@ -1,0 +1,11 @@
+<Shell
+    x:Class="NovguGuide.App.AppShell"
+    xmlns:pages="clr-namespace:NovguGuide.App.Pages"
+    Title="ИИ-гид Новгород">
+
+    <ShellContent
+        Title="ИИ-гид по Великому Новгороду"
+        ContentTemplate="{DataTemplate pages:MainPage}"
+        Route="MainPage" />
+
+</Shell>

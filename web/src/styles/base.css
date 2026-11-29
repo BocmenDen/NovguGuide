@@ -1,0 +1,40 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; }
+body { font-family: var(--font-text); color: var(--ink); background: var(--desk); -webkit-font-smoothing: antialiased; }
+button, input, select, textarea { font: inherit; color: inherit; background: none; border: 0; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- оболочка: колонка-телефон + нижняя навигация ---------- */
+.shell {
+  position: relative; max-width: var(--col); margin: 0 auto; min-height: 100vh; min-height: 100dvh;
+  background-color: var(--paper); isolation: isolate;
+}
+/* фон — старая бумага отдельным слоем (прозрачен только слой, не контент); пока нет bg-paper.jpg — видна прежняя точечная текстура */
+.shell::before {
+  content: ""; position: fixed; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100%; max-width: var(--col); transform: translateX(-50%);
+  background: image-set(url(/bg-paper.webp) type("image/webp"), url(/bg-paper.jpg) type("image/jpeg")) center / cover no-repeat,
+    var(--paper-texture);
+  background-size: cover, var(--paper-texture-size);
+  opacity: .55; pointer-events: none;
+}
+.screen {
+  min-height: 100dvh; padding: 12px var(--gutter) calc(var(--nav-h) + var(--safe-b) + 22px);
+  display: flex; flex-direction: column; gap: 18px;
+}
+/* экран на всю высоту без прокрутки страницы (карта) */
+.screen.fill { height: 100dvh; min-height: 0; padding: 0 0 calc(var(--nav-h) + var(--safe-b)); gap: 0; overflow: hidden; }
+
+/* ---------- типографика ---------- */
+.h1 { font-family: var(--font-head); font-weight: 500; font-size: 24px; }
+.h2 { font-family: var(--font-head); font-weight: 500; font-size: 21px; }
+.h3 { font-family: var(--font-head); font-weight: 500; font-size: 17px; }
+.muted { color: var(--muted); }
+.ink-2 { color: var(--ink-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

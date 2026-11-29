@@ -1,0 +1,38 @@
+sofia: знания извлечены за 9,19 с, источников 14: предметов 15, фактов 12, событий 11, преданий 3, противоречий 4; Знания проверены кодом: оставлено 23, номера источников исправлены 3, без опоры в источнике выброшено 3, преданий 0.
+granovitaya: знания извлечены за 6,2 с, источников 10: предметов 15, фактов 10, событий 6, преданий 2, противоречий 2; Знания проверены кодом: оставлено 16, номера источников исправлены 8, без опоры в источнике выброшено 0, преданий 0.
+klopsky: знания извлечены за 7,91 с, источников 12: предметов 15, фактов 10, событий 10, преданий 5, противоречий 2; Знания проверены кодом: оставлено 20, номера источников исправлены 6, без опоры в источнике выброшено 3, преданий 0.
+chaburin: знания извлечены за 3,76 с, источников 2: предметов 7, фактов 11, событий 6, преданий 0, противоречий 0; Знания проверены кодом: оставлено 17, номера источников исправлены 0, без опоры в источнике выброшено 0, преданий 0.
+| sofia | icons-medium | paragraphs | 429 | 6 | 2 (0) | 2.0 | 5.2 | 31.6 | 2 |  ⚠ Обогащение (фото предмета) не удалось: provider_rate_limited.
+| sofia | arch-detailed | paragraphs | 548 | 6 | 3 (0) | 2.1 | 5.4 | 43.8 | 2 |  ⚠ Обогащение (фото предмета) не удалось: provider_rate_limited.
+| sofia | kids8-short | paragraphs | 231 | 4 | 3 (0) | 1.7 | 3.2 | 4.5 | 2 |
+| sofia | none-short | paragraphs | 255 | 4 | 3 (0) | 1.4 | 2.8 | 4.9 | 1 |
+| granovitaya | icons-medium | paragraphs | 430 | 5 | 4 (0) | 1.5 | 4.0 | 44.0 | 2 |  ⚠ Обогащение (фото предмета) не удалось: provider_rate_limited.
+| granovitaya | arch-detailed | paragraphs | 471 | 6 | 4 (0) | 1.8 | 4.8 | 25.8 | 2 |  ⚠ Редактор не сработал: JsonReaderException. Обогащение (фото предмета) не удалось: provider_rate_limited.
+| granovitaya | kids8-short | paragraphs | 282 | 4 | 1 (0) | 1.4 | 3.2 | 3.4 | 1 |
+| granovitaya | none-short | paragraphs | 280 | 4 | 2 (0) | 1.0 | 2.8 | 21.6 | 1 |
+| klopsky | icons-medium | paragraphs | 476 | 6 | 6 (0) | 1.9 | 5.1 | 43.6 | 2 |  ⚠ Обогащение (фото предмета) не удалось: provider_rate_limited. Обогащение (фото предмета) не удалось: provider_rate_limited.
+| klopsky | arch-detailed | paragraphs | 443 | 6 | 2 (0) | 2.2 | 5.2 | 15.0 | 2 |
+| klopsky | kids8-short | paragraphs | 272 | 4 | 7 (0) | 1.9 | 4.0 | 4.9 | 2 |
+| klopsky | none-short | paragraphs | 344 | 4 | 4 (0) | 1.2 | 3.2 | 3.5 | 1 |
+| chaburin | icons-medium | paragraphs | 195 | 5 | 4 (0) | 0.7 | 1.9 | 47.3 | 1 |  ⚠ Обогащение (фото предмета) не удалось: provider_rate_limited. Обогащение (фото предмета) не удалось: provider_rate_limited.
+| chaburin | arch-detailed | paragraphs | 196 | 5 | 3 (0) | 0.6 | 1.9 | 6.1 | 2 |
+| chaburin | kids8-short | paragraphs | 186 | 4 | 1 (0) | 0.8 | 1.9 | 5.6 | 1 |
+| chaburin | none-short | paragraphs | 145 | 3 | 1 (0) | 0.7 | 1.5 | 2.2 | 2 |
+sofia__icons-medium.md	A=old	B=new	69214 симв.
+sofia__arch-detailed.md	A=new	B=old	81111 симв.
+sofia__kids8-short.md	A=old	B=new	53778 симв.
+sofia__none-short.md	A=new	B=old	55352 симв.
+granovitaya__icons-medium.md	A=new	B=old	54371 симв.
+granovitaya__arch-detailed.md	A=old	B=new	68401 симв.
+granovitaya__kids8-short.md	A=new	B=old	43581 симв.
+granovitaya__none-short.md	A=old	B=new	38188 симв.
+klopsky__icons-medium.md	A=new	B=old	74402 симв.
+klopsky__arch-detailed.md	A=old	B=new	79355 симв.
+klopsky__kids8-short.md	A=new	B=old	43413 симв.
+klopsky__none-short.md	A=old	B=new	49535 симв.
+chaburin__icons-medium.md	A=old	B=new	22240 симв.
+chaburin__arch-detailed.md	A=new	B=old	22974 симв.
+chaburin__kids8-short.md	A=old	B=new	21326 симв.
+chaburin__none-short.md	A=new	B=old	21782 симв.
+deliverables/story-lab/run2\viewer.html 16 карточек
+EXIT 0

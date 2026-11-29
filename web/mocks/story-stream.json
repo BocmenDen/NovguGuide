@@ -1,0 +1,1330 @@
+[
+  {
+    "delayMs": 300,
+    "line": {
+      "type": "progress",
+      "stage": "search",
+      "percent": 2,
+      "text": "Ищу источники"
+    }
+  },
+  {
+    "delayMs": 500,
+    "line": {
+      "type": "progress",
+      "stage": "search",
+      "percent": 5,
+      "text": "Ищу источники"
+    }
+  },
+  {
+    "delayMs": 400,
+    "line": {
+      "type": "object",
+      "object": {
+        "id": "wd:Q4113390",
+        "name": "Грановитая палата",
+        "type": "музей / гражданская постройка с музеем",
+        "built": null,
+        "status": null,
+        "address": null,
+        "website": null,
+        "lat": 58.522777777778,
+        "lon": 31.276388888889
+      },
+      "essence": "Владычная (Грановитая) палата — единственное сохранившееся гражданское здание средневекового Новгорода, построенное в стиле кирпичной готики [1, 9]. Оно служило административным центром Новгородской республики и сегодня является музеем декоративно-прикладного искусства [1, 3].",
+      "cover": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/%D0%92%D0%BD%D0%B5%D1%88%D0%BD%D0%B8%D0%B9_%D0%B2%D0%B8%D0%B4_%281%29.JPG/1280px-%D0%92%D0%BD%D0%B5%D1%88%D0%BD%D0%B8%D0%B9_%D0%B2%D0%B8%D0%B4_%281%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%BD%D0%B5%D1%88%D0%BD%D0%B8%D0%B9_%D0%B2%D0%B8%D0%B4_(1).JPG",
+        "caption": "Грановитая палата",
+        "author": "Wikimedia Commons",
+        "license": "Public domain",
+        "year": null,
+        "verified": true
+      }
+    }
+  },
+  {
+    "delayMs": 900,
+    "line": {
+      "type": "progress",
+      "stage": "read",
+      "percent": 20,
+      "text": "Читаю источники"
+    }
+  },
+  {
+    "delayMs": 900,
+    "line": {
+      "type": "progress",
+      "stage": "write",
+      "percent": 30,
+      "text": "Пишу рассказ"
+    }
+  },
+  {
+    "delayMs": 600,
+    "line": {
+      "type": "progress",
+      "stage": "write",
+      "percent": 33,
+      "text": "Пишу рассказ"
+    }
+  },
+  {
+    "delayMs": 900,
+    "line": {
+      "type": "block",
+      "block": {
+        "id": "s1",
+        "title": "Что перед вами",
+        "forYou": null,
+        "form": "text",
+        "text": "Перед вами Владычная, или Грановитая, палата — одно из самых известных зданий Великого Новгорода [3]. Это единственное сохранившееся гражданское сооружение средневекового города, которое дошло до нас с большими изменениями [3]. Палата была заложена в 1433 году по приказу новгородского архиепископа Евфимия II как часть комплекса Владычного двора [1]. Здание построено в стиле кирпичной готики и включено в список всемирного наследия ЮНЕСКО [1]. В XV веке оно служило местом заседаний совета знати и суда Новгородской республики [1]. Сейчас здесь располагается собрание декоративно-прикладного и ювелирного искусства Новгородского музея-заповедника [1, 3]. Коллекция охватывает период с V по XIX век и включает предметы из соборных и монастырских ризниц [1, 3].",
+        "look": [
+          "фасад",
+          "стены"
+        ],
+        "items": [],
+        "extras": [
+          {
+            "type": "number",
+            "value": "1433 год",
+            "caption": "Дата заложения палаты по приказу архиепископа Евфимия II"
+          }
+        ],
+        "photos": []
+      }
+    }
+  },
+  {
+    "delayMs": 600,
+    "line": {
+      "type": "progress",
+      "stage": "write",
+      "percent": 36,
+      "text": "Пишу рассказ"
+    }
+  },
+  {
+    "delayMs": 700,
+    "line": {
+      "type": "block",
+      "block": {
+        "id": "s2",
+        "title": "История",
+        "forYou": null,
+        "form": "text",
+        "text": "Судьба здания тесно связана с политической историей города, от независимости республики до вхождения в состав Русского государства.",
+        "look": [],
+        "items": [],
+        "extras": [],
+        "photos": []
+      }
+    }
+  },
+  {
+    "delayMs": 600,
+    "line": {
+      "type": "progress",
+      "stage": "write",
+      "percent": 39,
+      "text": "Пишу рассказ"
+    }
+  },
+  {
+    "delayMs": 700,
+    "line": {
+      "type": "block",
+      "block": {
+        "id": "s3",
+        "title": "Архитектура",
+        "forYou": "Архитектура",
+        "form": "timeline",
+        "text": "События разных эпох оставили след в облике здания, которое неоднократно перестраивалось и меняло свои формы.",
+        "look": [
+          "стрельчатая арка портала",
+          "лопатка с нишей"
+        ],
+        "items": [
+          {
+            "title": "",
+            "text": "Строительство в стиле кирпичной готики с галереями",
+            "date": "XV век",
+            "value": null,
+            "answer": null,
+            "mark": "fact",
+            "photo": null
+          },
+          {
+            "title": "",
+            "text": "Реставрация и раскрытие средневековых залов",
+            "date": "2005-2014",
+            "value": null,
+            "answer": null,
+            "mark": "fact",
+            "photo": null
+          }
+        ],
+        "extras": [],
+        "photos": []
+      }
+    }
+  },
+  {
+    "delayMs": 600,
+    "line": {
+      "type": "progress",
+      "stage": "write",
+      "percent": 42,
+      "text": "Пишу рассказ"
+    }
+  },
+  {
+    "delayMs": 700,
+    "line": {
+      "type": "block",
+      "block": {
+        "id": "s4",
+        "title": "Устройство и конструкция",
+        "forYou": "Архитектура",
+        "form": "text",
+        "text": "Особое место занимает одностолпный зал первого этажа, который изначально имел отдельный парадный вход [6]. Его пространство организовано вокруг невысокого центрального столба, на который опираются своды [2, 5]. Потолок представляет собой сложную систему нервюр — выступающих ребер свода, образующих звездчатый рисунок [1, 2]. Эти ребра выполнены из лекального, то есть фигурного, кирпича, профили которого вырезались по сырцу [2]. Кладка сводов изначально была небрежной, так как мастера рассчитывали на последующее оштукатуривание и роспись [2]. Свет в зал проникает через симметрично расположенные удлиненные окна, что подчеркивает пластику консолей и глубину ниш [2]. Помимо этого зала, в здании расположены Западные и Восточные сени, а также Старая Крестовая палата [2, 6]. В структуре здания выделяют около десяти исторических слоев, что делает его крайне многослойным памятником [10].",
+        "look": [],
+        "items": [],
+        "extras": [],
+        "photos": []
+      }
+    }
+  },
+  {
+    "delayMs": 600,
+    "line": {
+      "type": "progress",
+      "stage": "write",
+      "percent": 45,
+      "text": "Пишу рассказ"
+    }
+  },
+  {
+    "delayMs": 700,
+    "line": {
+      "type": "block",
+      "block": {
+        "id": "s5",
+        "title": "Внутри",
+        "forYou": "Архитектура",
+        "form": "text",
+        "text": "Сложная архитектура залов служит обрамлением для сохранившихся предметов искусства и древних росписей.",
+        "look": [],
+        "items": [],
+        "extras": [],
+        "photos": []
+      }
+    }
+  },
+  {
+    "delayMs": 600,
+    "line": {
+      "type": "progress",
+      "stage": "write",
+      "percent": 48,
+      "text": "Пишу рассказ"
+    }
+  },
+  {
+    "delayMs": 700,
+    "line": {
+      "type": "block",
+      "block": {
+        "id": "s6",
+        "title": "Неожиданные факты",
+        "forYou": "Архитектура",
+        "form": "text",
+        "text": "Даже название этого здания стало предметом дискуссий среди исследователей и историков.",
+        "look": [
+          "восточный фасад"
+        ],
+        "items": [],
+        "extras": [
+          {
+            "type": "compare",
+            "leftTitle": "Версия фасада",
+            "left": "Название от «бриллиантового» руста (выступающих камней) восточной стены",
+            "rightTitle": "Версия сводов",
+            "right": "Название от готических нервюр-граней на потолке"
+          }
+        ],
+        "photos": []
+      }
+    }
+  },
+  {
+    "delayMs": 600,
+    "line": {
+      "type": "progress",
+      "stage": "check",
+      "percent": 65,
+      "text": "Проверяю факты"
+    }
+  },
+  {
+    "delayMs": 700,
+    "line": {
+      "type": "progress",
+      "stage": "photos",
+      "percent": 75,
+      "text": "Подбираю фото"
+    }
+  },
+  {
+    "delayMs": 350,
+    "line": {
+      "type": "block",
+      "block": {
+        "id": "s1",
+        "title": "Что перед вами",
+        "forYou": null,
+        "form": "text",
+        "text": "Перед вами Владычная, или Грановитая, палата — одно из самых известных зданий Великого Новгорода [3]. Это единственное сохранившееся гражданское сооружение средневекового города, которое дошло до нас с большими изменениями [3]. Палата была заложена в 1433 году по приказу новгородского архиепископа Евфимия II как часть комплекса Владычного двора [1]. Здание построено в стиле кирпичной готики и включено в список всемирного наследия ЮНЕСКО [1]. В XV веке оно служило местом заседаний совета знати и суда Новгородской республики [1]. Сейчас здесь располагается собрание декоративно-прикладного и ювелирного искусства Новгородского музея-заповедника [1, 3]. Коллекция охватывает период с V по XIX век и включает предметы из соборных и монастырских ризниц [1, 3].",
+        "look": [
+          "фасад",
+          "стены"
+        ],
+        "items": [],
+        "extras": [
+          {
+            "type": "then_now",
+            "caption": "после 1917 г.: Грановитая палата (1972)",
+            "then": {
+              "url": "https://pastvu.com/_p/d/n/1/f/n1faaxnx8tfe2fqe3l.jpg",
+              "page": "https://pastvu.com/p/2435696",
+              "caption": "Грановитая палата (1972)",
+              "author": "PastVu, снимок №2435696",
+              "license": null,
+              "year": 1972,
+              "verified": false
+            },
+            "now": {
+              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/%D0%92%D0%BD%D0%B5%D1%88%D0%BD%D0%B8%D0%B9_%D0%B2%D0%B8%D0%B4_%281%29.JPG/1280px-%D0%92%D0%BD%D0%B5%D1%88%D0%BD%D0%B8%D0%B9_%D0%B2%D0%B8%D0%B4_%281%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+              "page": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%BD%D0%B5%D1%88%D0%BD%D0%B8%D0%B9_%D0%B2%D0%B8%D0%B4_(1).JPG",
+              "caption": "Грановитая палата",
+              "author": "Wikimedia Commons",
+              "license": "Public domain",
+              "year": null,
+              "verified": true
+            }
+          },
+          {
+            "type": "number",
+            "value": "1433 год",
+            "caption": "Дата заложения палаты по приказу архиепископа Евфимия II"
+          }
+        ],
+        "photos": [
+          {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B5%D0%BC%D0%BB%D1%8C%2C_%D0%93%D1%80%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%82%D0%B0%D1%8F_%D0%BF%D0%B0%D0%BB%D0%B0%D1%82%D0%B0%2C_%D0%BF%D0%BE%D0%B4%D0%B2%D0%B0%D0%BB.jpg/1280px-%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B5%D0%BC%D0%BB%D1%8C%2C_%D0%93%D1%80%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%82%D0%B0%D1%8F_%D0%BF%D0%B0%D0%BB%D0%B0%D1%82%D0%B0%2C_%D0%BF%D0%BE%D0%B4%D0%B2%D0%B0%D0%BB.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "page": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B5%D0%BC%D0%BB%D1%8C,_%D0%93%D1%80%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%82%D0%B0%D1%8F_%D0%BF%D0%B0%D0%BB%D0%B0%D1%82%D0%B0,_%D0%BF%D0%BE%D0%B4%D0%B2%D0%B0%D0%BB.jpg",
+            "caption": "Новгородский кремль, Грановитая палата, подвал",
+            "author": "Wikimedia Commons",
+            "license": "CC BY-SA 4.0",
+            "year": null,
+            "verified": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "delayMs": 350,
+    "line": {
+      "type": "block",
+      "block": {
+        "id": "s3",
+        "title": "Архитектура",
+        "forYou": "Архитектура",
+        "form": "timeline",
+        "text": "События разных эпох оставили след в облике здания, которое неоднократно перестраивалось и меняло свои формы.",
+        "look": [
+          "стрельчатая арка портала",
+          "лопатка с нишей"
+        ],
+        "items": [
+          {
+            "title": "",
+            "text": "Строительство в стиле кирпичной готики с галереями",
+            "date": "XV век",
+            "value": null,
+            "answer": null,
+            "mark": "fact",
+            "photo": null
+          },
+          {
+            "title": "",
+            "text": "Реставрация и раскрытие средневековых залов",
+            "date": "2005-2014",
+            "value": null,
+            "answer": null,
+            "mark": "fact",
+            "photo": null
+          }
+        ],
+        "extras": [],
+        "photos": [
+          {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B5%D0%BC%D0%BB%D1%8C%2C_%D0%93%D1%80%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%82%D0%B0%D1%8F_%D0%BF%D0%B0%D0%BB%D0%B0%D1%82%D0%B0%2C_%D0%BA%D0%BE%D0%BB%D0%BE%D0%BD%D0%BD%D0%B0.jpg/1280px-%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B5%D0%BC%D0%BB%D1%8C%2C_%D0%93%D1%80%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%82%D0%B0%D1%8F_%D0%BF%D0%B0%D0%BB%D0%B0%D1%82%D0%B0%2C_%D0%BA%D0%BE%D0%BB%D0%BE%D0%BD%D0%BD%D0%B0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "page": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B5%D0%BC%D0%BB%D1%8C,_%D0%93%D1%80%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%82%D0%B0%D1%8F_%D0%BF%D0%B0%D0%BB%D0%B0%D1%82%D0%B0,_%D0%BA%D0%BE%D0%BB%D0%BE%D0%BD%D0%BD%D0%B0.jpg",
+            "caption": "Новгородский кремль, Грановитая палата, колонна",
+            "author": "Wikimedia Commons",
+            "license": "CC BY-SA 4.0",
+            "year": null,
+            "verified": true
+          },
+          {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B5%D0%BC%D0%BB%D1%8C%2C_%D0%93%D1%80%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%82%D0%B0%D1%8F_%D0%BF%D0%B0%D0%BB%D0%B0%D1%82%D0%B0%2C_%D1%81%D0%B2%D0%BE%D0%B4.jpg/1280px-%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B5%D0%BC%D0%BB%D1%8C%2C_%D0%93%D1%80%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%82%D0%B0%D1%8F_%D0%BF%D0%B0%D0%BB%D0%B0%D1%82%D0%B0%2C_%D1%81%D0%B2%D0%BE%D0%B4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "page": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B5%D0%BC%D0%BB%D1%8C,_%D0%93%D1%80%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%82%D0%B0%D1%8F_%D0%BF%D0%B0%D0%BB%D0%B0%D1%82%D0%B0,_%D1%81%D0%B2%D0%BE%D0%B4.jpg",
+            "caption": "Новгородский кремль, Грановитая палата, свод",
+            "author": "Wikimedia Commons",
+            "license": "CC BY-SA 4.0",
+            "year": null,
+            "verified": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "delayMs": 350,
+    "line": {
+      "type": "block",
+      "block": {
+        "id": "s4",
+        "title": "Устройство и конструкция",
+        "forYou": "Архитектура",
+        "form": "text",
+        "text": "Особое место занимает одностолпный зал первого этажа, который изначально имел отдельный парадный вход [6]. Его пространство организовано вокруг невысокого центрального столба, на который опираются своды [2, 5]. Потолок представляет собой сложную систему нервюр — выступающих ребер свода, образующих звездчатый рисунок [1, 2]. Эти ребра выполнены из лекального, то есть фигурного, кирпича, профили которого вырезались по сырцу [2]. Кладка сводов изначально была небрежной, так как мастера рассчитывали на последующее оштукатуривание и роспись [2]. Свет в зал проникает через симметрично расположенные удлиненные окна, что подчеркивает пластику консолей и глубину ниш [2]. Помимо этого зала, в здании расположены Западные и Восточные сени, а также Старая Крестовая палата [2, 6]. В структуре здания выделяют около десяти исторических слоев, что делает его крайне многослойным памятником [10].",
+        "look": [],
+        "items": [],
+        "extras": [],
+        "photos": [
+          {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/000_Granovit%D1%8B%D1%87_01.JPG/1280px-000_Granovit%D1%8B%D1%87_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "page": "https://commons.wikimedia.org/wiki/File:000_Granovit%D1%8B%D1%87_01.JPG",
+            "caption": "Vladychnaya Palata (interior)",
+            "author": "Wikimedia Commons",
+            "license": "CC BY-SA 3.0",
+            "year": null,
+            "verified": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "delayMs": 350,
+    "line": {
+      "type": "block",
+      "block": {
+        "id": "s6",
+        "title": "Неожиданные факты",
+        "forYou": "Архитектура",
+        "form": "text",
+        "text": "Даже название этого здания стало предметом дискуссий среди исследователей и историков.",
+        "look": [
+          "восточный фасад"
+        ],
+        "items": [],
+        "extras": [
+          {
+            "type": "compare",
+            "leftTitle": "Версия фасада",
+            "left": "Название от «бриллиантового» руста (выступающих камней) восточной стены",
+            "rightTitle": "Версия сводов",
+            "right": "Название от готических нервюр-граней на потолке"
+          }
+        ],
+        "photos": [
+          {
+            "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B5%D0%BC%D0%BB%D1%8C%2C_%D0%93%D1%80%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%82%D0%B0%D1%8F_%D0%BF%D0%B0%D0%BB%D0%B0%D1%82%D0%B0.jpg/1280px-%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B5%D0%BC%D0%BB%D1%8C%2C_%D0%93%D1%80%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%82%D0%B0%D1%8F_%D0%BF%D0%B0%D0%BB%D0%B0%D1%82%D0%B0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "page": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B5%D0%BC%D0%BB%D1%8C,_%D0%93%D1%80%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%82%D0%B0%D1%8F_%D0%BF%D0%B0%D0%BB%D0%B0%D1%82%D0%B0.jpg",
+            "caption": "Новгородский кремль, Грановитая палата",
+            "author": "Wikimedia Commons",
+            "license": "CC BY-SA 4.0",
+            "year": null,
+            "verified": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "delayMs": 600,
+    "line": {
+      "type": "progress",
+      "stage": "map",
+      "percent": 88,
+      "text": "Ищу, куда пойти дальше"
+    }
+  },
+  {
+    "delayMs": 700,
+    "line": {
+      "type": "map",
+      "map": {
+        "title": "Куда дальше",
+        "points": [
+          {
+            "place": {
+              "id": "osm:way/27676507",
+              "name": "Церковь Входа Господня в Иерусалим",
+              "kind": "temple",
+              "lat": 58.5216138,
+              "lon": 31.2768398,
+              "address": null,
+              "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Church_of_the_Entrance_into_Jerusalem_in_Veliky_Novgorod._Main_view%2C_winter_2013.jpg/330px-Church_of_the_Entrance_into_Jerusalem_in_Veliky_Novgorod._Main_view%2C_winter_2013.jpg?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+              "website": null,
+              "hours": null
+            },
+            "level": 3,
+            "reason": "по вашему интересу и одно из главных мест рядом",
+            "see": "По вашему интересу и одно из главных мест рядом: Церковь Входа в Иерусали́м в Великом Новгороде находится на территории Новгородского Детинца с юго-восточной стороны от Софийского собора.",
+            "onRoute": true,
+            "order": 1,
+            "source": "https://ru.wikipedia.org/wiki/%D0%A6%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C_%D0%92%D1%85%D0%BE%D0%B4%D0%B0_%D0%B2_%D0%98%D0%B5%D1%80%D1%83%D1%81%D0%B0%D0%BB%D0%B8%D0%BC_%28%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D0%B9_%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%29"
+          },
+          {
+            "place": {
+              "id": "osm:way/26333895",
+              "name": "Новгородский кремль",
+              "kind": "fortress",
+              "lat": 58.5208588,
+              "lon": 31.2754861,
+              "address": null,
+              "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Velikiy_Novgorod_Detinets_aerial_3.jpg/330px-Velikiy_Novgorod_Detinets_aerial_3.jpg?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+              "website": null,
+              "hours": {
+                "week": null,
+                "exceptions": [],
+                "text": "Часы работы: 6:00 – 24:00",
+                "source": "web",
+                "url": "https://novgorodmuseum.ru/muzei/novgorodskij-kreml",
+                "checkedAt": null
+              }
+            },
+            "level": 3,
+            "reason": "по вашему интересу и одно из главных мест рядом",
+            "see": "Для любителя архитектуры: памятник федерального значения, крепость на берегу Волхова, впервые упомянутая в 1044 году.",
+            "onRoute": true,
+            "order": 2,
+            "source": "https://ru.wikipedia.org/wiki/%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%B8%D0%B9_%D0%B4%D0%B5%D1%82%D0%B8%D0%BD%D0%B5%D1%86"
+          },
+          {
+            "place": {
+              "id": "osm:way/27676501",
+              "name": "Церковь Андрея Стратилата",
+              "kind": "temple",
+              "lat": 58.5194857,
+              "lon": 31.2757774,
+              "address": null,
+              "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Andrey_Stratilat_Church.jpg/330px-Andrey_Stratilat_Church.jpg?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+              "website": null,
+              "hours": {
+                "week": null,
+                "exceptions": [],
+                "text": "Время работы. 10:00–13:00, 14:00–18:00",
+                "source": "web",
+                "url": "https://ru.trip.com/travel-guide/attraction/veliky-novgorod/church-of-st-stratelates-142438070?poiType=3",
+                "checkedAt": null
+              }
+            },
+            "level": 3,
+            "reason": "по вашему интересу и одно из главных мест рядом",
+            "see": "Если вам интересна архитектура — здесь храм XV—XVII веков с однопролётной звонницей над входом и маленькой главкой.",
+            "onRoute": true,
+            "order": 3,
+            "source": "https://ru.wikipedia.org/wiki/%D0%A6%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C_%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D1%8F_%D0%A1%D1%82%D1%80%D0%B0%D1%82%D0%B8%D0%BB%D0%B0%D1%82%D0%B0"
+          },
+          {
+            "place": {
+              "id": "osm:way/27799141",
+              "name": "Музей изобразительных искусств",
+              "kind": "museum",
+              "lat": 58.5217895,
+              "lon": 31.2698065,
+              "address": "Мерецкова-Волосова улица",
+              "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D0%B9_%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%2C_%D0%B4%D0%B2%D0%BE%D1%80%D1%8F%D0%BD%D1%81%D0%BA%D0%BE%D0%B5_%D1%81%D0%BE%D0%B1%D1%80%D0%B0%D0%BD%D0%B8%D0%B5_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83.jpg/330px-%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D0%B9_%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%2C_%D0%B4%D0%B2%D0%BE%D1%80%D1%8F%D0%BD%D1%81%D0%BA%D0%BE%D0%B5_%D1%81%D0%BE%D0%B1%D1%80%D0%B0%D0%BD%D0%B8%D0%B5_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83.jpg?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+              "website": null,
+              "hours": {
+                "week": {
+                  "mon": [],
+                  "tue": [
+                    {
+                      "open": "10:00",
+                      "close": "18:00"
+                    }
+                  ],
+                  "wed": [
+                    {
+                      "open": "10:00",
+                      "close": "18:00"
+                    }
+                  ],
+                  "thu": [
+                    {
+                      "open": "13:00",
+                      "close": "21:00"
+                    }
+                  ],
+                  "fri": [
+                    {
+                      "open": "10:00",
+                      "close": "18:00"
+                    }
+                  ],
+                  "sat": [
+                    {
+                      "open": "10:00",
+                      "close": "18:00"
+                    }
+                  ],
+                  "sun": [
+                    {
+                      "open": "10:00",
+                      "close": "18:00"
+                    }
+                  ]
+                },
+                "exceptions": [
+                  "последняя среда месяца — выходной"
+                ],
+                "text": "вт–ср, пт–вс 10:00–18:00; чт 13:00–21:00; последн. ср месяца выходной",
+                "source": "openstreetmap",
+                "url": "https://www.openstreetmap.org/way/27799141",
+                "checkedAt": "2025-04-20"
+              }
+            },
+            "level": 2,
+            "reason": "по вашему интересу и одно из главных мест рядом",
+            "see": "Для ценителей архитектуры: трёхэтажное кирпичное здание Дворянского собрания в стиле классицизма с оградой.",
+            "onRoute": true,
+            "order": 4,
+            "source": "https://ru.wikipedia.org/wiki/%D0%97%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5_%D0%B4%D0%B2%D0%BE%D1%80%D1%8F%D0%BD%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D1%81%D0%BE%D0%B1%D1%80%D0%B0%D0%BD%D0%B8%D1%8F_%28%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D0%B9_%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%29"
+          },
+          {
+            "place": {
+              "id": "osm:node/3673047612",
+              "name": "Воскресенская арка",
+              "kind": "building",
+              "lat": 58.521945,
+              "lon": 31.2736882,
+              "address": null,
+              "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/%D0%92%D0%BE%D1%81%D0%BA%D1%80%D0%B5%D1%81%D0%B5%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%B0%D1%80%D0%BA%D0%B0_%D0%BD%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%B4%D0%B5%D1%82%D0%B8%D0%BD%D1%86%D0%B0.jpg/330px-%D0%92%D0%BE%D1%81%D0%BA%D1%80%D0%B5%D1%81%D0%B5%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%B0%D1%80%D0%BA%D0%B0_%D0%BD%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%B4%D0%B5%D1%82%D0%B8%D0%BD%D1%86%D0%B0.jpg?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+              "website": null,
+              "hours": null
+            },
+            "level": 2,
+            "reason": "по вашему интересу",
+            "see": "Если вам интересна архитектура — здесь проездная арка начала XIX века, сооружённая в стене кремля на месте башни.",
+            "onRoute": false,
+            "order": null,
+            "source": "https://ru.wikipedia.org/wiki/%D0%92%D0%BE%D1%81%D0%BA%D1%80%D0%B5%D1%81%D0%B5%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%B0%D1%80%D0%BA%D0%B0"
+          },
+          {
+            "place": {
+              "id": "osm:node/288511832",
+              "name": "Пречистенская арка",
+              "kind": "building",
+              "lat": 58.5209419,
+              "lon": 31.277371,
+              "address": null,
+              "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/VNovgorodDetinets_PrechistenskayaArch_4233.JPG/330px-VNovgorodDetinets_PrechistenskayaArch_4233.JPG?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+              "website": null,
+              "hours": null
+            },
+            "level": 2,
+            "reason": "по вашему интересу",
+            "see": "Для любителя архитектуры: проездная арка начала XIX века в стене кремля, ведущая на территорию со стороны Волхова.",
+            "onRoute": false,
+            "order": null,
+            "source": "https://ru.wikipedia.org/wiki/%D0%9F%D1%80%D0%B5%D1%87%D0%B8%D1%81%D1%82%D0%B5%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%B0%D1%80%D0%BA%D0%B0"
+          },
+          {
+            "place": {
+              "id": "osm:way/28258177",
+              "name": "Пантелеймоновская церковь",
+              "kind": "temple",
+              "lat": 58.5286659,
+              "lon": 31.2777197,
+              "address": "Тихвинская улица",
+              "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Tihvinskaya_ul_VN_%283%29.JPG/330px-Tihvinskaya_ul_VN_%283%29.JPG?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+              "website": null,
+              "hours": null
+            },
+            "level": 1,
+            "reason": "по вашему интересу и одно из главных мест рядом",
+            "see": "Если вам интересна архитектура — здесь православный храм Святого Пантелеимона Целителя в Неревском конце.",
+            "onRoute": false,
+            "order": null,
+            "source": "https://ru.wikipedia.org/wiki/%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%BE-%D0%9A%D0%BE%D1%87%D0%B0%D0%BD%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F_%D1%86%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C"
+          },
+          {
+            "place": {
+              "id": "osm:way/88328011",
+              "name": "Церковь Димитрия Солунского",
+              "kind": "temple",
+              "lat": 58.5223903,
+              "lon": 31.2901611,
+              "address": "Большая Московская улица",
+              "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Dmitry_Solunsky_Church.jpg/330px-Dmitry_Solunsky_Church.jpg?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+              "website": null,
+              "hours": null
+            },
+            "level": 1,
+            "reason": "по вашему интересу и одно из главных мест рядом",
+            "see": "Для любителя архитектуры: приходской православный храм Димитрия Солунского близ перекрёстка улиц Фёдоровский ручей и Большой Московской.",
+            "onRoute": false,
+            "order": null,
+            "source": "https://ru.wikipedia.org/wiki/%D0%A6%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C_%D0%94%D0%B8%D0%BC%D0%B8%D1%82%D1%80%D0%B8%D1%8F_%D0%A1%D0%BE%D0%BB%D1%83%D0%BD%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%28%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D0%B9_%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%29"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "delayMs": 300,
+    "line": {
+      "type": "done",
+      "story": {
+        "object": {
+          "id": "wd:Q4113390",
+          "name": "Грановитая палата",
+          "type": "музей / гражданская постройка с музеем",
+          "built": "1433 год",
+          "status": "объект культурного наследия России федерального значения",
+          "address": null,
+          "website": null,
+          "lat": 58.522777777778,
+          "lon": 31.276388888889
+        },
+        "essence": "Владычная (Грановитая) палата — единственное сохранившееся гражданское здание средневекового Новгорода, построенное в стиле кирпичной готики [1, 9]. Оно служило административным центром Новгородской республики и сегодня является музеем декоративно-прикладного искусства [1, 3].",
+        "cover": {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/%D0%92%D0%BD%D0%B5%D1%88%D0%BD%D0%B8%D0%B9_%D0%B2%D0%B8%D0%B4_%281%29.JPG/1280px-%D0%92%D0%BD%D0%B5%D1%88%D0%BD%D0%B8%D0%B9_%D0%B2%D0%B8%D0%B4_%281%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%BD%D0%B5%D1%88%D0%BD%D0%B8%D0%B9_%D0%B2%D0%B8%D0%B4_(1).JPG",
+          "caption": "Грановитая палата",
+          "author": "Wikimedia Commons",
+          "license": "Public domain",
+          "year": null,
+          "verified": true
+        },
+        "blocks": [
+          {
+            "id": "s1",
+            "title": "Что перед вами",
+            "forYou": null,
+            "form": "text",
+            "text": "Перед вами Владычная, или Грановитая, палата — одно из самых известных зданий Великого Новгорода [3]. Это единственное сохранившееся гражданское сооружение средневекового города, которое дошло до нас с большими изменениями [3]. Палата была заложена в 1433 году по приказу новгородского архиепископа Евфимия II как часть комплекса Владычного двора [1]. Здание построено в стиле кирпичной готики и включено в список всемирного наследия ЮНЕСКО [1]. В XV веке оно служило местом заседаний совета знати и суда Новгородской республики [1]. Сейчас здесь располагается собрание декоративно-прикладного и ювелирного искусства Новгородского музея-заповедника [1, 3]. Коллекция охватывает период с V по XIX век и включает предметы из соборных и монастырских ризниц [1, 3].",
+            "look": [
+              "фасад",
+              "стены"
+            ],
+            "items": [],
+            "extras": [
+              {
+                "type": "then_now",
+                "caption": "после 1917 г.: Грановитая палата (1972)",
+                "then": {
+                  "url": "https://pastvu.com/_p/d/n/1/f/n1faaxnx8tfe2fqe3l.jpg",
+                  "page": "https://pastvu.com/p/2435696",
+                  "caption": "Грановитая палата (1972)",
+                  "author": "PastVu, снимок №2435696",
+                  "license": null,
+                  "year": 1972,
+                  "verified": false
+                },
+                "now": {
+                  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/%D0%92%D0%BD%D0%B5%D1%88%D0%BD%D0%B8%D0%B9_%D0%B2%D0%B8%D0%B4_%281%29.JPG/1280px-%D0%92%D0%BD%D0%B5%D1%88%D0%BD%D0%B8%D0%B9_%D0%B2%D0%B8%D0%B4_%281%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+                  "page": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%BD%D0%B5%D1%88%D0%BD%D0%B8%D0%B9_%D0%B2%D0%B8%D0%B4_(1).JPG",
+                  "caption": "Грановитая палата",
+                  "author": "Wikimedia Commons",
+                  "license": "Public domain",
+                  "year": null,
+                  "verified": true
+                }
+              },
+              {
+                "type": "number",
+                "value": "1433 год",
+                "caption": "Дата заложения палаты по приказу архиепископа Евфимия II"
+              }
+            ],
+            "photos": [
+              {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B5%D0%BC%D0%BB%D1%8C%2C_%D0%93%D1%80%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%82%D0%B0%D1%8F_%D0%BF%D0%B0%D0%BB%D0%B0%D1%82%D0%B0%2C_%D0%BF%D0%BE%D0%B4%D0%B2%D0%B0%D0%BB.jpg/1280px-%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B5%D0%BC%D0%BB%D1%8C%2C_%D0%93%D1%80%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%82%D0%B0%D1%8F_%D0%BF%D0%B0%D0%BB%D0%B0%D1%82%D0%B0%2C_%D0%BF%D0%BE%D0%B4%D0%B2%D0%B0%D0%BB.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+                "page": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B5%D0%BC%D0%BB%D1%8C,_%D0%93%D1%80%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%82%D0%B0%D1%8F_%D0%BF%D0%B0%D0%BB%D0%B0%D1%82%D0%B0,_%D0%BF%D0%BE%D0%B4%D0%B2%D0%B0%D0%BB.jpg",
+                "caption": "Новгородский кремль, Грановитая палата, подвал",
+                "author": "Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "year": null,
+                "verified": true
+              }
+            ]
+          },
+          {
+            "id": "s2",
+            "title": "История",
+            "forYou": null,
+            "form": "text",
+            "text": "Судьба здания тесно связана с политической историей города, от независимости республики до вхождения в состав Русского государства.",
+            "look": [],
+            "items": [],
+            "extras": [],
+            "photos": []
+          },
+          {
+            "id": "s3",
+            "title": "Архитектура",
+            "forYou": "Архитектура",
+            "form": "timeline",
+            "text": "События разных эпох оставили след в облике здания, которое неоднократно перестраивалось и меняло свои формы.",
+            "look": [
+              "стрельчатая арка портала",
+              "лопатка с нишей"
+            ],
+            "items": [
+              {
+                "title": "",
+                "text": "Строительство в стиле кирпичной готики с галереями",
+                "date": "XV век",
+                "value": null,
+                "answer": null,
+                "mark": "fact",
+                "photo": null
+              },
+              {
+                "title": "",
+                "text": "Реставрация и раскрытие средневековых залов",
+                "date": "2005-2014",
+                "value": null,
+                "answer": null,
+                "mark": "fact",
+                "photo": null
+              }
+            ],
+            "extras": [],
+            "photos": [
+              {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B5%D0%BC%D0%BB%D1%8C%2C_%D0%93%D1%80%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%82%D0%B0%D1%8F_%D0%BF%D0%B0%D0%BB%D0%B0%D1%82%D0%B0%2C_%D0%BA%D0%BE%D0%BB%D0%BE%D0%BD%D0%BD%D0%B0.jpg/1280px-%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B5%D0%BC%D0%BB%D1%8C%2C_%D0%93%D1%80%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%82%D0%B0%D1%8F_%D0%BF%D0%B0%D0%BB%D0%B0%D1%82%D0%B0%2C_%D0%BA%D0%BE%D0%BB%D0%BE%D0%BD%D0%BD%D0%B0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+                "page": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B5%D0%BC%D0%BB%D1%8C,_%D0%93%D1%80%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%82%D0%B0%D1%8F_%D0%BF%D0%B0%D0%BB%D0%B0%D1%82%D0%B0,_%D0%BA%D0%BE%D0%BB%D0%BE%D0%BD%D0%BD%D0%B0.jpg",
+                "caption": "Новгородский кремль, Грановитая палата, колонна",
+                "author": "Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "year": null,
+                "verified": true
+              },
+              {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B5%D0%BC%D0%BB%D1%8C%2C_%D0%93%D1%80%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%82%D0%B0%D1%8F_%D0%BF%D0%B0%D0%BB%D0%B0%D1%82%D0%B0%2C_%D1%81%D0%B2%D0%BE%D0%B4.jpg/1280px-%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B5%D0%BC%D0%BB%D1%8C%2C_%D0%93%D1%80%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%82%D0%B0%D1%8F_%D0%BF%D0%B0%D0%BB%D0%B0%D1%82%D0%B0%2C_%D1%81%D0%B2%D0%BE%D0%B4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+                "page": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B5%D0%BC%D0%BB%D1%8C,_%D0%93%D1%80%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%82%D0%B0%D1%8F_%D0%BF%D0%B0%D0%BB%D0%B0%D1%82%D0%B0,_%D1%81%D0%B2%D0%BE%D0%B4.jpg",
+                "caption": "Новгородский кремль, Грановитая палата, свод",
+                "author": "Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "year": null,
+                "verified": true
+              }
+            ]
+          },
+          {
+            "id": "s4",
+            "title": "Устройство и конструкция",
+            "forYou": "Архитектура",
+            "form": "text",
+            "text": "Особое место занимает одностолпный зал первого этажа, который изначально имел отдельный парадный вход [6]. Его пространство организовано вокруг невысокого центрального столба, на который опираются своды [2, 5]. Потолок представляет собой сложную систему нервюр — выступающих ребер свода, образующих звездчатый рисунок [1, 2]. Эти ребра выполнены из лекального, то есть фигурного, кирпича, профили которого вырезались по сырцу [2]. Кладка сводов изначально была небрежной, так как мастера рассчитывали на последующее оштукатуривание и роспись [2]. Свет в зал проникает через симметрично расположенные удлиненные окна, что подчеркивает пластику консолей и глубину ниш [2]. Помимо этого зала, в здании расположены Западные и Восточные сени, а также Старая Крестовая палата [2, 6]. В структуре здания выделяют около десяти исторических слоев, что делает его крайне многослойным памятником [10].",
+            "look": [],
+            "items": [],
+            "extras": [],
+            "photos": [
+              {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/000_Granovit%D1%8B%D1%87_01.JPG/1280px-000_Granovit%D1%8B%D1%87_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+                "page": "https://commons.wikimedia.org/wiki/File:000_Granovit%D1%8B%D1%87_01.JPG",
+                "caption": "Vladychnaya Palata (interior)",
+                "author": "Wikimedia Commons",
+                "license": "CC BY-SA 3.0",
+                "year": null,
+                "verified": true
+              }
+            ]
+          },
+          {
+            "id": "s5",
+            "title": "Внутри",
+            "forYou": "Архитектура",
+            "form": "text",
+            "text": "Сложная архитектура залов служит обрамлением для сохранившихся предметов искусства и древних росписей.",
+            "look": [],
+            "items": [],
+            "extras": [],
+            "photos": []
+          },
+          {
+            "id": "s6",
+            "title": "Неожиданные факты",
+            "forYou": "Архитектура",
+            "form": "text",
+            "text": "Даже название этого здания стало предметом дискуссий среди исследователей и историков.",
+            "look": [
+              "восточный фасад"
+            ],
+            "items": [],
+            "extras": [
+              {
+                "type": "compare",
+                "leftTitle": "Версия фасада",
+                "left": "Название от «бриллиантового» руста (выступающих камней) восточной стены",
+                "rightTitle": "Версия сводов",
+                "right": "Название от готических нервюр-граней на потолке"
+              }
+            ],
+            "photos": [
+              {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B5%D0%BC%D0%BB%D1%8C%2C_%D0%93%D1%80%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%82%D0%B0%D1%8F_%D0%BF%D0%B0%D0%BB%D0%B0%D1%82%D0%B0.jpg/1280px-%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B5%D0%BC%D0%BB%D1%8C%2C_%D0%93%D1%80%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%82%D0%B0%D1%8F_%D0%BF%D0%B0%D0%BB%D0%B0%D1%82%D0%B0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+                "page": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B5%D0%BC%D0%BB%D1%8C,_%D0%93%D1%80%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%82%D0%B0%D1%8F_%D0%BF%D0%B0%D0%BB%D0%B0%D1%82%D0%B0.jpg",
+                "caption": "Новгородский кремль, Грановитая палата",
+                "author": "Wikimedia Commons",
+                "license": "CC BY-SA 4.0",
+                "year": null,
+                "verified": true
+              }
+            ]
+          }
+        ],
+        "timeline": [
+          {
+            "date": "1433 год",
+            "text": "Заложение Владычной палаты по приказу архиепископа Евфимия",
+            "mark": "fact",
+            "sources": [
+              1,
+              3,
+              11
+            ]
+          },
+          {
+            "date": "1441 год",
+            "text": "Распись памятника фресками",
+            "mark": "fact",
+            "sources": [
+              1
+            ]
+          },
+          {
+            "date": "1478 год",
+            "text": "Оглашение указа Ивана III о присоединении Новгородской земли к Русскому государству в парадном зале",
+            "mark": "fact",
+            "sources": [
+              1,
+              3
+            ]
+          },
+          {
+            "date": "1570 год",
+            "text": "Приезд Ивана Грозного и устройство им пира",
+            "mark": "fact",
+            "sources": [
+              3,
+              5,
+              9
+            ]
+          },
+          {
+            "date": "1822 год",
+            "text": "Освящение в парадном зале церкви во имя архиепископа Иоанна Новгородского",
+            "mark": "fact",
+            "sources": [
+              1,
+              5,
+              12
+            ]
+          },
+          {
+            "date": "после 1917 г.",
+            "text": "Упразднение церкви в верхнем зале",
+            "mark": "fact",
+            "sources": [
+              5
+            ]
+          },
+          {
+            "date": "2005 год",
+            "text": "Начало исследовательских и восстановительных работ",
+            "mark": "fact",
+            "sources": [
+              1
+            ]
+          },
+          {
+            "date": "2014 год",
+            "text": "Завершение реставрации фресок",
+            "mark": "fact",
+            "sources": [
+              1
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "id": "f4",
+            "text": "Первоначально здание было окружено открытой галереей с высокими стрельчатыми окнами.",
+            "mark": "fact",
+            "sources": [
+              5,
+              13
+            ]
+          },
+          {
+            "id": "f5",
+            "text": "В палате изначально были предусмотрены системы отопления и канализации.",
+            "mark": "fact",
+            "sources": [
+              12
+            ]
+          },
+          {
+            "id": "f6",
+            "text": "Нижние этажи здания использовались для хозяйственных целей: как кладовые, погреба и столовые палаты.",
+            "mark": "fact",
+            "sources": [
+              5
+            ]
+          }
+        ],
+        "gallery": [
+          {
+            "url": "https://pastvu.com/_p/d/w/z/m/wzm95k7ancwy9xok2u.jpg",
+            "page": "https://pastvu.com/p/248245",
+            "caption": "Грановитая палата до реставрационного ремонта (1948)",
+            "author": "PastVu, снимок №248245",
+            "license": null,
+            "year": 1948,
+            "verified": false
+          },
+          {
+            "url": "https://pastvu.com/_p/d/0/w/c/0wcxy5tnx3f2zqllzz.jpg",
+            "page": "https://pastvu.com/p/2456143",
+            "caption": "Владычная палата (1972)",
+            "author": "PastVu, снимок №2456143",
+            "license": null,
+            "year": 1972,
+            "verified": false
+          },
+          {
+            "url": "https://pastvu.com/_p/d/1/m/a/1maz3qmjj57i9lb830.jpg",
+            "page": "https://pastvu.com/p/1278080",
+            "caption": "Грановитая палата (1961)",
+            "author": "PastVu, снимок №1278080",
+            "license": null,
+            "year": 1961,
+            "verified": false
+          },
+          {
+            "url": "https://pastvu.com/_p/d/2/n/c/2nc1382yzcrxy7ci1d.jpg",
+            "page": "https://pastvu.com/p/672724",
+            "caption": "Детинец. Грановитая палата (1971)",
+            "author": "PastVu, снимок №672724",
+            "license": null,
+            "year": 1971,
+            "verified": false
+          }
+        ],
+        "map": {
+          "title": "Куда дальше",
+          "points": [
+            {
+              "place": {
+                "id": "osm:way/27676507",
+                "name": "Церковь Входа Господня в Иерусалим",
+                "kind": "temple",
+                "lat": 58.5216138,
+                "lon": 31.2768398,
+                "address": null,
+                "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Church_of_the_Entrance_into_Jerusalem_in_Veliky_Novgorod._Main_view%2C_winter_2013.jpg/330px-Church_of_the_Entrance_into_Jerusalem_in_Veliky_Novgorod._Main_view%2C_winter_2013.jpg?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+                "website": null,
+                "hours": null
+              },
+              "level": 3,
+              "reason": "по вашему интересу и одно из главных мест рядом",
+              "see": "По вашему интересу и одно из главных мест рядом: Церковь Входа в Иерусали́м в Великом Новгороде находится на территории Новгородского Детинца с юго-восточной стороны от Софийского собора.",
+              "onRoute": true,
+              "order": 1,
+              "source": "https://ru.wikipedia.org/wiki/%D0%A6%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C_%D0%92%D1%85%D0%BE%D0%B4%D0%B0_%D0%B2_%D0%98%D0%B5%D1%80%D1%83%D1%81%D0%B0%D0%BB%D0%B8%D0%BC_%28%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D0%B9_%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%29"
+            },
+            {
+              "place": {
+                "id": "osm:way/26333895",
+                "name": "Новгородский кремль",
+                "kind": "fortress",
+                "lat": 58.5208588,
+                "lon": 31.2754861,
+                "address": null,
+                "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Velikiy_Novgorod_Detinets_aerial_3.jpg/330px-Velikiy_Novgorod_Detinets_aerial_3.jpg?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+                "website": null,
+                "hours": {
+                  "week": null,
+                  "exceptions": [],
+                  "text": "Часы работы: 6:00 – 24:00",
+                  "source": "web",
+                  "url": "https://novgorodmuseum.ru/muzei/novgorodskij-kreml",
+                  "checkedAt": null
+                }
+              },
+              "level": 3,
+              "reason": "по вашему интересу и одно из главных мест рядом",
+              "see": "Для любителя архитектуры: памятник федерального значения, крепость на берегу Волхова, впервые упомянутая в 1044 году.",
+              "onRoute": true,
+              "order": 2,
+              "source": "https://ru.wikipedia.org/wiki/%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%B8%D0%B9_%D0%B4%D0%B5%D1%82%D0%B8%D0%BD%D0%B5%D1%86"
+            },
+            {
+              "place": {
+                "id": "osm:way/27676501",
+                "name": "Церковь Андрея Стратилата",
+                "kind": "temple",
+                "lat": 58.5194857,
+                "lon": 31.2757774,
+                "address": null,
+                "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Andrey_Stratilat_Church.jpg/330px-Andrey_Stratilat_Church.jpg?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+                "website": null,
+                "hours": {
+                  "week": null,
+                  "exceptions": [],
+                  "text": "Время работы. 10:00–13:00, 14:00–18:00",
+                  "source": "web",
+                  "url": "https://ru.trip.com/travel-guide/attraction/veliky-novgorod/church-of-st-stratelates-142438070?poiType=3",
+                  "checkedAt": null
+                }
+              },
+              "level": 3,
+              "reason": "по вашему интересу и одно из главных мест рядом",
+              "see": "Если вам интересна архитектура — здесь храм XV—XVII веков с однопролётной звонницей над входом и маленькой главкой.",
+              "onRoute": true,
+              "order": 3,
+              "source": "https://ru.wikipedia.org/wiki/%D0%A6%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C_%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D1%8F_%D0%A1%D1%82%D1%80%D0%B0%D1%82%D0%B8%D0%BB%D0%B0%D1%82%D0%B0"
+            },
+            {
+              "place": {
+                "id": "osm:way/27799141",
+                "name": "Музей изобразительных искусств",
+                "kind": "museum",
+                "lat": 58.5217895,
+                "lon": 31.2698065,
+                "address": "Мерецкова-Волосова улица",
+                "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D0%B9_%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%2C_%D0%B4%D0%B2%D0%BE%D1%80%D1%8F%D0%BD%D1%81%D0%BA%D0%BE%D0%B5_%D1%81%D0%BE%D0%B1%D1%80%D0%B0%D0%BD%D0%B8%D0%B5_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83.jpg/330px-%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D0%B9_%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%2C_%D0%B4%D0%B2%D0%BE%D1%80%D1%8F%D0%BD%D1%81%D0%BA%D0%BE%D0%B5_%D1%81%D0%BE%D0%B1%D1%80%D0%B0%D0%BD%D0%B8%D0%B5_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83.jpg?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+                "website": null,
+                "hours": {
+                  "week": {
+                    "mon": [],
+                    "tue": [
+                      {
+                        "open": "10:00",
+                        "close": "18:00"
+                      }
+                    ],
+                    "wed": [
+                      {
+                        "open": "10:00",
+                        "close": "18:00"
+                      }
+                    ],
+                    "thu": [
+                      {
+                        "open": "13:00",
+                        "close": "21:00"
+                      }
+                    ],
+                    "fri": [
+                      {
+                        "open": "10:00",
+                        "close": "18:00"
+                      }
+                    ],
+                    "sat": [
+                      {
+                        "open": "10:00",
+                        "close": "18:00"
+                      }
+                    ],
+                    "sun": [
+                      {
+                        "open": "10:00",
+                        "close": "18:00"
+                      }
+                    ]
+                  },
+                  "exceptions": [
+                    "последняя среда месяца — выходной"
+                  ],
+                  "text": "вт–ср, пт–вс 10:00–18:00; чт 13:00–21:00; последн. ср месяца выходной",
+                  "source": "openstreetmap",
+                  "url": "https://www.openstreetmap.org/way/27799141",
+                  "checkedAt": "2025-04-20"
+                }
+              },
+              "level": 2,
+              "reason": "по вашему интересу и одно из главных мест рядом",
+              "see": "Для ценителей архитектуры: трёхэтажное кирпичное здание Дворянского собрания в стиле классицизма с оградой.",
+              "onRoute": true,
+              "order": 4,
+              "source": "https://ru.wikipedia.org/wiki/%D0%97%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5_%D0%B4%D0%B2%D0%BE%D1%80%D1%8F%D0%BD%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D1%81%D0%BE%D0%B1%D1%80%D0%B0%D0%BD%D0%B8%D1%8F_%28%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D0%B9_%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%29"
+            },
+            {
+              "place": {
+                "id": "osm:node/3673047612",
+                "name": "Воскресенская арка",
+                "kind": "building",
+                "lat": 58.521945,
+                "lon": 31.2736882,
+                "address": null,
+                "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/%D0%92%D0%BE%D1%81%D0%BA%D1%80%D0%B5%D1%81%D0%B5%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%B0%D1%80%D0%BA%D0%B0_%D0%BD%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%B4%D0%B5%D1%82%D0%B8%D0%BD%D1%86%D0%B0.jpg/330px-%D0%92%D0%BE%D1%81%D0%BA%D1%80%D0%B5%D1%81%D0%B5%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%B0%D1%80%D0%BA%D0%B0_%D0%BD%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%B4%D0%B5%D1%82%D0%B8%D0%BD%D1%86%D0%B0.jpg?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+                "website": null,
+                "hours": null
+              },
+              "level": 2,
+              "reason": "по вашему интересу",
+              "see": "Если вам интересна архитектура — здесь проездная арка начала XIX века, сооружённая в стене кремля на месте башни.",
+              "onRoute": false,
+              "order": null,
+              "source": "https://ru.wikipedia.org/wiki/%D0%92%D0%BE%D1%81%D0%BA%D1%80%D0%B5%D1%81%D0%B5%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%B0%D1%80%D0%BA%D0%B0"
+            },
+            {
+              "place": {
+                "id": "osm:node/288511832",
+                "name": "Пречистенская арка",
+                "kind": "building",
+                "lat": 58.5209419,
+                "lon": 31.277371,
+                "address": null,
+                "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/VNovgorodDetinets_PrechistenskayaArch_4233.JPG/330px-VNovgorodDetinets_PrechistenskayaArch_4233.JPG?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+                "website": null,
+                "hours": null
+              },
+              "level": 2,
+              "reason": "по вашему интересу",
+              "see": "Для любителя архитектуры: проездная арка начала XIX века в стене кремля, ведущая на территорию со стороны Волхова.",
+              "onRoute": false,
+              "order": null,
+              "source": "https://ru.wikipedia.org/wiki/%D0%9F%D1%80%D0%B5%D1%87%D0%B8%D1%81%D1%82%D0%B5%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%B0%D1%80%D0%BA%D0%B0"
+            },
+            {
+              "place": {
+                "id": "osm:way/28258177",
+                "name": "Пантелеймоновская церковь",
+                "kind": "temple",
+                "lat": 58.5286659,
+                "lon": 31.2777197,
+                "address": "Тихвинская улица",
+                "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Tihvinskaya_ul_VN_%283%29.JPG/330px-Tihvinskaya_ul_VN_%283%29.JPG?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+                "website": null,
+                "hours": null
+              },
+              "level": 1,
+              "reason": "по вашему интересу и одно из главных мест рядом",
+              "see": "Если вам интересна архитектура — здесь православный храм Святого Пантелеимона Целителя в Неревском конце.",
+              "onRoute": false,
+              "order": null,
+              "source": "https://ru.wikipedia.org/wiki/%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%BE-%D0%9A%D0%BE%D1%87%D0%B0%D0%BD%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F_%D1%86%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C"
+            },
+            {
+              "place": {
+                "id": "osm:way/88328011",
+                "name": "Церковь Димитрия Солунского",
+                "kind": "temple",
+                "lat": 58.5223903,
+                "lon": 31.2901611,
+                "address": "Большая Московская улица",
+                "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Dmitry_Solunsky_Church.jpg/330px-Dmitry_Solunsky_Church.jpg?utm_source=ru.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+                "website": null,
+                "hours": null
+              },
+              "level": 1,
+              "reason": "по вашему интересу и одно из главных мест рядом",
+              "see": "Для любителя архитектуры: приходской православный храм Димитрия Солунского близ перекрёстка улиц Фёдоровский ручей и Большой Московской.",
+              "onRoute": false,
+              "order": null,
+              "source": "https://ru.wikipedia.org/wiki/%D0%A6%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C_%D0%94%D0%B8%D0%BC%D0%B8%D1%82%D1%80%D0%B8%D1%8F_%D0%A1%D0%BE%D0%BB%D1%83%D0%BD%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%28%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D0%B9_%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%29"
+            }
+          ]
+        },
+        "sources": [
+          {
+            "n": 1,
+            "title": "Владычная палата — Википедия",
+            "url": "https://ru.wikipedia.org/wiki/Владычная_палата"
+          },
+          {
+            "n": 2,
+            "title": "Великий Новгород. Кремль. Владычная (Грановитая) палата. 1433 год.",
+            "url": "https://aria-art.ru/0/N/Novgorod. Kreml'. Vladychnaja palata/2.html"
+          },
+          {
+            "n": 3,
+            "title": "Владычная (Грановитая) палата | Новгородский музей-заповедник",
+            "url": "https://novgorodmuseum.ru/muzei/vladychnaya-granovitaya-palata"
+          },
+          {
+            "n": 4,
+            "title": "Владычная (Грановитая) палата , Великий Новгород - «Богатая выставка церковных атрибутов. Интересная кирпичная кладка сводов с нервюрами» | отзывы",
+            "url": "https://irecommend.ru/content/bogataya-vystavka-tserkovnykh-atributov-interesnaya-kirpichnaya-kladka-svodov-s-nervyurami"
+          },
+          {
+            "n": 5,
+            "title": "Грановитая палата",
+            "url": "https://www.novgorod.ru/read/information/sightseen/novgorod/detinec/faceted-chamber"
+          },
+          {
+            "n": 6,
+            "title": "Виртуальный тур по Владычной (Грановитой) палате Новгородского кремля - Российское историческое общество",
+            "url": "https://historyrussia.org/sobytiya/virtualnyj-tur-po-vladychnoj-granovitoj-palate-novgorodskogo-kremlya.html"
+          },
+          {
+            "n": 7,
+            "title": "Программные основы первоначальной фресковой декорации ...",
+            "url": "https://actual-art.org/files/sb/09/Tsarevskaya.pdf"
+          },
+          {
+            "n": 8,
+            "title": "ММК(Музей Московского Кремля)",
+            "url": "https://kreml.ru/museums/arxitekturnyi-ansambl-moskovskogo-kremlia/istoriia"
+          },
+          {
+            "n": 9,
+            "title": "Под готическими сводами: история единственного гражданского ...",
+            "url": "https://vk.ru/@rosreestr53-pod-goticheskimi-svodami-istoriya-edinstvennogo-grazhdanskog"
+          },
+          {
+            "n": 10,
+            "title": "Из глубины веков | Новгородские ведомости",
+            "url": "https://novvedomosti.ru/articles/culture/28197"
+          },
+          {
+            "n": 11,
+            "title": "Проблема сохранение искусства старины - ЛИКТ 590",
+            "url": "http://wiki.likt590.ru/doku.php/proekty_uchenikov_10a:soxranenie_iskusstva_drevnej_rusi._tixonova_anna_morar_kristina"
+          },
+          {
+            "n": 12,
+            "title": "Pinsteps. Владычная (Грановитая) палата",
+            "url": "https://web.pinsteps.com/place/5762f1a7?l=ru"
+          },
+          {
+            "n": 13,
+            "title": "Грановитая палата - описание, история, советы как добраться",
+            "url": "https://www.bigtranstour.ru/info/vv/granovitaya-palata.html"
+          }
+        ],
+        "warnings": [
+          "Элементы блоков без опоры на источник выброшены: 1.",
+          "Режим работы из сети: найден у 2 из 5 точек без данных OSM.",
+          "Подписи точек без опоры на выдержку заменены выдержкой: 1."
+        ]
+      }
+    }
+  }
+]

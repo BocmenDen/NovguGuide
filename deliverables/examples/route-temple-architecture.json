@@ -1,0 +1,187 @@
+{
+  "_comment": "DEMO: ответ сервера AI Guide в mock-режиме (launch profile mock, mock-провайдеры и записанные ответы модели); данные демонстрационные, реальные сервисы не вызывались.",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/routes/generate",
+    "body": {
+      "origin": {
+        "latitude": 58.5215,
+        "longitude": 31.2755
+      },
+      "preferences": {
+        "routePointCount": 4,
+        "objectCategories": [
+          "temple",
+          "architecture"
+        ],
+        "avoidViewed": true
+      },
+      "history": {
+        "viewedObjects": [
+          {
+            "objectId": "demo:sofia",
+            "viewedAt": "2026-11-24T12:00:00Z"
+          }
+        ],
+        "previousRoutes": []
+      }
+    }
+  },
+  "status": 200,
+  "response": {
+    "id": "route-05042eaaa3c3",
+    "origin": {
+      "latitude": 58.5215,
+      "longitude": 31.2755
+    },
+    "points": [
+      {
+        "order": 1,
+        "object": {
+          "id": "demo:belfry",
+          "name": "Звонница Софийского собора",
+          "aliases": [
+            "Софийская звонница"
+          ],
+          "categories": [
+            "architecture",
+            "historicBuilding"
+          ],
+          "location": {
+            "latitude": 58.5218,
+            "longitude": 31.2766
+          },
+          "address": "Новгородский кремль (DEMO)",
+          "sourceRefs": [
+            "demo-catalog:demo:belfry"
+          ],
+          "thumbnail": null,
+          "isDemo": true
+        },
+        "reason": "Звонница рядом с собором; у неё выставлены колокола.",
+        "distanceFromPreviousMeters": 94,
+        "durationFromPreviousSeconds": 75
+      },
+      {
+        "order": 2,
+        "object": {
+          "id": "demo:palace",
+          "name": "Владычная (Грановитая) палата",
+          "aliases": [
+            "Грановитая палата",
+            "Владычная палата",
+            "Палата Евфимия"
+          ],
+          "categories": [
+            "historicBuilding",
+            "architecture",
+            "museum"
+          ],
+          "location": {
+            "latitude": 58.52251,
+            "longitude": 31.2765
+          },
+          "address": "Новгородский кремль (DEMO)",
+          "sourceRefs": [
+            "demo-catalog:demo:palace"
+          ],
+          "thumbnail": null,
+          "isDemo": true
+        },
+        "reason": "Гражданская постройка 1433 года с нервюрными сводами — редкая архитектура и музей.",
+        "distanceFromPreviousMeters": 103,
+        "durationFromPreviousSeconds": 82
+      },
+      {
+        "order": 3,
+        "object": {
+          "id": "demo:yaroslav",
+          "name": "Ярославово дворище",
+          "aliases": [
+            "Никольский собор",
+            "Николо-Дворищенский собор",
+            "Ярославов двор"
+          ],
+          "categories": [
+            "archaeology",
+            "architecture",
+            "temple"
+          ],
+          "location": {
+            "latitude": 58.51866,
+            "longitude": 31.28475
+          },
+          "address": "Торговая сторона (DEMO)",
+          "sourceRefs": [
+            "demo-catalog:demo:yaroslav"
+          ],
+          "thumbnail": null,
+          "isDemo": true
+        },
+        "reason": "Место новгородского веча и Никольский собор — история и археология.",
+        "distanceFromPreviousMeters": 835,
+        "durationFromPreviousSeconds": 668
+      },
+      {
+        "order": 4,
+        "object": {
+          "id": "demo:spas-ilyina",
+          "name": "Церковь Спаса Преображения на Ильине улице",
+          "aliases": [
+            "Спас на Ильине",
+            "Спаса Преображения на Ильине"
+          ],
+          "categories": [
+            "temple",
+            "architecture"
+          ],
+          "location": {
+            "latitude": 58.5176,
+            "longitude": 31.2911
+          },
+          "address": "Ильина улица (DEMO)",
+          "sourceRefs": [
+            "demo-catalog:demo:spas-ilyina"
+          ],
+          "thumbnail": null,
+          "isDemo": true
+        },
+        "reason": "Храм с росписями Феофана Грека — для интереса к храмам и живописи.",
+        "distanceFromPreviousMeters": 503,
+        "durationFromPreviousSeconds": 402
+      }
+    ],
+    "geometry": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          31.2755,
+          58.5215
+        ],
+        [
+          31.2766,
+          58.5218
+        ],
+        [
+          31.2765,
+          58.52251
+        ],
+        [
+          31.28475,
+          58.51866
+        ],
+        [
+          31.2911,
+          58.5176
+        ]
+      ]
+    },
+    "totalDistanceMeters": 1535,
+    "totalDurationSeconds": 1227,
+    "routingStatus": "verified",
+    "warnings": [
+      "DEMO: пешеходная геометрия построена mock-геосервисом.",
+      "DEMO: точки и геометрия — демонстрационные данные mock-режима."
+    ]
+  }
+}

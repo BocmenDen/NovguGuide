@@ -1,0 +1,108 @@
+{
+  "_comment": "DEMO: записанный ответ модели для демонстрационных данных; факты не проверены по реальным источникам. Роль ResearchExtractor: выписка из ОДНОГО источника s3 объекта demo:millennium (цитаты дословные).",
+  "_demo": true,
+  "_documentTitle": "Тысячелетие России (памятник) — Википедия (демонстрационная копия)",
+  "facts": [
+    {
+      "text": "Памятник «Тысячелетие России» открыт в 1862 году.",
+      "kind": "fact",
+      "topic": "history",
+      "dateLabel": "1862",
+      "yearFrom": 1862,
+      "yearTo": 1862,
+      "quote": "Памятник «Тысячелетие России» открыт в 1862 году",
+      "eventTitle": "Открытие памятника"
+    },
+    {
+      "text": "Памятник посвящён тысячелетию призвания варягов, которое отсчитывали от 862 года.",
+      "kind": "fact",
+      "topic": "history",
+      "dateLabel": null,
+      "yearFrom": null,
+      "yearTo": null,
+      "quote": "Памятник посвящён тысячелетию призвания варягов, которое отсчитывали от 862 года",
+      "eventTitle": null
+    },
+    {
+      "text": "В годы оккупации 1941–1944 годов памятник был разобран.",
+      "kind": "fact",
+      "topic": "history",
+      "dateLabel": "1941–1944",
+      "yearFrom": 1941,
+      "yearTo": 1944,
+      "quote": "В годы оккупации 1941–1944 годов памятник был разобран",
+      "eventTitle": "Памятник разобран"
+    },
+    {
+      "text": "После освобождения города памятник восстановили и вновь открыли в ноябре 1944 года.",
+      "kind": "fact",
+      "topic": "history",
+      "dateLabel": "ноябрь 1944",
+      "yearFrom": 1944,
+      "yearTo": 1944,
+      "quote": "После освобождения города памятник восстановили и вновь открыли в ноябре 1944 года",
+      "eventTitle": "Повторное открытие"
+    },
+    {
+      "text": "Авторы проекта — скульптор Михаил Микешин и архитектор Виктор Гартман.",
+      "kind": "fact",
+      "topic": "people",
+      "dateLabel": null,
+      "yearFrom": null,
+      "yearTo": null,
+      "quote": "Авторы проекта — скульптор Михаил Микешин и архитектор Виктор Гартман",
+      "eventTitle": null
+    },
+    {
+      "text": "Микешину на момент конкурса было 23 года.",
+      "kind": "fact",
+      "topic": "people",
+      "dateLabel": null,
+      "yearFrom": null,
+      "yearTo": null,
+      "quote": "Микешину на момент конкурса было 23 года",
+      "eventTitle": null
+    },
+    {
+      "text": "Композиция памятника напоминает шар-державу и колокол.",
+      "kind": "fact",
+      "topic": "architecture",
+      "dateLabel": null,
+      "yearFrom": null,
+      "yearTo": null,
+      "quote": "Композиция памятника напоминает шар-державу и колокол",
+      "eventTitle": null
+    },
+    {
+      "text": "Высота памятника — 15,7 метра.",
+      "kind": "fact",
+      "topic": "architecture",
+      "dateLabel": null,
+      "yearFrom": null,
+      "yearTo": null,
+      "quote": "Высота памятника — 15,7 метра",
+      "eventTitle": null
+    },
+    {
+      "text": "Всего на памятнике 128 фигур.",
+      "kind": "fact",
+      "topic": "curiosities",
+      "dateLabel": null,
+      "yearFrom": null,
+      "yearTo": null,
+      "quote": "Всего на памятнике 128 фигур",
+      "eventTitle": null
+    },
+    {
+      "text": "Среди изображённых на памятнике нет Ивана Грозного.",
+      "kind": "fact",
+      "topic": "curiosities",
+      "dateLabel": null,
+      "yearFrom": null,
+      "yearTo": null,
+      "quote": "Среди изображённых на памятнике нет Ивана Грозного",
+      "eventTitle": null
+    }
+  ],
+  "warnings": []
+}

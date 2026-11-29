@@ -1,0 +1,539 @@
+{
+  "object": {
+    "id": "demo:sofia",
+    "name": "Софийский собор",
+    "aliases": [
+      "Собор Святой Софии",
+      "Софийский собор Великого Новгорода",
+      "Sophia Cathedral"
+    ],
+    "categories": [
+      "temple",
+      "architecture"
+    ],
+    "location": {
+      "latitude": 58.52218,
+      "longitude": 31.27598
+    },
+    "address": "Новгородский кремль (DEMO)",
+    "sourceRefs": [
+      "demo-catalog:demo:sofia"
+    ],
+    "thumbnail": null,
+    "isDemo": true
+  },
+  "title": "Софийский собор",
+  "summary": "Собор, построенный в 1045–1050 годах по заказу князя Владимира Ярославича, был освящён в 1052 году и стал одним из древнейших храмов России. В течение веков он пережил разграбления, войны и реставрацию, сохраняя богатую историю и архитектурные особенности",
+  "blocks": [
+    {
+      "id": "b1-history",
+      "type": "history",
+      "heading": "История собора",
+      "paragraphs": [
+        "Восходя к северному фасаду, вы видите величественный каменный храм, возведённый в 1045–1050 годах по приказу новгородского князя Владимира Ярославича, который был сыном Ярослава Мудрого, и который, как отмечают летописи, предшествовал деревянной тринадцатиглавой Софийской церкви.",
+        "Собор был освящён в 1052 году, и с тех пор стал священным местом для верующих, а его каменные стены хранят память о первых храмах Новгорода.",
+        "Однако в 1570 году опричники Ивана Грозного разграбили храм, оставив лишь тень его прежней славы, а в 1611 году шведские войска разорили собор, когда Новгород находился под их контролем.",
+        "Несмотря на эти разрушения, исследователи связывают строителей с киевской архитектурной школой, что подчёркивает культурный обмен того времени.",
+        "В годы Великой Отечественной войны собор сильно пострадал, а немецкие оккупанты сняли позолоченный крест с центральной главы, который был возвращён в 2004 году и теперь хранится внутри собора, символизируя восстановление и память.",
+        "Масштабная реставрация собора проходила в 1950-е годы, в ходе которой были восстановлены многие архитектурные детали, сохранив его статус одного из древнейших храмов России."
+      ],
+      "factIds": [
+        "f-93a3ee1a49ce",
+        "f-1c9d05464d7e",
+        "f-82d7fe180cbc",
+        "f-4c2951fa3c12",
+        "f-45c365a0cabb",
+        "f-5b7d3d73e80a",
+        "f-813b16ad282c",
+        "f-5d9a8bacb275",
+        "f-441d811cb77d",
+        "f-5094254587e7",
+        "f-2f5c1d32ca3c",
+        "f-85899a077c0b"
+      ],
+      "sourceIds": [
+        "src-3181fa2e98b5",
+        "src-2e94ec3dc965"
+      ]
+    },
+    {
+      "id": "b2-legends",
+      "type": "legends",
+      "heading": "Легенды и поверья",
+      "paragraphs": [
+        "Посмотрите, как в легенде о Софийском соборе описывается происхождение Магдебургских врат XII века: одна версия утверждает, что они были военным трофеем, другая — что их заказали новгородцы."
+      ],
+      "factIds": [
+        "f-3df9cc05f67b"
+      ],
+      "sourceIds": [
+        "src-ce55ef8dd9b0"
+      ]
+    },
+    {
+      "id": "b3-architecture",
+      "type": "architecture",
+      "heading": "Архитектурные особенности",
+      "paragraphs": [
+        "Встаньте у западного портала и поднимите голову: над вами пять глав, и центральная горит золотом. Софийский собор — главный храм Новгородского кремля, и его величие ощущается уже при первом взгляде на массивную каменную структуру. Высота собора до креста центральной главы достигает 38 метров, что делает его заметным даже издалека. С трёх сторон основной объём собора окружают галереи, создающие ощущение открытого пространства внутри и вокруг храма. На вершине лестничной башни в западной галерее венчает шестая глава, подчеркивая вертикальность и торжественность сооружения."
+      ],
+      "factIds": [
+        "f-21f869b53b9c",
+        "f-7f156bd133ec",
+        "f-931f1aeea43e",
+        "f-dd7336aa14be",
+        "f-5aa93eec79ab"
+      ],
+      "sourceIds": [
+        "src-3181fa2e98b5"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "f-7f156bd133ec",
+      "text": "Софийский собор — главный храм Новгородского кремля.",
+      "kind": "fact",
+      "sourceIds": [
+        "src-3181fa2e98b5"
+      ],
+      "topic": "architecture",
+      "reliability": 1
+    },
+    {
+      "id": "f-93a3ee1a49ce",
+      "text": "Собор строился в 1045–1050 годах по заказу новгородского князя Владимира Ярославича.",
+      "kind": "fact",
+      "sourceIds": [
+        "src-3181fa2e98b5"
+      ],
+      "dateLabel": "1045–1050",
+      "topic": "history",
+      "yearFrom": 1045,
+      "yearTo": 1050,
+      "reliability": 1
+    },
+    {
+      "id": "f-4c2951fa3c12",
+      "text": "Собор был освящён в 1052 году.",
+      "kind": "fact",
+      "sourceIds": [
+        "src-3181fa2e98b5"
+      ],
+      "dateLabel": "1052",
+      "topic": "history",
+      "yearFrom": 1052,
+      "yearTo": 1052,
+      "reliability": 1
+    },
+    {
+      "id": "f-82d7fe180cbc",
+      "text": "Летописи упоминают, что до каменного собора в Новгороде стояла деревянная тринадцатиглавая Софийская церковь.",
+      "kind": "fact",
+      "sourceIds": [
+        "src-3181fa2e98b5"
+      ],
+      "topic": "history",
+      "reliability": 1
+    },
+    {
+      "id": "f-45c365a0cabb",
+      "text": "В 1570 году собор разграбили опричники Ивана Грозного.",
+      "kind": "fact",
+      "sourceIds": [
+        "src-3181fa2e98b5"
+      ],
+      "dateLabel": "1570",
+      "topic": "history",
+      "yearFrom": 1570,
+      "yearTo": 1570,
+      "reliability": 1
+    },
+    {
+      "id": "f-5b7d3d73e80a",
+      "text": "В 1611 году собор был разорён шведскими войсками, занявшими Новгород.",
+      "kind": "fact",
+      "sourceIds": [
+        "src-3181fa2e98b5"
+      ],
+      "dateLabel": "1611",
+      "topic": "history",
+      "yearFrom": 1611,
+      "yearTo": 1611,
+      "reliability": 1
+    },
+    {
+      "id": "f-21f869b53b9c",
+      "text": "У собора пять глав; центральная покрыта золочёной медью.",
+      "kind": "fact",
+      "sourceIds": [
+        "src-3181fa2e98b5"
+      ],
+      "topic": "architecture",
+      "reliability": 1
+    },
+    {
+      "id": "f-931f1aeea43e",
+      "text": "Высота собора до креста центральной главы — 38 метров.",
+      "kind": "fact",
+      "sourceIds": [
+        "src-3181fa2e98b5"
+      ],
+      "topic": "architecture",
+      "reliability": 1
+    },
+    {
+      "id": "f-dd7336aa14be",
+      "text": "С трёх сторон основной объём собора окружают галереи.",
+      "kind": "fact",
+      "sourceIds": [
+        "src-3181fa2e98b5"
+      ],
+      "topic": "architecture",
+      "reliability": 1
+    },
+    {
+      "id": "f-5aa93eec79ab",
+      "text": "Шестая глава венчает лестничную башню в западной галерее.",
+      "kind": "fact",
+      "sourceIds": [
+        "src-3181fa2e98b5"
+      ],
+      "topic": "architecture",
+      "reliability": 1
+    },
+    {
+      "id": "f-1c9d05464d7e",
+      "text": "Князь Владимир Ярославич, по заказу которого строили собор, был сыном Ярослава Мудрого.",
+      "kind": "fact",
+      "sourceIds": [
+        "src-3181fa2e98b5"
+      ],
+      "topic": "history",
+      "reliability": 1
+    },
+    {
+      "id": "f-813b16ad282c",
+      "text": "Исследователи связывают строителей собора с киевской архитектурной школой.",
+      "kind": "fact",
+      "sourceIds": [
+        "src-3181fa2e98b5"
+      ],
+      "topic": "history",
+      "reliability": 1
+    },
+    {
+      "id": "f-85899a077c0b",
+      "text": "Софийский собор — один из древнейших сохранившихся храмов на территории России.",
+      "kind": "fact",
+      "sourceIds": [
+        "src-3181fa2e98b5"
+      ],
+      "topic": "history",
+      "reliability": 1
+    },
+    {
+      "id": "f-3df9cc05f67b",
+      "text": "Происхождение Магдебургских врат XII века спорно: по одной версии это военный трофей, по другой — заказ новгородцев.",
+      "kind": "legend",
+      "sourceIds": [
+        "src-ce55ef8dd9b0"
+      ],
+      "dateLabel": "XII век",
+      "topic": "legends",
+      "yearFrom": 1101,
+      "yearTo": 1200,
+      "reliability": 1
+    },
+    {
+      "id": "f-5d9a8bacb275",
+      "text": "Во время Великой Отечественной войны собор сильно пострадал.",
+      "kind": "fact",
+      "sourceIds": [
+        "src-2e94ec3dc965"
+      ],
+      "dateLabel": "Великая Отечественная война",
+      "topic": "history",
+      "reliability": 1
+    },
+    {
+      "id": "f-441d811cb77d",
+      "text": "В годы оккупации немецкие войска сняли с центральной главы позолоченный крест.",
+      "kind": "fact",
+      "sourceIds": [
+        "src-2e94ec3dc965"
+      ],
+      "dateLabel": "оккупация",
+      "topic": "history",
+      "reliability": 1
+    },
+    {
+      "id": "f-5094254587e7",
+      "text": "Крест вернули Новгороду в 2004 году, и сейчас он хранится внутри собора.",
+      "kind": "fact",
+      "sourceIds": [
+        "src-2e94ec3dc965"
+      ],
+      "dateLabel": "2004",
+      "topic": "history",
+      "yearFrom": 2004,
+      "yearTo": 2004,
+      "reliability": 1
+    },
+    {
+      "id": "f-2f5c1d32ca3c",
+      "text": "Масштабная реставрация собора проходила в 1950-е годы.",
+      "kind": "fact",
+      "sourceIds": [
+        "src-2e94ec3dc965"
+      ],
+      "dateLabel": "1950-е годы",
+      "topic": "history",
+      "yearFrom": 1950,
+      "yearTo": 1959,
+      "reliability": 1
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-3181fa2e98b5",
+      "url": "https://demo.novguguide.invalid/sources/sofia-wiki",
+      "title": "Софийский собор — Википедия (демонстрационная копия)",
+      "publisher": "DEMO-Википедия",
+      "retrievedAt": "2026-11-01T00:00:00+00:00",
+      "isDemo": true,
+      "tier": 2
+    },
+    {
+      "id": "src-ce55ef8dd9b0",
+      "url": "https://demo.novguguide.invalid/sources/sofia-legends",
+      "title": "Предания Новгородского кремля (демо-сборник)",
+      "publisher": "DEMO-краеведческий сайт",
+      "retrievedAt": "2026-11-01T00:00:00+00:00",
+      "isDemo": true,
+      "tier": 3
+    },
+    {
+      "id": "src-2e94ec3dc965",
+      "url": "https://demo.novguguide.invalid/sources/sofia-restoration",
+      "title": "Как восстанавливали Софийский собор (демо-блог)",
+      "publisher": "DEMO-блог реставраторов",
+      "retrievedAt": "2026-11-01T00:00:00+00:00",
+      "isDemo": true,
+      "tier": 3
+    }
+  ],
+  "timeline": null,
+  "recommendations": [
+    {
+      "object": {
+        "id": "demo:palace",
+        "name": "Владычная (Грановитая) палата",
+        "aliases": [
+          "Грановитая палата",
+          "Владычная палата",
+          "Палата Евфимия"
+        ],
+        "categories": [
+          "historicBuilding",
+          "architecture",
+          "museum"
+        ],
+        "location": {
+          "latitude": 58.52251,
+          "longitude": 31.2765
+        },
+        "address": "Новгородский кремль (DEMO)",
+        "sourceRefs": [
+          "demo-catalog:demo:palace"
+        ],
+        "thumbnail": null,
+        "isDemo": true
+      },
+      "reason": "≈50 м по прямой. Полный маршрут — POST /api/v1/routes/generate."
+    },
+    {
+      "object": {
+        "id": "demo:belfry",
+        "name": "Звонница Софийского собора",
+        "aliases": [
+          "Софийская звонница"
+        ],
+        "categories": [
+          "architecture",
+          "historicBuilding"
+        ],
+        "location": {
+          "latitude": 58.5218,
+          "longitude": 31.2766
+        },
+        "address": "Новгородский кремль (DEMO)",
+        "sourceRefs": [
+          "demo-catalog:demo:belfry"
+        ],
+        "thumbnail": null,
+        "isDemo": true
+      },
+      "reason": "≈60 м по прямой. Полный маршрут — POST /api/v1/routes/generate."
+    },
+    {
+      "object": {
+        "id": "demo:millennium",
+        "name": "Памятник «Тысячелетие России»",
+        "aliases": [
+          "Тысячелетие России",
+          "Millennium of Russia"
+        ],
+        "categories": [
+          "monument"
+        ],
+        "location": {
+          "latitude": 58.52121,
+          "longitude": 31.27525
+        },
+        "address": "Новгородский кремль (DEMO)",
+        "sourceRefs": [
+          "demo-catalog:demo:millennium"
+        ],
+        "thumbnail": null,
+        "isDemo": true
+      },
+      "reason": "≈120 м по прямой. Полный маршрут — POST /api/v1/routes/generate."
+    }
+  ],
+  "warnings": [
+    "Источник «Софийский собор (демонстрационная статья энциклопедии)» (кусок 1) не разобран моделью: LLM не вернула валидный JSON по схеме роли ResearchExtractor.",
+    "Отброшено фактов с цитатой, которой нет в тексте источника «Софийский собор: путеводитель музея (демо)»: 1.",
+    "Модель (s4): В документе содержатся только легенды и предания, фактические данные отсутствуют.",
+    "DEMO: факты и источники — демонстрационные данные mock-режима, не подтверждённые материалы.",
+    "Удалено предложений с легендами вне блока «Предания» или без пометки «по преданию»: 5.",
+    "Объём блока «История собора»: 160 слов при цели 338 (допуск ±20%).",
+    "Объём блока «Легенды и поверья»: 27 слов при цели 141 (допуск ±20%).",
+    "Объём блока «Архитектурные особенности»: 80 слов при цели 141 (допуск ±20%).",
+    "Материалов хватило на ≈267 слов при ориентире 620: объём не добирался выдуманными сведениями."
+  ],
+  "diagnostics": {
+    "llmCalls": 4,
+    "llmAttempts": 4,
+    "retries": 0,
+    "fallbacks": 0,
+    "failedCalls": 0,
+    "llmMs": 75858,
+    "totalMs": 75908,
+    "stages": [
+      {
+        "stage": "outline",
+        "role": "CardOutliner",
+        "calls": 1,
+        "attempts": 1,
+        "retries": 0,
+        "fallbacks": 0,
+        "failed": 0,
+        "llmMs": 19517,
+        "maxCallMs": 19517,
+        "models": [
+          "gpt-oss:20b"
+        ],
+        "statuses": {
+          "ok": 1
+        },
+        "promptTokens": 1422,
+        "completionTokens": 328
+      },
+      {
+        "stage": "write",
+        "role": "PersonalizedNarrator",
+        "calls": 3,
+        "attempts": 3,
+        "retries": 0,
+        "fallbacks": 0,
+        "failed": 0,
+        "llmMs": 56341,
+        "maxCallMs": 25256,
+        "models": [
+          "gpt-oss:20b"
+        ],
+        "statuses": {
+          "ok": 3
+        },
+        "promptTokens": 2543,
+        "completionTokens": 946
+      }
+    ],
+    "calls": [
+      {
+        "role": "CardOutliner",
+        "stage": "outline",
+        "status": "ok",
+        "ms": 19517,
+        "model": "gpt-oss:20b",
+        "attempts": [
+          {
+            "attempt": 1,
+            "model": "gpt-oss:20b",
+            "fallback": false,
+            "status": "ok",
+            "ms": 19516,
+            "promptTokens": 1422,
+            "completionTokens": 328
+          }
+        ]
+      },
+      {
+        "role": "PersonalizedNarrator",
+        "stage": "write",
+        "status": "ok",
+        "ms": 25256,
+        "model": "gpt-oss:20b",
+        "attempts": [
+          {
+            "attempt": 1,
+            "model": "gpt-oss:20b",
+            "fallback": false,
+            "status": "ok",
+            "ms": 25256,
+            "promptTokens": 1052,
+            "completionTokens": 410
+          }
+        ]
+      },
+      {
+        "role": "PersonalizedNarrator",
+        "stage": "write",
+        "status": "ok",
+        "ms": 18496,
+        "model": "gpt-oss:20b",
+        "attempts": [
+          {
+            "attempt": 1,
+            "model": "gpt-oss:20b",
+            "fallback": false,
+            "status": "ok",
+            "ms": 18496,
+            "promptTokens": 774,
+            "completionTokens": 317
+          }
+        ]
+      },
+      {
+        "role": "PersonalizedNarrator",
+        "stage": "write",
+        "status": "ok",
+        "ms": 12589,
+        "model": "gpt-oss:20b",
+        "attempts": [
+          {
+            "attempt": 1,
+            "model": "gpt-oss:20b",
+            "fallback": false,
+            "status": "ok",
+            "ms": 12589,
+            "promptTokens": 717,
+            "completionTokens": 219
+          }
+        ]
+      }
+    ],
+    "note": "llmMs — сумма длительностей вызовов модели (параллельные вызовы складываются), totalMs — время всего запроса на сервере."
+  }
+}

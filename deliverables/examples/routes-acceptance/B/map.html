@@ -1,0 +1,14 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B: Ярославово дворище — walk, 30 мин</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>body{margin:0;font:14px system-ui,sans-serif}#map{height:80vh}#info{padding:8px 12px}</style></head>
+<body><div id="info"><b>B: Ярославово дворище — walk, 30 мин</b> — </div><div id="map"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const map=L.map('map');L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
+const origin=[58.5187, 31.2844];const pts=[{"lat": 58.5197591, "lon": 31.2860687, "name": "Церковь Иоанна на Опоках", "n": 1, "stop": 1}, {"lat": 58.5204359, "lon": 31.284082, "name": "Путевой дворец", "n": 2, "stop": 2}];const line=[[58.518705, 31.284321], [58.518826, 31.284348], [58.518688, 31.284914], [58.518637, 31.285266], [58.518836, 31.285419], [58.519008, 31.285563], [58.519198, 31.285698], [58.519279, 31.285755], [58.519348, 31.285804], [58.519527, 31.28593], [58.519607, 31.285987], [58.519607, 31.285987], [58.519527, 31.28593], [58.519731, 31.284957], [58.519778, 31.285044], [58.520188, 31.283051], [58.52025, 31.283088], [58.520317, 31.283088], [58.520601, 31.283263], [58.520513, 31.283778], [58.520513, 31.283778], [58.520601, 31.283263], [58.520317, 31.283088], [58.52025, 31.283088], [58.520188, 31.283051], [58.519778, 31.285044], [58.519731, 31.284957], [58.519528, 31.284812], [58.519468, 31.284771], [58.519388, 31.284721], [58.519209, 31.2846], [58.519127, 31.284547], [58.519035, 31.28448], [58.518826, 31.284348], [58.518705, 31.284321]];
+const b=[origin];L.circleMarker(origin,{radius:9,color:'#000',fillColor:'#2a2',fillOpacity:1}).addTo(map).bindTooltip('Старт',{permanent:true});
+pts.forEach(p=>{b.push([p.lat,p.lon]);L.marker([p.lat,p.lon]).addTo(map).bindTooltip(p.n+'. '+p.name+' (ост. '+p.stop+')',{permanent:true,direction:'right'});});
+if(line.length){L.polyline(line,{color:'#c0392b',weight:4}).addTo(map);line.forEach(x=>b.push(x));}
+map.fitBounds(b,{padding:[30,30]});
+</script></body></html>

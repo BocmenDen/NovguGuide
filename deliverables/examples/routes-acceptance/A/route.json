@@ -1,0 +1,666 @@
+{
+  "id": "route-6275e0623895",
+  "origin": {
+    "latitude": 58.52225,
+    "longitude": 31.2747
+  },
+  "points": [
+    {
+      "order": 1,
+      "object": {
+        "id": "osm:node/288511832",
+        "name": "Пречистенская арка",
+        "aliases": [],
+        "categories": [
+          "historicBuilding"
+        ],
+        "location": {
+          "latitude": 58.5209419,
+          "longitude": 31.277371
+        },
+        "address": null,
+        "sourceRefs": [
+          "https://www.openstreetmap.org/node/288511832",
+          "wikidata:Q86663238",
+          "wikipedia:ru:Пречистенская арка"
+        ],
+        "thumbnail": null
+      },
+      "reason": "Интересное место поблизости.",
+      "distanceFromPreviousMeters": 280,
+      "durationFromPreviousSeconds": 226,
+      "stop": 1,
+      "legHint": null,
+      "transition": "От старта 4 мин пешком на юго-восток — к «Пречистенская арка»."
+    },
+    {
+      "order": 2,
+      "object": {
+        "id": "osm:node/414653403",
+        "name": "С. В. Рахманинову",
+        "aliases": [],
+        "categories": [
+          "monument"
+        ],
+        "location": {
+          "latitude": 58.5242041,
+          "longitude": 31.2726014
+        },
+        "address": null,
+        "sourceRefs": [
+          "https://www.openstreetmap.org/node/414653403",
+          "wikidata:Q4343337",
+          "wikipedia:ru:Памятник Сергею Рахманинову (Великий Новгород)"
+        ],
+        "thumbnail": null
+      },
+      "reason": "Интересное место поблизости.",
+      "distanceFromPreviousMeters": 551,
+      "durationFromPreviousSeconds": 441,
+      "stop": 2,
+      "legHint": null,
+      "transition": "Дальше 7 мин пешком на северо-запад — к «С. В. Рахманинову»."
+    },
+    {
+      "order": 3,
+      "object": {
+        "id": "osm:way/27799141",
+        "name": "Музей изобразительных искусств",
+        "aliases": [
+          "Museum of fine arts"
+        ],
+        "categories": [
+          "museum",
+          "architecture"
+        ],
+        "location": {
+          "latitude": 58.5217895,
+          "longitude": 31.2698065
+        },
+        "address": "Мерецкова-Волосова улица, 2",
+        "sourceRefs": [
+          "https://www.openstreetmap.org/way/27799141",
+          "wikidata:Q106775741",
+          "wikipedia:ru:Здание дворянского собрания (Великий Новгород)"
+        ],
+        "thumbnail": null
+      },
+      "reason": "Интересное место поблизости.",
+      "distanceFromPreviousMeters": 358,
+      "durationFromPreviousSeconds": 286,
+      "stop": 3,
+      "legHint": null,
+      "transition": "Дальше 5 мин пешком на юго-запад — к «Музей изобразительных искусств»."
+    },
+    {
+      "order": 4,
+      "object": {
+        "id": "osm:way/70417730",
+        "name": "Важня",
+        "aliases": [],
+        "categories": [
+          "other"
+        ],
+        "location": {
+          "latitude": 58.5208832,
+          "longitude": 31.2694111
+        },
+        "address": "Сенная площадь, 1",
+        "sourceRefs": [
+          "https://www.openstreetmap.org/way/70417730",
+          "wikidata:Q101427904",
+          "wikipedia:ru:Важня (Великий Новгород)"
+        ],
+        "thumbnail": null
+      },
+      "reason": "Интересное место поблизости.",
+      "distanceFromPreviousMeters": 195,
+      "durationFromPreviousSeconds": 156,
+      "stop": 4,
+      "legHint": null,
+      "transition": "Дальше 3 мин пешком на юг — к «Важня»."
+    }
+  ],
+  "geometry": {
+    "type": "LineString",
+    "coordinates": [
+      [
+        31.275184,
+        58.522602
+      ],
+      [
+        31.275184,
+        58.522602
+      ],
+      [
+        31.275716,
+        58.522513
+      ],
+      [
+        31.275821,
+        58.522466
+      ],
+      [
+        31.276263,
+        58.522267
+      ],
+      [
+        31.276358,
+        58.522225
+      ],
+      [
+        31.276247,
+        58.522152
+      ],
+      [
+        31.276215,
+        58.522131
+      ],
+      [
+        31.276107,
+        58.522056
+      ],
+      [
+        31.276213,
+        58.522012
+      ],
+      [
+        31.27669,
+        58.521805
+      ],
+      [
+        31.27697,
+        58.521745
+      ],
+      [
+        31.277205,
+        58.521648
+      ],
+      [
+        31.277335,
+        58.521575
+      ],
+      [
+        31.277276,
+        58.52147
+      ],
+      [
+        31.27711,
+        58.521123
+      ],
+      [
+        31.277094,
+        58.521093
+      ],
+      [
+        31.277058,
+        58.521027
+      ],
+      [
+        31.27732,
+        58.520956
+      ],
+      [
+        31.277371,
+        58.520942
+      ],
+      [
+        31.277371,
+        58.520942
+      ],
+      [
+        31.277371,
+        58.520942
+      ],
+      [
+        31.27732,
+        58.520956
+      ],
+      [
+        31.277058,
+        58.521027
+      ],
+      [
+        31.275569,
+        58.521429
+      ],
+      [
+        31.27527,
+        58.52151
+      ],
+      [
+        31.274117,
+        58.521822
+      ],
+      [
+        31.273878,
+        58.521887
+      ],
+      [
+        31.273766,
+        58.521917
+      ],
+      [
+        31.273688,
+        58.521945
+      ],
+      [
+        31.273439,
+        58.522015
+      ],
+      [
+        31.272945,
+        58.522137
+      ],
+      [
+        31.272718,
+        58.522193
+      ],
+      [
+        31.27279,
+        58.522346
+      ],
+      [
+        31.272199,
+        58.522506
+      ],
+      [
+        31.272326,
+        58.522582
+      ],
+      [
+        31.272253,
+        58.522732
+      ],
+      [
+        31.272269,
+        58.522913
+      ],
+      [
+        31.272376,
+        58.523103
+      ],
+      [
+        31.272397,
+        58.523513
+      ],
+      [
+        31.272412,
+        58.523611
+      ],
+      [
+        31.272496,
+        58.524036
+      ],
+      [
+        31.272567,
+        58.524041
+      ],
+      [
+        31.272728,
+        58.52409
+      ],
+      [
+        31.272567,
+        58.524041
+      ],
+      [
+        31.272496,
+        58.524036
+      ],
+      [
+        31.272412,
+        58.523611
+      ],
+      [
+        31.272397,
+        58.523513
+      ],
+      [
+        31.272376,
+        58.523103
+      ],
+      [
+        31.272269,
+        58.522913
+      ],
+      [
+        31.272253,
+        58.522732
+      ],
+      [
+        31.272326,
+        58.522582
+      ],
+      [
+        31.272199,
+        58.522506
+      ],
+      [
+        31.272061,
+        58.522356
+      ],
+      [
+        31.271977,
+        58.522285
+      ],
+      [
+        31.271918,
+        58.522223
+      ],
+      [
+        31.271438,
+        58.522311
+      ],
+      [
+        31.271344,
+        58.522242
+      ],
+      [
+        31.271194,
+        58.522171
+      ],
+      [
+        31.27102,
+        58.522125
+      ],
+      [
+        31.270715,
+        58.522068
+      ],
+      [
+        31.270579,
+        58.522041
+      ],
+      [
+        31.270484,
+        58.522036
+      ],
+      [
+        31.269856,
+        58.52207
+      ],
+      [
+        31.269856,
+        58.52207
+      ],
+      [
+        31.269856,
+        58.52207
+      ],
+      [
+        31.269254,
+        58.522101
+      ],
+      [
+        31.269236,
+        58.521947
+      ],
+      [
+        31.269136,
+        58.521236
+      ],
+      [
+        31.269111,
+        58.52104
+      ],
+      [
+        31.269102,
+        58.520984
+      ],
+      [
+        31.269212,
+        58.520982
+      ],
+      [
+        31.269196,
+        58.520829
+      ],
+      [
+        31.269394,
+        58.520824
+      ]
+    ]
+  },
+  "totalDistanceMeters": 1384,
+  "totalDurationSeconds": 1109,
+  "routingStatus": "verified",
+  "warnings": [],
+  "transport": "walk",
+  "timeBudgetMinutes": 60,
+  "isLoop": false,
+  "stops": [
+    {
+      "order": 1,
+      "name": "Пречистенская арка",
+      "pointIds": [
+        "osm:node/288511832"
+      ],
+      "visitMinutes": 10
+    },
+    {
+      "order": 2,
+      "name": "С. В. Рахманинову",
+      "pointIds": [
+        "osm:node/414653403"
+      ],
+      "visitMinutes": 10
+    },
+    {
+      "order": 3,
+      "name": "Музей изобразительных искусств",
+      "pointIds": [
+        "osm:way/27799141"
+      ],
+      "visitMinutes": 10
+    },
+    {
+      "order": 4,
+      "name": "Важня",
+      "pointIds": [
+        "osm:way/70417730"
+      ],
+      "visitMinutes": 10
+    }
+  ],
+  "totalVisitSeconds": 2400,
+  "estimatedTotalMinutes": 58,
+  "message": null,
+  "alternative": null,
+  "diagnostics": {
+    "llmCalls": 0,
+    "llmAttempts": 0,
+    "retries": 0,
+    "fallbacks": 0,
+    "failedCalls": 0,
+    "llmMs": 0,
+    "totalMs": 774,
+    "stages": [],
+    "calls": [],
+    "service": {
+      "legs": [
+        {
+          "to": "Пречистенская арка",
+          "stop": 1,
+          "minutes": 3.8,
+          "meters": 280
+        },
+        {
+          "to": "С. В. Рахманинову",
+          "stop": 2,
+          "minutes": 7.4,
+          "meters": 551
+        },
+        {
+          "to": "Музей изобразительных искусств",
+          "stop": 3,
+          "minutes": 4.8,
+          "meters": 358
+        },
+        {
+          "to": "Важня",
+          "stop": 4,
+          "minutes": 2.6,
+          "meters": 195
+        }
+      ],
+      "routePlan": {
+        "transport": "walk",
+        "radiusMeters": 2500,
+        "candidates": 137,
+        "stopsConsidered": 24,
+        "matrixFromRoutingService": true,
+        "loop": false,
+        "finish": null,
+        "mustVisit": 0,
+        "maxLegMinutes": 25,
+        "removedForConstraints": 0,
+        "trimmedForBudget": 0,
+        "valid": true,
+        "checks": [
+          {
+            "name": "budget",
+            "passed": true,
+            "detail": "дорога 18 мин + осмотр 40 мин = 58 из 60 мин"
+          },
+          {
+            "name": "noBacktrack",
+            "passed": true,
+            "detail": "возвратов к старту и разворотов нет"
+          },
+          {
+            "name": "startExcluded",
+            "passed": true,
+            "detail": "объекты ближе 150 м к старту исключены до планирования"
+          },
+          {
+            "name": "complexTogether",
+            "passed": true,
+            "detail": "объекты одного комплекса — одна остановка"
+          },
+          {
+            "name": "walkLeg",
+            "passed": true,
+            "detail": "самое длинное плечо 7 мин"
+          },
+          {
+            "name": "budgetActual",
+            "passed": true,
+            "detail": "по плечам геосервиса: 58 из 60 мин"
+          }
+        ],
+        "topStops": [
+          {
+            "name": "Музей изобразительных искусств",
+            "members": 1,
+            "complex": null,
+            "score": 1.15,
+            "visitMin": 10,
+            "fromStartMin": 7.2,
+            "taken": true
+          },
+          {
+            "name": "Важня",
+            "members": 1,
+            "complex": null,
+            "score": 1.15,
+            "visitMin": 10,
+            "fromStartMin": 9.8,
+            "taken": true
+          },
+          {
+            "name": "Путевой дворец",
+            "members": 1,
+            "complex": null,
+            "score": 1.15,
+            "visitMin": 10,
+            "fromStartMin": 13.1,
+            "taken": false
+          },
+          {
+            "name": "Пантелеймоновская церковь",
+            "members": 1,
+            "complex": null,
+            "score": 1.15,
+            "visitMin": 10,
+            "fromStartMin": 17.8,
+            "taken": false
+          },
+          {
+            "name": "Церковь Троицы Живоначальной в Ямской слободе",
+            "members": 1,
+            "complex": null,
+            "score": 1.15,
+            "visitMin": 10,
+            "fromStartMin": 14.8,
+            "taken": false
+          },
+          {
+            "name": "Государственный музей художественной культуры Новгородской земли",
+            "members": 1,
+            "complex": null,
+            "score": 1.15,
+            "visitMin": 10,
+            "fromStartMin": 15.4,
+            "taken": false
+          },
+          {
+            "name": "Десятинный монастырь",
+            "members": 1,
+            "complex": null,
+            "score": 1.15,
+            "visitMin": 10,
+            "fromStartMin": 15,
+            "taken": false
+          },
+          {
+            "name": "Стела \"Город Воинской Славы\"",
+            "members": 1,
+            "complex": null,
+            "score": 1.15,
+            "visitMin": 10,
+            "fromStartMin": 16,
+            "taken": false
+          },
+          {
+            "name": "Церковь Димитрия Солунского",
+            "members": 1,
+            "complex": null,
+            "score": 1.15,
+            "visitMin": 10,
+            "fromStartMin": 20.7,
+            "taken": false
+          },
+          {
+            "name": "Пречистенская арка",
+            "members": 1,
+            "complex": null,
+            "score": 1.05,
+            "visitMin": 10,
+            "fromStartMin": 3.7,
+            "taken": true
+          },
+          {
+            "name": "С. В. Рахманинову",
+            "members": 1,
+            "complex": null,
+            "score": 1.05,
+            "visitMin": 10,
+            "fromStartMin": 8,
+            "taken": true
+          },
+          {
+            "name": "Церковь Власия",
+            "members": 1,
+            "complex": null,
+            "score": 1.05,
+            "visitMin": 10,
+            "fromStartMin": 12.5,
+            "taken": false
+          }
+        ]
+      }
+    },
+    "note": "llmMs — сумма длительностей вызовов модели (параллельные вызовы складываются), totalMs — время всего запроса на сервере."
+  }
+}

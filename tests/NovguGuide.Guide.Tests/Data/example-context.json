@@ -1,0 +1,26 @@
+{
+  "preferences": {
+    "language": "ru",
+    "objectCategories": ["temple", "architecture"],
+    "topicWeights": {"history": 5, "legends": 2, "architecture": 5, "culture": 3, "archaeology": 1, "people": 2, "curiosities": 3},
+    "narrativeStyle": "story",
+    "textLength": "medium",
+    "complexity": "standard",
+    "dateDensity": "key",
+    "legendDensity": "medium",
+    "includeTimeline": true,
+    "timelineImageMode": "archivalOnly",
+    "timelineMaxEvents": 5,
+    "popularity": "any",
+    "routePointCount": 5,
+    "avoidViewed": true,
+    "avoidPreviousRoutePoints": true,
+    "walkingRadiusMeters": 3000,
+    "maxWalkingMinutes": null,
+    "quizDifficulty": "medium"
+  },
+  "history": {
+    "viewedObjects": [{"objectId": "demo:sofia", "viewedAt": "2026-11-24T12:00:00Z"}],
+    "previousRoutes": [{"routeId": "demo:route-1", "pointIds": ["demo:sofia", "demo:palace"], "createdAt": "2026-11-24T11:00:00Z"}]
+  }
+}

@@ -1,0 +1,165 @@
+<title>Быстрая карточка гида</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column (~900px), tables scroll inside their own boxes, flow diagram as wrapped steps */
+:root {
+  --bg: #f6f7f8; --surface: #ffffff; --fg: #1c2328; --muted: #5d6a73; --line: #d9dfe3;
+  --accent: #1d5c78; --accent-soft: #e2eef4; --good: #2f7a46; --warn: #a2620e; --bad: #a83a32;
+  --bar-a: #1d5c78; --bar-b: #8aa6b4;
+  --display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12171a; --surface: #1a2125; --fg: #e3e8eb; --muted: #97a5ad; --line: #2d373d;
+  --accent: #6db3d3; --accent-soft: #1f3540; --good: #6cc189; --warn: #e0a54f; --bad: #ec7d73;
+  --bar-a: #6db3d3; --bar-b: #46606c; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #12171a; --surface: #1a2125; --fg: #e3e8eb; --muted: #97a5ad; --line: #2d373d;
+  --accent: #6db3d3; --accent-soft: #1f3540; --good: #6cc189; --warn: #e0a54f; --bad: #ec7d73;
+  --bar-a: #6db3d3; --bar-b: #46606c; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 15px/1.55 var(--body); }
+.wrap { max-width: 920px; margin: 0 auto; padding-block: 32px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 36px; }
+h1, h2 { font-family: var(--display); font-weight: 600; text-wrap: balance; margin: 0; letter-spacing: .01em; }
+h1 { font-size: 2rem; line-height: 1.15; }
+h2 { font-size: 1.35rem; }
+p { margin: 0; max-width: 68ch; }
+section { display: grid; gap: 14px; min-width: 0; }
+.eyebrow { font: 500 .75rem/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.lead { color: var(--muted); }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: grid; gap: 4px; }
+.kpi b { font: 600 1.6rem/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.kpi span { color: var(--muted); font-size: .88rem; }
+.kpi.good b { color: var(--good); } .kpi.bad b { color: var(--bad); }
+.flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+.step { flex: 1 1 150px; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; display: grid; gap: 4px; align-content: start; }
+.step.llm { background: var(--accent-soft); border-color: var(--accent); }
+.step .who { font: 500 .7rem/1 var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+.step.llm .who { color: var(--accent); }
+.step strong { font-weight: 600; }
+.step .t { font: .82rem var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.note { font-size: .88rem; color: var(--muted); }
+.scroll { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: .88rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.n { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tag { display: inline-block; font: 500 .72rem/1.4 var(--mono); padding: 1px 6px; border-radius: 4px; border: 1px solid currentColor; white-space: nowrap; }
+.tag.ok { color: var(--good); } .tag.warn { color: var(--warn); } .tag.bad { color: var(--bad); }
+.bars { display: grid; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+.bar-row { display: grid; grid-template-columns: minmax(0, 210px) 1fr; gap: 10px; align-items: center; }
+.bar-row .lbl { font-size: .84rem; }
+.track { position: relative; height: 22px; background: var(--bg); border-radius: 3px; }
+.fill { position: absolute; inset: 0 auto 0 0; background: var(--bar-b); border-radius: 3px; }
+.first { position: absolute; inset: 0 auto 0 0; background: var(--bar-a); border-radius: 3px 0 0 3px; }
+.val { position: absolute; top: 2px; font: .76rem var(--mono); color: var(--fg); white-space: nowrap; padding-left: 6px; }
+.target { position: absolute; top: -4px; bottom: -4px; width: 0; border-left: 2px dashed var(--warn); }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: .8rem; color: var(--muted); }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: -1px; margin-right: 5px; }
+.axis { display: grid; grid-template-columns: minmax(0, 210px) 1fr; gap: 10px; font: .72rem var(--mono); color: var(--muted); }
+.axis div:last-child { display: flex; justify-content: space-between; }
+.decide { border-left: 3px solid var(--warn); padding: 4px 0 4px 14px; display: grid; gap: 6px; }
+code { font-family: var(--mono); font-size: .86em; }
+@media (max-width: 520px) { .bar-row, .axis { grid-template-columns: 1fr; gap: 4px; } .axis div:first-child { display: none; } h1 { font-size: 1.6rem; } }
+</style>
+
+<div class="wrap">
+  <header style="display:grid;gap:10px">
+    <div class="eyebrow">ИИ-гид · Великий Новгород · 25.11.2026</div>
+    <h1>Карточка объекта за ≈ 20 секунд: что мешает и как это получить</h1>
+    <p class="lead">Замеры на реальных данных: Tavily и локальная Ollama на RTX 3060 Laptop (6 ГБ). Объект — Софийский собор. Код продукта не менялся. Полный план — <code>docs/aiguide/FAST-RESEARCH-PLAN.md</code>.</p>
+  </header>
+
+  <section>
+    <div class="kpis">
+      <div class="kpi bad"><b>40–47 с</b><span>выписка фактов из одного фрагмента (gpt-oss / qwen3) — на горячем пути не годится</span></div>
+      <div class="kpi"><b>2,4–4,9 с</b><span>поиск Tavily с релевантными кусками страниц</span></div>
+      <div class="kpi good"><b>9–14 с</b><span>до первых слов текста у gpt-oss:20b, think=low, вход 6 фрагментов</span></div>
+      <div class="kpi good"><b>25–30 с</b><span>короткая карточка (~125 слов) целиком, со ссылками [n]</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Рекомендуемая схема</div>
+    <h2>Поиск → отбор кодом → один потоковый вызов → проверка каждого предложения</h2>
+    <div class="flow">
+      <div class="step"><span class="who">код</span><strong>Кэш</strong><span class="note">карточка (объект, профиль) или фрагменты объекта</span><span class="t">&lt; 0,1 с</span></div>
+      <div class="step"><span class="who">код · сеть</span><strong>3 запроса Tavily + Википедия</strong><span class="note">параллельно, таймаут 6 с</span><span class="t">2,5–5 с</span></div>
+      <div class="step"><span class="who">код</span><strong>Отбор 6 фрагментов</strong><span class="note">про этот объект, ≤ 2 с хоста, 1 новость на событие, вес под интересы</span><span class="t">&lt; 0,1 с</span></div>
+      <div class="step llm"><span class="who">LLM · 1 вызов</span><strong>Текст со ссылками [n]</strong><span class="note">поток, think=low, num_ctx 8192</span><span class="t">первые слова 9–14 с</span></div>
+      <div class="step"><span class="who">код</span><strong>Проверка предложения</strong><span class="note">ссылка, числа, имена, пересечение слов; иначе вырезать</span><span class="t">+1–2 с буфер</span></div>
+      <div class="step"><span class="who">код</span><strong>Карточка → кэш</strong><span class="note">источники — только процитированные</span><span class="t">первый текст ≈ 15–21 с</span></div>
+    </div>
+    <p class="note">В фоне, когда GPU свободен: LLM формулирует поисковые запросы, пополняет кэш фрагментов, при необходимости делает выписку фактов для хронологии и викторины. Судья на горячем пути не вызывается.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">Замер: текст по 6 фрагментам, цель ~130 слов</div>
+    <h2>Время до первых слов и до готового текста</h2>
+    <div class="bars" role="img" aria-label="Сравнение времени генерации карточки по моделям">
+      <div class="legend"><span><i style="background:var(--bar-a)"></i>до первых слов</span><span><i style="background:var(--bar-b)"></i>до конца текста</span><span><i style="border-left:2px dashed var(--warn);width:0;border-radius:0"></i>30 с</span></div>
+      <!-- scale: 180 s = 100% -->
+      <div class="bar-row"><div class="lbl">gpt-oss:20b, think=low</div><div class="track"><div class="fill" style="width:13.9%"></div><div class="first" style="width:5%"></div><div class="target" style="left:16.67%"></div><span class="val" style="left:13.9%">9,0 / 25,0 с</span></div></div>
+      <div class="bar-row"><div class="lbl">gpt-oss:20b, think=medium</div><div class="track"><div class="fill" style="width:55.5%;background:var(--bad);opacity:.55"></div><div class="target" style="left:16.67%"></div><span class="val" style="left:55.5%">100 с, текста нет</span></div></div>
+      <div class="bar-row"><div class="lbl">qwen3:8b, think=false</div><div class="track"><div class="fill" style="width:33.4%"></div><div class="first" style="width:2.6%"></div><div class="target" style="left:16.67%"></div><span class="val" style="left:33.4%">4,6 / 60,1 с</span></div></div>
+      <div class="bar-row"><div class="lbl">qwen3:8b, think=true</div><div class="track"><div class="fill" style="width:98.8%"></div><div class="first" style="width:66.4%"></div><div class="target" style="left:16.67%"></div><span class="val" style="left:52%">119,6 / 177,8 с</span></div></div>
+      <div class="axis"><div></div><div><span>0</span><span>45</span><span>90</span><span>135</span><span>180 с</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Все замеры</div>
+    <h2>Tavily</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Вызов</th><th>Время</th><th>Кредиты</th><th>Что вернул</th></tr></thead>
+      <tbody>
+        <tr><td>search basic + raw_content</td><td class="n">2,4 с</td><td class="n">1</td><td>8 ссылок; 5 с полным текстом 5–30 тыс. знаков (Википедия, сайт собора, музей)</td></tr>
+        <tr><td>search advanced + chunks_per_source=3</td><td class="n">4,9 с</td><td class="n">2</td><td>8 ссылок по 1,2–2,4 тыс. знаков релевантных кусков; 2 из 3 первых — новости об одной фреске</td></tr>
+        <tr><td>extract basic + query, 3 URL</td><td class="n">2,2 с</td><td class="n">≈ 0,4</td><td>2 из 3 страниц по ~2 тыс. знаков; неудачный URL не тарифицируется</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Ollama (один вызов каждого вида, модель загружена)</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Модель</th><th>Вызов</th><th>Вход / выход, ток</th><th>Первые слова</th><th>Всего</th><th>Генерация</th><th>Итог</th></tr></thead>
+      <tbody>
+        <tr><td>gpt-oss:20b</td><td>холодная загрузка</td><td class="n">—</td><td class="n">—</td><td class="n">32 с</td><td class="n">—</td><td><span class="tag warn">держать загруженной</span></td></tr>
+        <tr><td>gpt-oss:20b</td><td>3 поисковых запроса, JSON</td><td class="n">154 / 120</td><td class="n">—</td><td class="n">12,1 с</td><td class="n">15 ток/с</td><td><span class="tag ok">JSON ок</span></td></tr>
+        <tr><td>gpt-oss:20b</td><td>выписка фактов, 1 фрагмент</td><td class="n">796 / 503</td><td class="n">—</td><td class="n">40,2 с</td><td class="n">14,5 ток/с</td><td><span class="tag bad">слишком долго</span></td></tr>
+        <tr><td>gpt-oss:20b</td><td>текст ~130 слов, 3 фрагмента</td><td class="n">2237 / 315</td><td class="n">12,1 с</td><td class="n">30,4 с</td><td class="n">15 ток/с</td><td><span class="tag ok">120 слов, 4/4 [n]</span></td></tr>
+        <tr><td>gpt-oss:20b</td><td>текст ~130 слов, 6 фрагментов</td><td class="n">3745 / 317</td><td class="n">9,0 с</td><td class="n">25,0 с</td><td class="n">17 ток/с</td><td><span class="tag ok">126 слов, 4/4 [n]</span></td></tr>
+        <tr><td>gpt-oss:20b</td><td>текст ~300 слов, 6 фрагментов</td><td class="n">3745 / 469</td><td class="n">14,1 с</td><td class="n">38,2 с</td><td class="n">18 ток/с</td><td><span class="tag warn">203 слова, 6/7 [n]</span></td></tr>
+        <tr><td>gpt-oss:20b</td><td>то же, think=medium</td><td class="n">3745 / 1500</td><td class="n">—</td><td class="n">99,9 с</td><td class="n">17 ток/с</td><td><span class="tag bad">текста нет</span></td></tr>
+        <tr><td>qwen3:8b</td><td>3 поисковых запроса, JSON</td><td class="n">119 / 65</td><td class="n">—</td><td class="n">6,6 с</td><td class="n">16 ток/с</td><td><span class="tag ok">JSON ок</span></td></tr>
+        <tr><td>qwen3:8b</td><td>выписка фактов, 1 фрагмент</td><td class="n">932 / 519</td><td class="n">—</td><td class="n">46,7 с</td><td class="n">12 ток/с</td><td><span class="tag bad">слишком долго</span></td></tr>
+        <tr><td>qwen3:8b</td><td>текст ~130 слов, 6 фрагментов</td><td class="n">4655 / 420</td><td class="n">4,6 с</td><td class="n">60,1 с</td><td class="n">7,6 ток/с</td><td><span class="tag warn">154 слова, 8/11 [n]</span></td></tr>
+        <tr><td>qwen3:8b</td><td>текст ~300 слов, 6 фрагментов</td><td class="n">4655 / 382</td><td class="n">7,9 с</td><td class="n">58,6 с</td><td class="n">7,5 ток/с</td><td><span class="tag warn">140 слов</span></td></tr>
+        <tr><td>qwen3:8b</td><td>~130 слов, think=true</td><td class="n">4649 / 1201</td><td class="n">119,6 с</td><td class="n">177,8 с</td><td class="n">7,2 ток/с</td><td><span class="tag bad">медленно</span></td></tr>
+        <tr><td>qwen3.5:2b*</td><td>выписка фактов, 1 фрагмент</td><td class="n">755 / 413</td><td class="n">—</td><td class="n">6,2 с</td><td class="n">106 ток/с</td><td><span class="tag ok">JSON ок</span></td></tr>
+        <tr><td>qwen3.5:2b*</td><td>текст ~130 слов, 6 фрагментов</td><td class="n">3686 / 450</td><td class="n">2,7 с</td><td class="n">6,9 с</td><td class="n">107 ток/с</td><td><span class="tag bad">копирует фрагменты, 0 [n]</span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">* Вне задания, только для сравнения: правило «одна модель на карточку» действует. Сырые данные — <code>deliverables/examples/fast-research/ollama-runs.json</code> и <code>tavily-runs.json</code>.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">Варианты</div>
+    <h2>Сравнение схем</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Схема</th><th>LLM-вызовов</th><th>Первый текст, новый объект</th><th>Слабое место</th></tr></thead>
+      <tbody>
+        <tr><td><b>A. Фрагменты → один вызов</b> <span class="tag ok">рекомендую</span></td><td class="n">1 (2)</td><td class="n">≈ 15–21 с</td><td>проверка по [n] слабее проверки по цитате факта</td></tr>
+        <tr><td>B. Текущий конвейер, ужатый</td><td class="n">5+</td><td class="n">≈ 2–3 мин</td><td>выписка 40 с на фрагмент</td></tr>
+        <tr><td>C. Выписка малой моделью + текст gpt-oss</td><td class="n">7</td><td class="n">≈ 60–70 с</td><td>две модели, смена модели в 6 ГБ</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="decide">
+    <div class="eyebrow">Нужно решение</div>
+    <p><b>Поисковые запросы в первом запросе по объекту.</b> Шаблоны кодом — первый текст ≈ 15–21 с, LLM-запросы досчитываются в фоне для следующих пользователей. LLM-запросы сразу — первый текст ≈ 27–33 с, на границе цели.</p>
+  </section>
+</div>

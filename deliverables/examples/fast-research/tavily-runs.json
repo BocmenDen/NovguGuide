@@ -1,0 +1,192 @@
+[
+ {
+  "run": "search-basic-raw",
+  "endpoint": "search",
+  "params": {
+   "query": "Софийский собор Великий Новгород история строительства",
+   "search_depth": "basic",
+   "max_results": 8,
+   "include_raw_content": "text"
+  },
+  "seconds": 2.37,
+  "serverResponseTime": 1.07,
+  "results": 8,
+  "items": [
+   {
+    "url": "https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D1%84%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80_(%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D0%B9_%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4)",
+    "title": "Софийский собор (Великий Новгород) — Википедия",
+    "score": 0.813,
+    "contentChars": 1207,
+    "rawChars": 18581,
+    "contentHead": "В 1046 году великий князь Ярослав Мудрый и княгиня Ирина (Ингигерда) направились в Новгород из Киева к сыну Владимиру на закладку им Софийского собора. Собор бы"
+   },
+   {
+    "url": "https://sofia-novgorod.cerkov.ru/main-page",
+    "title": "О храме | Софийский собор Великий Новгород",
+    "score": 0.799,
+    "contentChars": 1314,
+    "rawChars": 6285,
+    "contentHead": "Софийский собор построен повелением Новгородского князя Владимира — сына Ярослава Мудрого, и епископа Луки в 1045-1050 гг. Это одно из крупнейших сооружений Кие"
+   },
+   {
+    "url": "https://m.novgorod.ru/read/information/sightseen/novgorod/sophia-cathedral",
+    "title": "Софийский Собор",
+    "score": 0.778,
+    "contentChars": 149,
+    "rawChars": 0,
+    "contentHead": "Строительство первого каменного собора Великого Новгорода началось в 1045 году и продолжалось либо до 1050, либо до 1052 года (по разным источникам)."
+   },
+   {
+    "url": "https://www.sputnik8.com/ru/veliky-novgorod/sights/sofiyskiy-sobor/info",
+    "title": "Софийский собор - Великий Новгород",
+    "score": 0.769,
+    "contentChars": 146,
+    "rawChars": 0,
+    "contentHead": "История строительства собора. Собор построен в 1045-1050 гг. по распоряжению Ярослава Мудрого и его сына Владимира. Расположенный в северном крыле"
+   },
+   {
+    "url": "https://novgorodmuseum.ru/muzei/sofijskij-sobor",
+    "title": "Софийский собор",
+    "score": 0.757,
+    "contentChars": 1397,
+    "rawChars": 5322,
+    "contentHead": "При посещении действующих храмов и монастырей просьба соблюдать традиционные требования РПЦ к одежде: для женщин - покрытая голова и плечи, для мужчин - брюки.\n"
+   },
+   {
+    "url": "https://www.kp.ru/russia/velikij-novgorod/mesta/sofijskij-sobor",
+    "title": "Софийский собор в Великом Новгороде: фото, цены, история, отзывы, как добраться",
+    "score": 0.682,
+    "contentChars": 937,
+    "rawChars": 29954,
+    "contentHead": "А кремль был построен в начале XVI века. В его Михайло-Архангельском соборе (старейшем из сохранившихся внутри кремля зданий) захоронен Кузьма Минин. К 800-лети"
+   },
+   {
+    "url": "https://xn--h1aagokeh.xn--p1ai/news/1233",
+    "title": "Историк",
+    "score": 0.682,
+    "contentChars": 1426,
+    "rawChars": 18770,
+    "contentHead": "К сер. XIX столетия Софийский собор сильно обветшал, поэтому в 1853 году его разобрали. В 1870 году было закончено новое строительство, и 20 августа состоялось "
+   },
+   {
+    "url": "https://heritage-institute.ru/wp-content/uploads/library_elibs/08-826-1.pdf",
+    "title": "архитектура софийского собора в новгороде",
+    "score": 0.488,
+    "contentChars": 159,
+    "rawChars": 0,
+    "contentHead": "История реставрации Софии в Новгороде типична для положения ; науки о русской архитектуре в конце XIX века и в начале XX века. укрепления Кремля были выстроены"
+   }
+  ]
+ },
+ {
+  "run": "search-advanced-chunks",
+  "endpoint": "search",
+  "params": {
+   "query": "Софийский собор Новгород фрески легенды реставрация",
+   "search_depth": "advanced",
+   "chunks_per_source": 3,
+   "max_results": 8,
+   "include_raw_content": false
+  },
+  "seconds": 4.88,
+  "serverResponseTime": 4.1,
+  "results": 8,
+  "items": [
+   {
+    "url": "https://foma.ru/v-sofijskom-sobore-novgoroda-osvyatili-unikalnuyu-vosstanovlennuyu-fresku-xv-veka.html",
+    "title": "В Софийском соборе Новгорода освятили уникальную восстановленную фреску XV века - Православный журнал «Фома»",
+    "score": 0.794,
+    "contentChars": 2250,
+    "rawChars": 0,
+    "contentHead": "Возвращение святыни на историческое место стало результатом сотрудничества музея и Новгородской епархии.\n\nВ Софийском соборе Новгорода освятили уникальную восст"
+   },
+   {
+    "url": "http://lib.pushkinskijdom.ru/Portals/3/PDF/TODRL/22_tom/Brusova/Brusova.pdf",
+    "title": "Фреска Вседержителя новгородской Софии и легенда о ...",
+    "score": 0.792,
+    "contentChars": 2387,
+    "rawChars": 0,
+    "contentHead": "историко-архитектурного музея-заповедника и Новгородской специальной научно-реставрационной производ­ ственной мастерской была составлена коллекция образцов фре"
+   },
+   {
+    "url": "https://spbvedomosti.ru/news/country_and_world/v-sobor-svyatoy-sofii-v-velikom-novgorode-vernut-vosstanovlennuyu-iz-oblomkov-freskovuyu-kompozitsiyu",
+    "title": "В собор Святой Софии в Великом Новгороде вернут восстановленную из обломков фресковую композицию ХV века",
+    "score": 0.765,
+    "contentChars": 2109,
+    "rawChars": 0,
+    "contentHead": "Но обо всем по порядку. История этой фрески началась в XV веке. Изначально она украшала грань одного из столпов Софийского собора, но в конце XVII века была сби"
+   },
+   {
+    "url": "https://mycruises.livejournal.com/148423.html",
+    "title": "Великий Новгород. Иконы, фрески, граффити Софийского собора: mycruises — LiveJournal",
+    "score": 0.75,
+    "contentChars": 1651,
+    "rawChars": 0,
+    "contentHead": "На что ещё нужно обратить внимание в южной галерее? В 1945 году, для выяснения первоначальной формы Мартириевской паперти, исследователями был заложен раскоп. Р"
+   },
+   {
+    "url": "https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D1%84%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80_(%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D0%B9_%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4)",
+    "title": "Софийский собор (Великий Новгород) — Википедия",
+    "score": 0.704,
+    "contentChars": 1997,
+    "rawChars": 0,
+    "contentHead": "Софийский собор был окончательно расписан к 1109 году, однако от этой росписи остались лишь фрагменты фресок центрального купола с фигурами пророков и архангело"
+   },
+   {
+    "url": "https://putidorogi-nn.ru/evropa/1259-sobor-sofii-premudrosti-bozhiej-v-velikom-novgorode",
+    "title": "Софийский собор в Великом Новгороде: история, фрески и фото",
+    "score": 0.679,
+    "contentChars": 160,
+    "rawChars": 0,
+    "contentHead": "Масштабная реставрация постройки была проведена в самом конце XIX века. К счастью, руководил ей талантливый архитектор и археолог Владимир Васильевич Суслов. Он"
+   },
+   {
+    "url": "https://archaeolog.ru/en/press/articles/pervye-poslevoennye-raskopki-v-velikom-novgorode",
+    "title": "Первые послевоенные раскопки в Великом Новгороде | Institute of Archaeology of the Russian Academy of Sciences",
+    "score": 0.674,
+    "contentChars": 1168,
+    "rawChars": 0,
+    "contentHead": "Сильно пострадал и новгородский Софийский собор: в него попало более 20 снарядов, которые уничтожили центральный купол с фреской Вседержителя, повредили часть а"
+   },
+   {
+    "url": "https://tass.ru/kultura/3936451",
+    "title": "Фреску \"Богоматерь на престоле\" вернут после реставрации в ...",
+    "score": 0.646,
+    "contentChars": 143,
+    "rawChars": 0,
+    "contentHead": "Реставраторы в Великом Новгороде восстановили спасенную из руин фреску XV века \"Богоматерь на престоле\". Она будет возвращена в Софийский собор"
+   }
+  ]
+ },
+ {
+  "run": "extract-query-chunks",
+  "endpoint": "extract",
+  "params": {
+   "urls": [
+    "https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D1%84%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80_(%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D0%B9_%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4)",
+    "https://sofia-novgorod.cerkov.ru/main-page",
+    "https://m.novgorod.ru/read/information/sightseen/novgorod/sophia-cathedral"
+   ],
+   "extract_depth": "basic",
+   "format": "text",
+   "query": "история строительства, фрески, легенды",
+   "chunks_per_source": 3
+  },
+  "seconds": 2.15,
+  "serverResponseTime": 0.98,
+  "results": 2,
+  "failed": 1,
+  "items": [
+   {
+    "url": "https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D1%84%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80_(%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D0%B9_%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4)",
+    "rawChars": 2215,
+    "head": "Первоначально стены храма не были побелены, за исключением криволинейных в плане апсид и барабанов, покрытых слоем цемянки. Внутренние стороны стен также были о"
+   },
+   {
+    "url": "https://sofia-novgorod.cerkov.ru/main-page",
+    "rawChars": 1888,
+    "head": "Собор со времени его основания являлся усыпальницей новгородских князей и владык. Доступны для осмотра посетителей гробницы с мощами основателя собора – князя В"
+   }
+  ]
+ }
+]

@@ -1,0 +1,142 @@
+{
+  "fields": [
+    {
+      "name": "interests",
+      "label": "Что интереснее",
+      "type": "multiSelect",
+      "min": 0,
+      "max": 2,
+      "default": [],
+      "options": [
+        {
+          "value": "architecture",
+          "label": "Архитектура"
+        },
+        {
+          "value": "historyPeople",
+          "label": "История и люди"
+        },
+        {
+          "value": "legends",
+          "label": "Легенды"
+        },
+        {
+          "value": "iconsFrescoes",
+          "label": "Иконы и фрески"
+        },
+        {
+          "value": "viewsPhoto",
+          "label": "Виды и фото"
+        },
+        {
+          "value": "museums",
+          "label": "Музеи"
+        }
+      ]
+    },
+    {
+      "name": "style",
+      "label": "Подача",
+      "type": "select",
+      "default": "guide",
+      "options": [
+        {
+          "value": "basic",
+          "label": "Базовый"
+        },
+        {
+          "value": "guide",
+          "label": "Экскурсовод"
+        },
+        {
+          "value": "kids",
+          "label": "Для ребёнка"
+        },
+        {
+          "value": "art",
+          "label": "Ценитель искусства"
+        },
+        {
+          "value": "chronicle",
+          "label": "Летописец"
+        }
+      ]
+    },
+    {
+      "name": "depth",
+      "label": "Подробность",
+      "type": "select",
+      "default": "medium",
+      "options": [
+        {
+          "value": "short",
+          "label": "Коротко"
+        },
+        {
+          "value": "medium",
+          "label": "Средне"
+        },
+        {
+          "value": "detailed",
+          "label": "Подробно"
+        }
+      ]
+    },
+    {
+      "name": "withChild",
+      "label": "Я с ребёнком",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "name": "transport",
+      "label": "Как передвигаетесь",
+      "type": "select",
+      "default": "walk",
+      "options": [
+        {
+          "value": "walk",
+          "label": "Пешком"
+        },
+        {
+          "value": "car",
+          "label": "Машина"
+        }
+      ]
+    },
+    {
+      "name": "timeBudgetMinutes",
+      "label": "Сколько времени",
+      "type": "integer",
+      "min": 15,
+      "max": 600,
+      "default": 60,
+      "presets": [
+        30,
+        60,
+        120,
+        240
+      ]
+    },
+    {
+      "name": "language",
+      "label": "Язык",
+      "type": "select",
+      "default": "ru",
+      "options": [
+        {
+          "value": "ru",
+          "label": "Русский"
+        },
+        {
+          "value": "en",
+          "label": "English"
+        }
+      ]
+    }
+  ],
+  "seen": {
+    "objectIds": "ID уже виденных объектов",
+    "factIds": "ID уже показанных фактов"
+  }
+}
